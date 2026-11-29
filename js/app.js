@@ -99,21 +99,55 @@
       el.setAttribute("placeholder", PS.lang === "bn" ? el.getAttribute("data-ph-bn") : el.getAttribute("data-ph-en"));
     });
     document.documentElement.lang = PS.lang === "bn" ? "bn" : "en";
-    var lb = document.getElementById("langBtn"); if(lb) lb.textContent = PS.lang === "bn" ? "EN" : "বাংলা";
+    document.querySelectorAll(".js-lang").forEach(function(lb){ lb.textContent = PS.lang === "bn" ? "EN" : "বাংলা"; });
     var tt = document.body.getAttribute(PS.lang === "en" ? "data-title-en" : "data-title-bn");
     if(tt) document.title = tt;
   };
 
   function wire(){
-    document.documentElement.classList.toggle("big", PS.big);
-    var bb = document.getElementById("bigBtn");
-    if(bb){ bb.setAttribute("aria-pressed", PS.big); bb.onclick = function(){ PS.big = !PS.big; put("ps_big", PS.big ? "1" : "0"); document.documentElement.classList.toggle("big", PS.big); bb.setAttribute("aria-pressed", PS.big); }; }
-    var lb = document.getElementById("langBtn");
-    if(lb) lb.onclick = function(){ PS.lang = PS.lang === "bn" ? "en" : "bn"; put("ps_lang", PS.lang); PS.applyLang(); document.dispatchEvent(new Event("langchange")); };
+    var root = document.documentElement;
+    root.classList.toggle("big", PS.big);
+    document.querySelectorAll(".js-big").forEach(function(bb){
+      bb.setAttribute("aria-pressed", PS.big);
+      bb.onclick = function(){
+        PS.big = !PS.big; put("ps_big", PS.big ? "1" : "0"); root.classList.toggle("big", PS.big);
+        document.querySelectorAll(".js-big").forEach(function(x){ x.setAttribute("aria-pressed", PS.big); });
+      };
+    });
+    document.querySelectorAll(".js-lang").forEach(function(lb){
+      lb.onclick = function(){ PS.lang = PS.lang === "bn" ? "en" : "bn"; put("ps_lang", PS.lang); PS.applyLang(); document.dispatchEvent(new Event("langchange")); };
+    });
     var mb = document.getElementById("menuBtn"), nv = document.getElementById("nav");
+    function setMenu(o){
+      if(!nv) return;
+      nv.classList.toggle("open", o); document.body.classList.toggle("menu-open", o);
+      if(mb) mb.setAttribute("aria-expanded", o);
+    }
     if(mb && nv){
-      mb.onclick = function(){ var o = nv.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
-      nv.addEventListener("click", function(e){ if(e.target.closest("a")){ nv.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); } });
+      mb.onclick = function(){ setMenu(!nv.classList.contains("open")); };
+      nv.addEventListener("click", function(e){ if(e.target.closest("a")) setMenu(false); });
+      var sc = document.getElementById("scrim"); if(sc) sc.onclick = function(){ setMenu(false); };
+      document.querySelectorAll(".js-more").forEach(function(m){ m.onclick = function(){ setMenu(!nv.classList.contains("open")); }; });
+    }
+    var subs = document.querySelectorAll(".has-sub");
+    subs.forEach(function(li){
+      var bt = li.querySelector(".navbtn");
+      bt.addEventListener("click", function(e){ e.stopPropagation(); var o = li.classList.toggle("open"); bt.setAttribute("aria-expanded", o); });
+    });
+    document.addEventListener("click", function(e){ subs.forEach(function(li){ if(!li.contains(e.target)){ li.classList.remove("open"); li.querySelector(".navbtn").setAttribute("aria-expanded", "false"); } }); });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ setMenu(false); subs.forEach(function(li){ li.classList.remove("open"); }); }
+    });
+    window.addEventListener("resize", function(){ if(window.innerWidth > 980) setMenu(false); });
+    var page = document.body.getAttribute("data-page");
+    document.querySelectorAll(".tabbar [data-k]").forEach(function(a){ if(a.getAttribute("data-k") === page){ a.classList.add("on"); a.setAttribute("aria-current", "page"); } });
+    var tt = document.getElementById("toTop");
+    if(tt){
+      var tick = false;
+      window.addEventListener("scroll", function(){
+        if(tick) return; tick = true;
+        requestAnimationFrame(function(){ tt.classList.toggle("show", window.scrollY > 700); tick = false; });
+      }, {passive:true});
     }
   }
 
