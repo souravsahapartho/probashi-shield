@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>অ্যাডমিন প্যানেল | প্রবাসী শিল্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="admin" data-root="../" data-title-bn="অ্যাডমিন প্যানেল" data-title-en="Admin panel">
+<div id="site-header"></div>
+<main id="main">
+
+<section id="loginView" class="block">
+  <div class="wrap">
+    <form class="panel login" id="loginForm">
+      <div class="ph" data-en="Admin sign-in (demo)">অ্যাডমিন সাইন-ইন (ডেমো)</div>
+      <div class="pb">
+        <div class="notice info small" data-en="Demo only. Use the pre-filled details. Real sign-in with OTP is built in the build phase.">শুধু ডেমো। আগে থেকে বসানো তথ্য দিয়ে ঢুকুন। আসল সাইন-ইন ও OTP বিল্ড পর্বে হবে।</div>
+        <div class="field"><label for="u" data-en="Username">ইউজারনেম</label><input id="u" type="text" value="admin" autocomplete="off"></div>
+        <div class="field"><label for="p" data-en="Password">পাসওয়ার্ড</label><input id="p" type="password" value="demo2026" autocomplete="off"></div>
+        <div id="lerr" class="notice bad" style="display:none" data-en="Wrong details. Use the demo username and password.">ভুল তথ্য। ডেমো ইউজারনেম ও পাসওয়ার্ড দিন।</div>
+        <button class="btn" type="submit" style="width:100%" data-en="Sign in">সাইন-ইন</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div id="appView" style="display:none">
+  <div class="adm">
+    <nav id="side" aria-label="Admin">
+      <a href="#dash" data-v="dash" data-en="Dashboard">ড্যাশবোর্ড</a>
+      <a href="#agents" data-v="agents" data-en="Agents">এজেন্ট</a>
+      <a href="#reports" data-v="reports" data-en="Reports">অভিযোগ</a>
+      <a href="#users" data-v="users" data-en="Users">ব্যবহারকারী</a>
+      <a href="#" id="out" data-en="Sign out">সাইন-আউট</a>
+    </nav>
+    <div id="view" aria-live="polite"></div>
+  </div>
+</div>
+
+</main>
+<div id="site-footer"></div>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

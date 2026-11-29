@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অভিযোগ | প্রবাসী শিল্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="report" data-title-bn="অভিযোগ" data-title-en="Report a scam">
+<div id="site-header"></div>
+<main id="main">
+<section class="block">
+<div class="wrap" style="max-width:760px">
+  <h1 data-en="Report a scam or an overcharge">প্রতারণা বা বেশি টাকা নেওয়ার অভিযোগ</h1>
+  <p class="muted" data-en="Your report warns other workers. Our team reviews it. Confirmed reports lower the agent’s trust status.">আপনার অভিযোগ অন্য কর্মীদের সতর্ক করে। আমাদের দল এটি যাচাই করে। নিশ্চিত হলে এজেন্টের বিশ্বস্ততার অবস্থা কমে যায়।</p>
+  <div class="notice warn" data-en="This tool does not replace an official complaint. Also report to BMET and your local District Employment and Manpower Office (DEMO) and keep your receipts.">এটি সরকারি অভিযোগের বিকল্প নয়। একই সাথে বিএমইটি ও স্থানীয় জেলা কর্মসংস্থান ও জনশক্তি অফিসে (DEMO) জানান এবং রসিদ সংরক্ষণ করুন।</div>
+
+  <form class="panel" id="f">
+    <div class="pb">
+      <div class="field"><label for="agent" data-en="Agent licence number or name">এজেন্টের লাইসেন্স নম্বর বা নাম</label><input id="agent" type="text" required></div>
+      <div class="field"><label for="amt" data-en="Amount paid (BDT)">কত টাকা দিয়েছেন</label><input id="amt" type="number" min="0" inputmode="numeric" required></div>
+      <div class="field"><label for="how" data-en="What happened?">কী ঘটেছে?</label><textarea id="how" required data-ph-bn="সংক্ষেপে লিখুন: কী বলেছিল, কত টাকা নিয়েছে, এখন কী হচ্ছে।" data-ph-en="Briefly: what they promised, how much they took, what is happening now." placeholder="সংক্ষেপে লিখুন"></textarea></div>
+      <div class="field"><label><input type="checkbox" id="ok" required style="width:20px;height:20px;vertical-align:middle;accent-color:#0b5d3b"> <span data-en="I confirm this report is true to the best of my knowledge.">আমি নিশ্চিত করছি, আমার জানামতে এই অভিযোগ সত্য।</span></label></div>
+      <button class="btn" type="submit" data-en="Submit report">অভিযোগ জমা দিন</button>
+    </div>
+  </form>
+  <div id="done" aria-live="polite" style="margin-top:16px"></div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("psready", function(){
+  var rl = new URLSearchParams(location.search).get("rl");
+  if(rl) document.getElementById("agent").value = rl;
+  document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault();
+    var id = "R-" + (2042 + PS.state.reports.length - 6 + Math.floor(Math.random() * 3));
+    var a = document.getElementById("agent").value.trim();
+    var found = PS.state.agents.filter(function(x){ return x.rl.toLowerCase() === a.toLowerCase(); })[0];
+    var txt = document.getElementById("how").value.trim();
+    PS.state.reports.unshift({id:id, agentRl:found ? found.rl : "-", agent:found ? found.name : a, agentEn:found ? found.nameEn : a, amount:Number(document.getElementById("amt").value), date:"2026-11-29", by:"U-demo", status:"new", text:txt, textEn:txt});
+    PS.state.log.unshift({t:"2026-11-29 12:00", bn:"নতুন অভিযোগ " + id + " জমা পড়েছে", en:"New report " + id + " submitted"});
+    PS.save(); e.target.reset();
+    document.getElementById("done").innerHTML = '<div class="notice ok"><b>' + PS.L("অভিযোগ জমা হয়েছে", "Report submitted") + '</b><br>' + PS.L("রেফারেন্স নম্বর: ", "Reference number: ") + id + '. ' + PS.L("আমাদের দল শীঘ্রই এটি পর্যালোচনা করবে।", "Our team will review it soon.") + '</div>';
+    window.scrollTo({top:document.body.scrollHeight, behavior:"smooth"});
+  });
+});
+</script>
+</body>
+</html>

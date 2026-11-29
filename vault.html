@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রসিদ খাতা | প্রবাসী শিল্ড</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="vault" data-title-bn="রসিদ খাতা" data-title-en="Receipt book">
+<div id="site-header"></div>
+<main id="main">
+<section class="block">
+<div class="wrap" style="max-width:1000px">
+  <h1 data-en="Receipt book">রসিদ খাতা</h1>
+  <p class="muted" data-en="Write down every payment you make. If you are ever cheated, this list is your proof.">আপনি যত টাকা দেন সব লিখে রাখুন। কখনো প্রতারিত হলে এই তালিকাই আপনার প্রমাণ।</p>
+  <div class="grid g2" style="align-items:start">
+    <form class="panel" id="f">
+      <div class="ph" data-en="Add a payment">নতুন পেমেন্ট যোগ করুন</div>
+      <div class="pb">
+        <div class="field"><label for="date" data-en="Date">তারিখ</label><input id="date" type="text" inputmode="numeric" required data-ph-bn="যেমন: ২০২৬-১১-২৫" data-ph-en="e.g. 2026-11-25" placeholder="২০২৬-১১-২৫"></div>
+        <div class="field"><label for="to" data-en="Paid to (name)">কাকে দিয়েছেন (নাম)</label><input id="to" type="text" required></div>
+        <div class="field"><label for="amt" data-en="Amount (BDT)">টাকার পরিমাণ</label><input id="amt" type="number" min="1" inputmode="numeric" required></div>
+        <div class="field"><label for="method" data-en="How did you pay?">কীভাবে দিয়েছেন?</label>
+          <select id="method"><option value="bank" data-en="Bank transfer">ব্যাংক</option><option value="bkash" data-en="bKash / mobile money">বিকাশ / মোবাইল ব্যাংকিং</option><option value="cash" data-en="Cash">নগদ</option></select></div>
+        <div class="field"><label><input type="checkbox" id="rec" style="width:20px;height:20px;vertical-align:middle;accent-color:#0b5d3b"> <span data-en="I received a receipt">আমি রসিদ পেয়েছি</span></label></div>
+        <button class="btn" type="submit" data-en="Save payment">পেমেন্ট সংরক্ষণ</button>
+      </div>
+    </form>
+    <div>
+      <div class="panel" style="margin-bottom:16px"><div class="ph" data-en="Summary">সারসংক্ষেপ</div><div class="pb" id="sum"></div></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:20px"><div class="ph" data-en="Your payments">আপনার পেমেন্টগুলো</div>
+    <div class="tablewrap"><table class="t stack" id="tbl"></table></div>
+  </div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener("psready", function(){
+  var methodLabel = {bank:["ব্যাংক","Bank"],bkash:["বিকাশ / মোবাইল","bKash / mobile"],cash:["নগদ","Cash"]};
+  function paint(){
+    var v = PS.state.vault || [], total = 0, risky = 0;
+    v.forEach(function(p){ total += p.amt; if(p.method !== "bank" || !p.rec) risky++; });
+    document.getElementById("sum").innerHTML = '<dl class="kv" style="margin:0"><dt>' + PS.L("মোট দিয়েছেন", "Total paid") + '</dt><dd><b>' + PS.taka(total) + '</b></dd><dt>' + PS.L("পেমেন্ট সংখ্যা", "Payments") + '</dt><dd>' + PS.n(v.length) + '</dd><dt>' + PS.L("ঝুঁকিপূর্ণ", "Risky") + '</dt><dd>' + PS.n(risky) + '</dd></dl>' +
+      (risky ? '<div class="notice warn" style="margin-top:12px">' + PS.L("কিছু পেমেন্ট ব্যাংকের বাইরে বা রসিদ ছাড়া। অভিযোগ করতে হলে প্রমাণ দুর্বল হতে পারে। এজেন্টের কাছে রসিদ চান।", "Some payments were not by bank or have no receipt. Proof may be weak if you need to complain. Ask the agent for receipts.") + '</div>' : '');
+    var head = '<thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে", "To") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Method") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th><th></th></tr></thead>';
+    var body = v.length ? v.map(function(p, i){
+      var m = methodLabel[p.method];
+      return '<tr><td data-label="' + PS.L("তারিখ", "Date") + '">' + PS.esc(p.date) + '</td><td data-label="' + PS.L("কাকে", "To") + '">' + PS.esc(p.to) + '</td><td data-label="' + PS.L("টাকা", "Amount") + '">' + PS.taka(p.amt) + '</td><td data-label="' + PS.L("মাধ্যম", "Method") + '">' + PS.L(m[0], m[1]) + '</td><td data-label="' + PS.L("রসিদ", "Receipt") + '">' + (p.rec ? '<span class="badge ok">' + PS.L("আছে", "Yes") + '</span>' : '<span class="badge bad">' + PS.L("নেই", "No") + '</span>') + '</td><td><button class="btn alt sm" data-del="' + i + '">' + PS.L("মুছুন", "Delete") + '</button></td></tr>';
+    }).join("") : '<tr><td colspan="6" class="muted">' + PS.L("এখনো কোনো পেমেন্ট লেখা হয়নি।", "No payments recorded yet.") + '</td></tr>';
+    document.getElementById("tbl").innerHTML = head + '<tbody>' + body + '</tbody>';
+  }
+  document.getElementById("f").addEventListener("submit", function(e){
+    e.preventDefault();
+    PS.state.vault.push({date:document.getElementById("date").value.trim(), to:document.getElementById("to").value.trim(), amt:Number(document.getElementById("amt").value), method:document.getElementById("method").value, rec:document.getElementById("rec").checked});
+    PS.save(); e.target.reset(); paint(); PS.toast(PS.L("সংরক্ষণ হয়েছে", "Saved"));
+  });
+  document.getElementById("tbl").addEventListener("click", function(e){
+    var b = e.target.closest("[data-del]"); if(!b) return;
+    PS.confirm(PS.L("পেমেন্ট মুছবেন?", "Delete this payment?"), PS.L("এটি তালিকা থেকে সরে যাবে।", "It will be removed from your list."), PS.L("মুছুন", "Delete"), function(){ PS.state.vault.splice(Number(b.dataset.del), 1); PS.save(); paint(); }, true);
+  });
+  document.addEventListener("langchange", paint);
+  paint();
+});
+</script>
+</body>
+</html>
