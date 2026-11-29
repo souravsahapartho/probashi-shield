@@ -74,7 +74,7 @@
   };
 
   var ICONS = {
-    shield:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.5 19.5 18 22 10.5-2.5 18-11 18-22V10L24 3z" fill="#0b5d3b"/><path d="M15 24l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    shield:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.5 19.5 18 22 10.5-2.5 18-11 18-22V10L24 3z" fill="#0b4f9c"/><path d="M15 24l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>',
     coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.5 3-1.5s3 .6 3 1.7c0 2.3-6 1.2-6 3.6 0 1.1 1.3 1.7 3 1.7s3-.5 3-1.5"/></svg>',
     doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
@@ -89,50 +89,6 @@
   };
   PS.icon = function(n){ return ICONS[n] || ""; };
 
-  var NAV = [
-    ["index.html","হোম","Home","home"],
-    ["check-agent.html","এজেন্ট যাচাই","Check agent","agent"],
-    ["cost-check.html","খরচ যাচাই","Cost check","cost"],
-    ["scan-offer.html","অফার স্ক্যান","Scan offer","scan"],
-    ["tracker.html","ধাপ ট্র্যাকার","Step tracker","tracker"],
-    ["vault.html","রসিদ খাতা","Receipt book","vault"],
-    ["report.html","অভিযোগ","Report","report"],
-    ["agents.html","যাচাইকৃত এজেন্ট","Verified agents","agents"],
-    ["learn.html","শিখুন","Learn","learn"],
-    ["about.html","প্রকল্প পরিচিতি","About","about"]
-  ];
-
-  function root(){ return document.body.getAttribute("data-root") || ""; }
-
-  function build(){
-    var page = document.body.getAttribute("data-page") || "";
-    var r = root();
-    var nav = NAV.map(function(n){
-      return '<li><a href="' + r + n[0] + '"' + (n[3] === page ? ' class="on" aria-current="page"' : '') + ' data-bn="' + n[1] + '" data-en="' + n[2] + '">' + n[1] + '</a></li>';
-    }).join("");
-    var h = '<a class="sr" href="#main">' + PS.L("মূল অংশে যান", "Skip to content") + '</a>' +
-      '<div class="topstrip"><div class="wrap"><span data-en="Prototype for Aethermind 2026. All people, agents and figures in the demo are sample data.">প্রোটোটাইপ (Aethermind 2026)। ডেমোর সব মানুষ, এজেন্ট ও সংখ্যা নমুনা তথ্য।</span><span>BUCC · SDG 10.7</span></div></div>' +
-      '<div class="flagbar"></div>' +
-      '<header class="site-header"><div class="wrap bar">' +
-      '<a class="brand" href="' + r + 'index.html">' + ICONS.shield + '<div><b data-en="Probashi Shield">প্রবাসী শিল্ড</b><span data-en="Safe migration, from the first step">নিরাপদ অভিবাসন, প্রথম ধাপ থেকেই</span></div></a>' +
-      '<div class="tools">' +
-      '<button class="tbtn txt" id="bigBtn" aria-pressed="false" title="Text size" data-en="A+">বড় লেখা</button>' +
-      '<button class="tbtn txt" id="langBtn" title="Language">EN</button>' +
-      '<button class="tbtn" id="menuBtn" aria-expanded="false" data-en="Menu">মেনু</button>' +
-      '</div></div></header>' +
-      '<nav class="navbar" id="nav" aria-label="Main"><ul>' + nav + '</ul></nav>';
-    var hd = document.getElementById("site-header");
-    if(hd) hd.innerHTML = h;
-
-    var f = '<footer class="site-footer"><div class="wrap"><div class="cols">' +
-      '<div><h4 data-en="Probashi Shield">প্রবাসী শিল্ড</h4><p data-en="A free tool that helps aspiring migrant workers check agents, costs and job offers before paying anything.">বিদেশ যেতে ইচ্ছুক কর্মীদের টাকা দেওয়ার আগে এজেন্ট, খরচ ও অফার যাচাই করতে সাহায্য করার একটি বিনামূল্যের টুল।</p></div>' +
-      '<div><h4 data-en="Services">সেবা</h4><ul><li><a href="' + r + 'check-agent.html" data-en="Check an agent">এজেন্ট যাচাই</a></li><li><a href="' + r + 'cost-check.html" data-en="Check costs">খরচ যাচাই</a></li><li><a href="' + r + 'report.html" data-en="Report a scam">অভিযোগ জানান</a></li></ul></div>' +
-      '<div><h4 data-en="Official sources">সরকারি উৎস</h4><ul><li><a href="https://bmet.gov.bd" target="_blank" rel="noopener">BMET</a></li><li><a href="https://baira.org.bd" target="_blank" rel="noopener">BAIRA</a></li><li><a href="' + r + 'admin/index.html" data-en="Admin panel (demo)">অ্যাডমিন প্যানেল (ডেমো)</a></li></ul></div>' +
-      '</div><div class="legal" data-en="This prototype does not replace official verification. Always confirm with BMET and your local District Employment and Manpower Office (DEMO). Sample agents and reports are fictional.">এই প্রোটোটাইপ সরকারি যাচাইয়ের বিকল্প নয়। সবসময় বিএমইটি ও স্থানীয় জেলা কর্মসংস্থান ও জনশক্তি অফিসে (DEMO) নিশ্চিত হয়ে নিন। নমুনা এজেন্ট ও অভিযোগ কাল্পনিক।</div></div></footer>';
-    var ft = document.getElementById("site-footer");
-    if(ft) ft.innerHTML = f;
-  }
-
   PS.applyLang = function(scope){
     var s = scope || document;
     s.querySelectorAll("[data-en]").forEach(function(el){
@@ -144,9 +100,8 @@
     });
     document.documentElement.lang = PS.lang === "bn" ? "bn" : "en";
     var lb = document.getElementById("langBtn"); if(lb) lb.textContent = PS.lang === "bn" ? "EN" : "বাংলা";
-    var title = document.body.getAttribute("data-title-en");
-    if(title && PS.lang === "en") document.title = title + " | Probashi Shield";
-    else if(document.body.getAttribute("data-title-bn")) document.title = document.body.getAttribute("data-title-bn") + " | প্রবাসী শিল্ড";
+    var tt = document.body.getAttribute(PS.lang === "en" ? "data-title-en" : "data-title-bn");
+    if(tt) document.title = tt;
   };
 
   function wire(){
@@ -156,11 +111,14 @@
     var lb = document.getElementById("langBtn");
     if(lb) lb.onclick = function(){ PS.lang = PS.lang === "bn" ? "en" : "bn"; put("ps_lang", PS.lang); PS.applyLang(); document.dispatchEvent(new Event("langchange")); };
     var mb = document.getElementById("menuBtn"), nv = document.getElementById("nav");
-    if(mb && nv) mb.onclick = function(){ var o = nv.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
+    if(mb && nv){
+      mb.onclick = function(){ var o = nv.classList.toggle("open"); mb.setAttribute("aria-expanded", o); };
+      nv.addEventListener("click", function(e){ if(e.target.closest("a")){ nv.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); } });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function(){
-    build(); wire(); PS.applyLang();
+    wire(); PS.applyLang();
     document.dispatchEvent(new Event("psready"));
   });
 })();

@@ -4,8 +4,23 @@ document.addEventListener("psready", function(){
   var login = document.getElementById("loginView"), app = document.getElementById("appView"), view = document.getElementById("view");
   var cur = "dash", filter = "", rfilter = "all";
 
-  function authed(){ try{ return sessionStorage.getItem("ps_admin") === "1"; }catch(e){ return false; } }
-  function setAuth(v){ try{ if(v) sessionStorage.setItem("ps_admin", "1"); else sessionStorage.removeItem("ps_admin"); }catch(e){} }
+  var TTL = 30 * 60 * 1000, HASH = "8c5731fe049e7b95d9796751ab3613afe7ec0d902252be3d961f9c3500a6978a";
+  function authed(){
+    try{
+      var t = Number(sessionStorage.getItem("ps_admin_t") || 0);
+      if(t && Date.now() - t < TTL) return true;
+      sessionStorage.removeItem("ps_admin_t");
+    }catch(e){}
+    return false;
+  }
+  function setAuth(v){ try{ if(v) sessionStorage.setItem("ps_admin_t", String(Date.now())); else sessionStorage.removeItem("ps_admin_t"); }catch(e){} }
+  function sha(txt){
+    var data = new TextEncoder().encode(txt);
+    return crypto.subtle.digest("SHA-256", data).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+  var tries = 0, lockUntil = 0;
   function now(){ var d = new Date(), p = function(n){ return String(n).padStart(2, "0"); }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()); }
   function log(bn, en){ S.log.unshift({t:now(), bn:bn, en:en}); PS.save(); }
   function agentByRl(rl){ return S.agents.filter(function(a){ return a.rl === rl; })[0]; }
@@ -16,12 +31,23 @@ document.addEventListener("psready", function(){
     app.style.display = ok ? "" : "none";
     if(ok) route();
   }
+  setInterval(function(){ if(app.style.display !== "none" && !authed()) gate(); }, 30000);
 
   document.getElementById("loginForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var ok = document.getElementById("u").value === "admin" && document.getElementById("p").value === "demo2026";
-    document.getElementById("lerr").style.display = ok ? "none" : "block";
-    if(ok){ setAuth(true); gate(); }
+    var err = document.getElementById("lerr");
+    if(Date.now() < lockUntil){
+      err.textContent = L("অনেকবার ভুল হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।", "Too many attempts. Try again in a minute.");
+      err.style.display = "block"; return;
+    }
+    var u = document.getElementById("u").value.trim(), p = document.getElementById("p").value;
+    sha(u + ":" + p + ":probashi-shield").then(function(d){
+      if(d === HASH){ tries = 0; err.style.display = "none"; setAuth(true); gate(); return; }
+      tries += 1;
+      if(tries >= 5){ lockUntil = Date.now() + 60000; tries = 0; }
+      err.textContent = L("ভুল তথ্য। ডেমো ইউজারনেম ও পাসওয়ার্ড ব্যবহার করুন।", "Wrong details. Use the demo username and password.");
+      err.style.display = "block";
+    });
   });
   document.getElementById("out").addEventListener("click", function(e){ e.preventDefault(); setAuth(false); location.hash = ""; gate(); });
   window.addEventListener("hashchange", function(){ if(authed()) route(); });
