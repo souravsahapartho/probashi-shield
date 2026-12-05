@@ -121,7 +121,7 @@
     if(!md || !md.getUserMedia || !window.isSecureContext){ if(fallback) fallback(); return; }
     var stream = null, facing = "environment";
     var bg = document.createElement("div"); bg.className = "cam-bg"; bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true");
-    bg.innerHTML = '<div class="cam"><video playsinline muted autoplay></video><div class="cam-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="cam-hint">' + PS.L("কাগজটি ফ্রেমের ভেতরে রাখুন। আলো ভালো রাখুন।", "Keep the paper inside the frame. Use good light.") + '</p><div class="cam-bar"><button type="button" class="btn alt sm" data-c="x">' + PS.L("বাতিল", "Cancel") + '</button><button type="button" class="cam-shot" data-c="s" aria-label="' + PS.L("ছবি তুলুন", "Take photo") + '"></button><button type="button" class="btn alt sm" data-c="f">' + PS.L("ক্যামেরা বদলান", "Switch camera") + '</button></div></div>';
+    bg.innerHTML = '<div class="cam"><video playsinline muted autoplay></video><div class="cam-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="cam-hint">' + PS.L("ব্রাউজার ক্যামেরার অনুমতি চাইলে “অনুমতি দিন” চাপুন। কাগজটি ফ্রেমের ভেতরে রাখুন।", "If the browser asks, tap Allow for the camera. Keep the paper inside the frame.") + '</p><div class="cam-bar"><button type="button" class="btn alt sm" data-c="x">' + PS.L("বাতিল", "Cancel") + '</button><button type="button" class="cam-shot" data-c="s" aria-label="' + PS.L("ছবি তুলুন", "Take photo") + '"></button><button type="button" class="btn alt sm" data-c="f">' + PS.L("ক্যামেরা বদলান", "Switch camera") + '</button></div></div>';
     var v = bg.querySelector("video");
     function stop(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } }
     function close(){ stop(); document.removeEventListener("keydown", esc); bg.remove(); document.body.classList.remove("noscroll"); }
@@ -132,8 +132,7 @@
         stream = st; v.srcObject = st; var p = v.play(); if(p && p.catch) p.catch(function(){});
       }).catch(function(err){
         close();
-        PS.toast(err && err.name === "NotAllowedError" ? PS.L("ক্যামেরার অনুমতি দেওয়া হয়নি। ফোনের ছবি তোলার অপশন খুলছি।", "Camera permission was denied. Opening the phone camera instead.") : PS.L("ক্যামেরা চালু করা গেল না। ফোনের ছবি তোলার অপশন খুলছি।", "Could not start the camera. Opening the phone camera instead."));
-        if(fallback) fallback();
+        if(fallback) fallback(err && (err.name === "NotAllowedError" || err.name === "SecurityError") ? "denied" : "failed");
       });
     }
     bg.addEventListener("click", function(e){
@@ -153,6 +152,22 @@
     start();
   };
 
+  PS.camHelp = function(reason, openApp, openGallery){
+    var denied = reason === "denied";
+    var bg = document.createElement("div"); bg.className = "modal-bg open";
+    bg.innerHTML = '<div class="modal help-sheet" role="dialog" aria-modal="true"><h3>' + (denied ? PS.L("ক্যামেরা বন্ধ করা আছে", "The camera is blocked") : PS.L("ক্যামেরা চালু করা গেল না", "The camera could not start")) + '</h3><p>' + (denied ? PS.L("এই সাইটকে ক্যামেরা ব্যবহারের অনুমতি দিতে হবে। ঠিকানার পাশের তালা চিহ্নে চাপুন, “ক্যামেরা” বেছে “অনুমতি দিন” করুন, তারপর পেজ রিফ্রেশ করুন।", "This site needs permission to use the camera. Tap the lock icon next to the address, set Camera to Allow, then refresh the page.") : PS.L("অন্য কোনো অ্যাপ ক্যামেরা ব্যবহার করছে কিনা দেখুন, অথবা নিচের অপশন ব্যবহার করুন।", "Check that no other app is using the camera, or use an option below.")) + '</p>' +
+      '<button type="button" class="btn" data-h="app">' + PS.L("ফোনের ক্যামেরা অ্যাপ খুলুন", "Open the phone camera app") + '</button>' +
+      '<button type="button" class="btn alt" data-h="gal">' + PS.L("গ্যালারি থেকে ছবি নিন", "Choose from gallery") + '</button>' +
+      '<button type="button" class="btn ghost" data-h="x">' + PS.L("বন্ধ করুন", "Close") + '</button></div>';
+    bg.addEventListener("click", function(e){
+      var b = e.target.closest("[data-h]");
+      if(e.target === bg || (b && b.dataset.h === "x")){ bg.remove(); return; }
+      if(!b) return;
+      bg.remove(); if(b.dataset.h === "app") openApp(); else openGallery();
+    });
+    document.body.appendChild(bg);
+  };
+
   PS.photoPicker = function(opts){
     var wrap = document.getElementById(opts.box), prev = wrap.querySelector("img"), rm = wrap.querySelector("[data-rm]"), gal = wrap.querySelector("input[type=file]"), take = wrap.querySelector("[data-take]");
     function set(url){ opts.value = url; if(url){ prev.src = url; prev.hidden = false; rm.hidden = false; } else { prev.removeAttribute("src"); prev.hidden = true; rm.hidden = true; gal.value = ""; } if(opts.onchange) opts.onchange(url); }
@@ -166,10 +181,9 @@
     cam.type = "file"; cam.accept = "image/*"; cam.setAttribute("capture", "environment"); cam.className = "sr-file"; cam.tabIndex = -1; cam.setAttribute("aria-hidden", "true");
     wrap.appendChild(cam);
     cam.addEventListener("change", function(){ var f = cam.files[0]; cam.value = ""; if(!f || bad(f)) return; PS.shrink(f, set); });
-    var touch = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
     take.addEventListener("click", function(){
-      if(touch || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext){ cam.click(); return; }
-      PS.camera(set, function(){ PS.toast(PS.L("ক্যামেরা চালু হয়নি। “গ্যালারি” থেকে ছবি বেছে নিন।", "The camera did not start. Choose a photo from the gallery.")); });
+      if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext){ cam.click(); return; }
+      PS.camera(set, function(reason){ PS.camHelp(reason, function(){ cam.click(); }, function(){ gal.click(); }); });
     });
     rm.addEventListener("click", function(){ set(""); });
     return {set:set};
