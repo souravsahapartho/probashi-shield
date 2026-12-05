@@ -2,17 +2,36 @@
 
 # Probashi Shield (প্রবাসী শিল্ড)
 
-A free, Bangla-first tool that helps aspiring migrant workers check a recruiting agent, the price and a job offer before paying, keeps a receipt book, and lets workers report scams.
+**Check the agent, the price and the job offer before you pay.** A free, Bangla-first web tool for aspiring migrant workers and their families, built by **Team Dhaal** for the **Aethermind 2026** National Innovation Challenge.
 
-Live demo: https://probashi-shield-bd.vercel.app
+[Live prototype](https://probashi-shield-bd.vercel.app) · [Pitch video](https://youtu.be/VZ6ihBY2RNY) · [Pitch deck (PDF)](https://drive.google.com/file/d/1eg6NlrZyj8Bl8WZITvWKDtXvee4biLdd/view?usp=drivesdk)
 
-Pitch video (Team Dhaal): https://youtu.be/VZ6ihBY2RNY
+| | |
+|---|---|
+| Team | Team Dhaal |
+| Track | Microfinance and Financial Inclusion |
+| UN SDG | Target 10.7, safe, orderly and regular migration |
+| Round | Round 1 (static frontend prototype) |
+| Languages | Bangla (default) and English |
 
-Aethermind 2026 · Track: Microfinance and Financial Inclusion · SDG Target 10.7 (safe, orderly and regular migration)
+## The problem
 
-## Why this fits the track
+Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents, and lose that money to fake agents, inflated fees and jobs that do not exist. Bangladesh licensed a record 2,646 recruiting agencies, and BMET received 2,213 complaints in 2024. Workers can end up paying several times the fixed cost, mostly with loans at high interest. Our About page lists the sources.
 
-Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents, and lose that money to fake agents and inflated fees. The tool helps them check an agent, compare the asked fee with the reference cost, understand loan cost and keep payment receipts before the money leaves their hands. That makes migration finance safer for people with little access to fair financial information.
+## What it does
+
+- **Check agent:** look up a recruiting agency by licence number or name and see its status, district, complaints and worker rating.
+- **Cost check:** compare the amount an agent asks with the reference cost for the destination country, and see what a loan really costs.
+- **Scan offer:** paste an offer message and get the warning signs with a risk score (three prepared sample offers in this round).
+- **Step tracker:** a checklist for every step from registration to departure, each with a red flag to watch for.
+- **Receipt book:** record every payment (bKash, Nagad, Rocket, bank or cash) with a receipt photo, then export a PDF or share it.
+- **Report a scam:** describe what happened and attach proof for the admin review queue.
+- **Learn:** short guides, a glossary and FAQ, with Bangla voice listen buttons for people who find reading hard.
+- **Admin panel (demo):** review reports and manage agent entries.
+
+## How it makes money
+
+Free for workers. Verified agencies pay a monthly listing fee (it never changes their ranking), banks and mobile banking pay a referral fee for safe remittance accounts, microfinance institutions pay per approved low-interest loan, and NGOs or training centres pay for anonymous scam-trend reports. An agent can never buy the verified badge.
 
 ## Status: Round 1 static prototype
 
