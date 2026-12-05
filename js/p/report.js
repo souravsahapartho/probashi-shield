@@ -1,6 +1,12 @@
 document.addEventListener("psready", function(){
   var rl = new URLSearchParams(location.search).get("rl");
   if(rl) document.getElementById("agent").value = rl;
+  document.getElementById("sample").onclick = function(){
+    document.getElementById("agent").value = "RL-D107";
+    document.getElementById("amt").value = 480000;
+    document.getElementById("how").value = PS.L("সৌদি আরবের ভিসার কথা বলে ৪ লাখ ৮০ হাজার টাকা নিয়েছে। তিন মাস পার হয়ে গেছে, ভিসা বা রসিদ কিছুই দেয়নি, ফোন ধরছে না।", "Took 480,000 BDT promising a Saudi visa. Three months on, no visa and no receipt, and the phone is switched off.");
+    document.getElementById("ok").checked = true;
+  };
   document.getElementById("f").addEventListener("submit", function(e){
     e.preventDefault();
     var id = "R-" + (2042 + PS.state.reports.length - 6 + Math.floor(Math.random() * 3));

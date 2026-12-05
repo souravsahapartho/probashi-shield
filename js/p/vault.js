@@ -21,6 +21,15 @@ document.addEventListener("psready", function(){
     var b = e.target.closest("[data-del]"); if(!b) return;
     PS.confirm(PS.L("পেমেন্ট মুছবেন?", "Delete this payment?"), PS.L("এটি তালিকা থেকে সরে যাবে।", "It will be removed from your list."), PS.L("মুছুন", "Delete"), function(){ PS.state.vault.splice(Number(b.dataset.del), 1); PS.save(); paint(); }, true);
   });
+  document.getElementById("sample").onclick = function(){
+    PS.state.vault = [
+      {date:"2026-10-12", to:"আব্দুল করিম (দালাল)", amt:20000, method:"cash", rec:false},
+      {date:"2026-10-28", to:"পদ্মা ওভারসিজ এজেন্সি", amt:150000, method:"bank", rec:true},
+      {date:"2026-11-09", to:"পদ্মা ওভারসিজ এজেন্সি", amt:200000, method:"bkash", rec:false},
+      {date:"2026-11-20", to:"মেডিকেল সেন্টার, মতিঝিল", amt:6500, method:"cash", rec:true}
+    ];
+    PS.save(); paint(); PS.toast(PS.L("নমুনা পেমেন্ট যোগ হয়েছে", "Sample payments added"));
+  };
   document.addEventListener("langchange", paint);
   paint();
 });

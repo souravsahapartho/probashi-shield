@@ -38,7 +38,7 @@ document.addEventListener("psready", function(){
   var FQ = [
     ["এই অ্যাপ কি সরকারি?","Is this app official?","না। এটি একটি স্বাধীন সহায়ক টুল। সরকারি তথ্য ও যাচাইয়ের বিকল্প নয়।","No. It is an independent helper tool and does not replace official information or checks."],
     ["এটি ব্যবহার করতে কি টাকা লাগে?","Does it cost anything?","কর্মীদের জন্য সম্পূর্ণ বিনামূল্যে।","It is completely free for workers."],
-    ["আমার তথ্য কি নিরাপদ?","Is my information safe?","এই প্রোটোটাইপে আপনার দেওয়া তথ্য শুধু আপনার ব্রাউজারে থাকে। চূড়ান্ত সংস্করণে তথ্য সুরক্ষার নিয়ম প্রকাশ করা হবে।","In this prototype your entries stay only in your browser. The final version will publish its data protection rules."]
+    ["আমার তথ্য কি নিরাপদ?","Is my information safe?","এই সাইটে আপনার দেওয়া তথ্য শুধু আপনার ব্রাউজারে থাকে। চূড়ান্ত সংস্করণে তথ্য সুরক্ষার নিয়ম প্রকাশ করা হবে।","In this site your entries stay only in your browser. The final version will publish its data protection rules."]
   ];
   var wrapG = document.getElementById("guides"), gl = document.getElementById("gloss"), fq = document.getElementById("faq");
   function paint(){

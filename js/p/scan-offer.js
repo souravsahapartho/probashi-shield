@@ -10,7 +10,7 @@ document.addEventListener("psready", function(){
     Object.keys(PS_SCANS).forEach(function(k){ if(PS_SCANS[k].bn === v || PS_SCANS[k].en === v) key = k; });
     last = key;
     if(key) show(key);
-    else out.innerHTML = '<div class="notice warn">' + PS.L("এই প্রোটোটাইপে শুধু তিনটি নমুনা অফার বিশ্লেষণ করা যায়। লাইভ স্কোরিং বিল্ড পর্বে আসবে। ততক্ষণ অফারটি এজেন্ট যাচাই ও খরচ যাচাইয়ের মাধ্যমে মিলিয়ে নিন।", "This prototype can only analyse the three sample offers. Live scoring arrives in the build phase. Meanwhile, check the offer with the agent and cost tools.") + '</div>';
+    else out.innerHTML = '<div class="notice warn">' + PS.L("এই মুহূর্তে শুধু তিনটি নমুনা অফার যাচাই করা যায়। নিচের একটি বেছে নিন।", "Right now only the three sample offers can be checked. Please pick one below.") + '</div>';
   });
   document.addEventListener("langchange", function(){ if(last) show(last); });
   function show(k){
