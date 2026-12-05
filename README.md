@@ -6,6 +6,8 @@ A free, Bangla-first tool that helps aspiring migrant workers check a recruiting
 
 Live demo: https://probashi-shield-bd.vercel.app
 
+Pitch video (Team Dhaal): https://youtu.be/VZ6ihBY2RNY
+
 Aethermind 2026 · Track: Microfinance and Financial Inclusion · SDG Target 10.7 (safe, orderly and regular migration)
 
 ## Why this fits the track
