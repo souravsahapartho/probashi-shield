@@ -3,7 +3,7 @@ document.addEventListener("psready", function(){
   var info = document.getElementById("shotinfo");
   var pp = PS.photoPicker({box:"cap", onchange:function(u){
     info.hidden = !u;
-    if(u){ info.innerHTML = "<b>" + PS.L("ছবি পেয়েছি", "Photo received") + "</b><br>" + PS.L("এই অফারের ছবি আপনার ফোনেই আছে। ছবিতে যা লেখা আছে তা নিচের ঘরে লিখুন, তারপর “স্ক্যান করুন” চাপুন।", "This offer photo stays on your phone. Type what it says in the box below, then tap Scan."); document.getElementById("cap").scrollIntoView({behavior:"smooth", block:"start"}); }
+    if(u){ info.textContent = PS.L("ছবির লেখা নিচের ঘরে লিখুন বা পেস্ট করুন, তারপর স্ক্যান চাপুন।", "Type or paste the text from the photo below, then tap Scan."); document.getElementById("cap").scrollIntoView({behavior:"smooth", block:"start"}); }
   }});
   if(/[?&]cam=1/.test(location.search)){
     if(window.history && history.replaceState) history.replaceState(null, "", location.pathname);
