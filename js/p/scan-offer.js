@@ -1,6 +1,14 @@
 document.addEventListener("psready", function(){
   var txt = document.getElementById("txt"), out = document.getElementById("out"), last = null;
-  PS.photoPicker({box:"cap", onchange:function(u){ if(u) txt.focus(); }});
+  var info = document.getElementById("shotinfo");
+  var pp = PS.photoPicker({box:"cap", onchange:function(u){
+    info.hidden = !u;
+    if(u){ info.innerHTML = "<b>" + PS.L("ছবি পেয়েছি", "Photo received") + "</b><br>" + PS.L("এই অফারের ছবি আপনার ফোনেই আছে। ছবিতে যা লেখা আছে তা নিচের ঘরে লিখুন, তারপর “স্ক্যান করুন” চাপুন।", "This offer photo stays on your phone. Type what it says in the box below, then tap Scan."); document.getElementById("cap").scrollIntoView({behavior:"smooth", block:"start"}); }
+  }});
+  if(/[?&]cam=1/.test(location.search)){
+    if(window.history && history.replaceState) history.replaceState(null, "", location.pathname);
+    setTimeout(function(){ pp.open(true); }, 350);
+  }
   document.querySelectorAll(".chip[data-s]").forEach(function(b){
     b.addEventListener("click", function(){ var s = PS_SCANS[b.dataset.s]; txt.value = PS.L(s.bn, s.en); last = b.dataset.s; show(last); });
   });

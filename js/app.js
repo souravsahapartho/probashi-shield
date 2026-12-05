@@ -181,12 +181,13 @@
     cam.type = "file"; cam.accept = "image/*"; cam.setAttribute("capture", "environment"); cam.className = "sr-file"; cam.tabIndex = -1; cam.setAttribute("aria-hidden", "true");
     wrap.appendChild(cam);
     cam.addEventListener("change", function(){ var f = cam.files[0]; cam.value = ""; if(!f || bad(f)) return; PS.shrink(f, set); });
-    take.addEventListener("click", function(){
-      if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext){ cam.click(); return; }
-      PS.camera(set, function(reason){ PS.camHelp(reason, function(){ cam.click(); }, function(){ gal.click(); }); });
-    });
     rm.addEventListener("click", function(){ set(""); });
-    return {set:set};
+    function open(auto){
+      if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext){ if(!auto) cam.click(); return; }
+      PS.camera(set, function(reason){ PS.camHelp(reason, function(){ cam.click(); }, function(){ gal.click(); }); });
+    }
+    take.addEventListener("click", function(){ open(false); });
+    return {set:set, open:open};
   };
 
   PS.lightbox = function(src){
