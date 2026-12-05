@@ -12,7 +12,9 @@ document.addEventListener("psready", function(){
   }
   f.addEventListener("change", function(e){ if(e.target.name === "method") mode(); });
   var pp = PS.photoPicker({box:"vp", onchange:function(u){ photo = u; if(u) $("rec").checked = true; }});
+  document.body.appendChild($("printArea"));
   function risky(p){ return p.method === "cash" || !p.rec; }
+  document.body.appendChild($("printArea"));
   function paint(){
     var v = PS.state.vault || [], total = 0, bad = 0, norec = 0;
     v.forEach(function(p){ total += p.amt; if(risky(p)) bad++; if(!p.rec) norec++; });
@@ -55,7 +57,7 @@ document.addEventListener("psready", function(){
     var v = PS.state.vault || [], total = 0;
     var rows = v.map(function(p){ total += p.amt; var m = M[p.method] || M.cash, w = W[p.why] || W.other;
       return '<tr><td>' + PS.esc(p.date) + '</td><td>' + PS.esc(p.to) + '</td><td>' + PS.L(w[0], w[1]) + '</td><td>' + PS.taka(p.amt) + '</td><td>' + PS.L(m[0], m[1]) + (p.bank ? ", " + PS.esc(p.bank) : "") + (p.ref ? ", " + PS.esc(p.ref) : "") + '</td><td>' + (p.rec ? PS.L("আছে", "Yes") : PS.L("নেই", "No")) + '</td></tr>'; }).join("");
-    return '<h1>' + PS.L("পেমেন্টের তালিকা", "Payment record") + '</h1><p>' + PS.L("প্রবাসী শিল্ড রসিদ খাতা। মোট: ", "Probashi Shield receipt book. Total: ") + PS.taka(total) + '</p><table><thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে", "To") + '</th><th>' + PS.L("কিসের জন্য", "For") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Paid by") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    return '<div class="pdfhead"><span class="pdflogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="lgp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1368c4"/><stop offset="1" stop-color="#082f5c"/></linearGradient></defs><path d="M32 3 7 12.5v18.2C7 46.6 17.8 56.6 32 61c14.2-4.4 25-14.4 25-30.3V12.5L32 3z" fill="url(#lgp)"/><path d="M32 8.6 11.6 16.2v14.5c0 12.7 8.4 21 20.4 25.1 12-4.100 20.4-12.400 20.4-25.100V16.200L32 8.600z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/><path d="M13 40c8-9.500 20-19 38-21" fill="none" stroke="#f2b01e" stroke-width="4.200" stroke-linecap="round"/><path d="M44.500 14.500 52.500 18.200 47 25" fill="none" stroke="#f2b01e" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.500 35.500 28.500 42.500 43 28.500" fill="none" stroke="#fff" stroke-width="5.600" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>' + PS.L("প্রবাসী শিল্ড", "Probashi Shield") + '</b><br><small>' + PS.L("নিরাপদ অভিবাসন, প্রথম ধাপ থেকেই", "Safe migration, from the first step") + '</small></div></div><h1>' + PS.L("পেমেন্টের তালিকা", "Payment record") + '</h1><p>' + PS.L("প্রবাসী শিল্ড রসিদ খাতা। মোট: ", "Probashi Shield receipt book. Total: ") + PS.taka(total) + '</p><table><thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে", "To") + '</th><th>' + PS.L("কিসের জন্য", "For") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Paid by") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
   $("pdf").onclick = function(){
     if(!(PS.state.vault || []).length){ PS.toast(PS.L("আগে একটি পেমেন্ট যোগ করুন", "Add a payment first")); return; }

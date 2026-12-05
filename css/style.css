@@ -563,3 +563,5 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){box-shadow:none}
   .btn.alt:hover,.btn.alt:focus{background:inherit;color:inherit}
 }
 .help-sheet .btn{width:100%;margin-top:8px}.help-sheet ol{padding-left:20px;margin:8px 0}
+.pdfhead{display:flex;align-items:center;gap:12px;border-bottom:2px solid #0b4f9c;padding-bottom:10px;margin-bottom:14px}.pdflogo{width:44px;height:44px;display:block}.pdflogo svg{width:100%;height:100%}.pdfhead b{font-size:18px;color:#082f5c}.pdfhead small{color:#555}
+.brand svg{width:40px;height:40px;flex:none}

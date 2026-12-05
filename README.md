@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.svg" width="96" alt="Probashi Shield logo"></p>
+
 # Probashi Shield (প্রবাসী শিল্ড)
 
 A free, Bangla-first tool that helps aspiring migrant workers check a recruiting agent, the price and a job offer before paying, keeps a receipt book, and lets workers report scams.

@@ -197,7 +197,7 @@
   };
 
   var ICONS = {
-    shield:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.5 19.5 18 22 10.5-2.5 18-11 18-22V10L24 3z" fill="#0b4f9c"/><path d="M15 24l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    shield:'<svg viewBox="0 0 64 64" aria-hidden="true"> <defs> <linearGradient id="lgi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1368c4"/><stop offset="1" stop-color="#082f5c"/></linearGradient> </defs> <path d="M32 3 7 12.5v18.2C7 46.6 17.8 56.6 32 61c14.2-4.4 25-14.4 25-30.3V12.5L32 3z" fill="url(#lgi)"/> <path d="M32 8.6 11.6 16.2v14.5c0 12.7 8.4 21 20.4 25.1 12-4.100 20.4-12.400 20.4-25.100V16.200L32 8.600z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.4"/> <path d="M13 40c8-9.500 20-19 38-21" fill="none" stroke="#f2b01e" stroke-width="4.200" stroke-linecap="round"/> <path d="M44.500 14.500 52.500 18.200 47 25" fill="none" stroke="#f2b01e" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"/> <path d="M21.500 35.500 28.500 42.500 43 28.500" fill="none" stroke="#fff" stroke-width="5.600" stroke-linecap="round" stroke-linejoin="round"/> </svg>',
     search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>',
     coin:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.5 3-1.5s3 .6 3 1.7c0 2.3-6 1.2-6 3.6 0 1.1 1.3 1.7 3 1.7s3-.5 3-1.5"/></svg>',
     doc:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
