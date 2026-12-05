@@ -162,7 +162,15 @@
       return false;
     }
     gal.addEventListener("change", function(){ var f = gal.files[0]; if(!f || bad(f)) return; PS.shrink(f, set); });
-    take.addEventListener("click", function(){ PS.camera(set, function(){ gal.setAttribute("capture", "environment"); gal.click(); gal.removeAttribute("capture"); }); });
+    var cam = document.createElement("input");
+    cam.type = "file"; cam.accept = "image/*"; cam.setAttribute("capture", "environment"); cam.className = "sr-file"; cam.tabIndex = -1; cam.setAttribute("aria-hidden", "true");
+    wrap.appendChild(cam);
+    cam.addEventListener("change", function(){ var f = cam.files[0]; cam.value = ""; if(!f || bad(f)) return; PS.shrink(f, set); });
+    var touch = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+    take.addEventListener("click", function(){
+      if(touch || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext){ cam.click(); return; }
+      PS.camera(set, function(){ PS.toast(PS.L("ক্যামেরা চালু হয়নি। “গ্যালারি” থেকে ছবি বেছে নিন।", "The camera did not start. Choose a photo from the gallery.")); });
+    });
     rm.addEventListener("click", function(){ set(""); });
     return {set:set};
   };

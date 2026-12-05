@@ -6,8 +6,7 @@ document.addEventListener("psready", function(){
   function method(){ return f.querySelector("input[name=method]:checked").value; }
   function mode(){
     var m = method();
-    $("bankbox").hidden = m !== "bank";
-    $("refbox").hidden = m === "cash";
+    [["bankbox", m !== "bank"], ["refbox", m === "cash"]].forEach(function(x){ var el = $(x[0]); el.hidden = x[1]; el.style.display = x[1] ? "none" : ""; if(x[1]) el.querySelector("input").value = ""; });
     $("reflab").textContent = m === "bank" ? PS.L("স্লিপ বা রেফারেন্স নম্বর", "Slip or reference number") : PS.L("লেনদেন আইডি (TrxID)", "Transaction ID (TrxID)");
     $("notebox").querySelector("label").textContent = m === "cash" ? PS.L("কে উপস্থিত ছিলেন (নোট)", "Who was present (note)") : PS.L("নোট (ইচ্ছা হলে)", "Note (optional)");
   }
