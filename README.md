@@ -51,7 +51,10 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 
 ## AI tools and third-party sources used
 
-- Claude (Anthropic) was used to help write the HTML, CSS and JavaScript of this prototype.
+- Claude (Anthropic) was used to help write the HTML, CSS and JavaScript of this prototype, the fictional sample data in `js/data.js`, the Bangla and English page text, and the SVG logo and app icons.
+- ElevenLabs (text to speech, Bangla voice) generated the audio clips in `/audio`, which play on the Learn and Scan pages, and the narration of our pitch video. Those clips are AI-generated audio.
+- The browser's built-in speech synthesis is the fallback when a clip cannot play. It is a standard Web API, not a model we ship.
+- No AI model, outside API or OCR library runs in this site. The camera only captures a photo that stays in the user's own browser.
 - Fonts: Google Fonts (Source and Noto families).
 - Reference figures come from public news reports and official bodies listed on the About page. Reference cost caps are dated and must be confirmed with BMET.
 
