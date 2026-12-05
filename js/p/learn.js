@@ -53,7 +53,7 @@ document.addEventListener("psready", function(){
   wrapG.addEventListener("click", function(e){
     var b = e.target.closest("[data-g]"); if(!b) return;
     var g = G[Number(b.dataset.g)];
-    PS.listen(PS.L(g.t[0], g.t[1]) + ". " + g.s.map(function(x){ return PS.L(x[0], x[1]); }).join(" "));
+    PS.listen(PS.L(g.t[0], g.t[1]) + ". " + g.s.map(function(x){ return PS.L(x[0], x[1]); }).join(" "), "/audio/guide-" + b.dataset.g + ".mp3", b);
   });
   document.addEventListener("langchange", paint);
   paint();

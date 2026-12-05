@@ -1,35 +1,85 @@
 document.addEventListener("psready", function(){
-  var methodLabel = {bank:["ব্যাংক","Bank"],bkash:["বিকাশ / মোবাইল","bKash / mobile"],cash:["নগদ","Cash"]};
-  function paint(){
-    var v = PS.state.vault || [], total = 0, risky = 0;
-    v.forEach(function(p){ total += p.amt; if(p.method !== "bank" || !p.rec) risky++; });
-    document.getElementById("sum").innerHTML = '<dl class="kv" style="margin:0"><dt>' + PS.L("মোট দিয়েছেন", "Total paid") + '</dt><dd><b>' + PS.taka(total) + '</b></dd><dt>' + PS.L("পেমেন্ট সংখ্যা", "Payments") + '</dt><dd>' + PS.n(v.length) + '</dd><dt>' + PS.L("ঝুঁকিপূর্ণ", "Risky") + '</dt><dd>' + PS.n(risky) + '</dd></dl>' +
-      (risky ? '<div class="notice warn" style="margin-top:12px">' + PS.L("কিছু পেমেন্ট ব্যাংকের বাইরে বা রসিদ ছাড়া। অভিযোগ করতে হলে প্রমাণ দুর্বল হতে পারে। এজেন্টের কাছে রসিদ চান।", "Some payments were not by bank or have no receipt. Proof may be weak if you need to complain. Ask the agent for receipts.") + '</div>' : '');
-    var head = '<thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে", "To") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Method") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th><th></th></tr></thead>';
-    var body = v.length ? v.map(function(p, i){
-      var m = methodLabel[p.method];
-      return '<tr><td data-label="' + PS.L("তারিখ", "Date") + '">' + PS.esc(p.date) + '</td><td data-label="' + PS.L("কাকে", "To") + '">' + PS.esc(p.to) + '</td><td data-label="' + PS.L("টাকা", "Amount") + '">' + PS.taka(p.amt) + '</td><td data-label="' + PS.L("মাধ্যম", "Method") + '">' + PS.L(m[0], m[1]) + '</td><td data-label="' + PS.L("রসিদ", "Receipt") + '">' + (p.rec ? '<span class="badge ok">' + PS.L("আছে", "Yes") + '</span>' : '<span class="badge bad">' + PS.L("নেই", "No") + '</span>') + '</td><td><button class="btn alt sm" data-del="' + i + '">' + PS.L("মুছুন", "Delete") + '</button></td></tr>';
-    }).join("") : '<tr><td colspan="6" class="muted">' + PS.L("এখনো কোনো পেমেন্ট লেখা হয়নি।", "No payments recorded yet.") + '</td></tr>';
-    document.getElementById("tbl").innerHTML = head + '<tbody>' + body + '</tbody>';
+  var M = {bank:["ব্যাংক","Bank"],bkash:["বিকাশ","bKash"],nagad:["নগদ (অ্যাপ)","Nagad"],rocket:["রকেট","Rocket"],cash:["হাতে নগদ","Cash"]};
+  var W = {agent:["এজেন্টের ফি","Agent fee"],visa:["ভিসা","Visa"],medical:["মেডিকেল","Medical"],training:["প্রশিক্ষণ","Training"],ticket:["টিকিট","Ticket"],other:["অন্য","Other"]};
+  var f = document.getElementById("f"), photo = "";
+  var thumb = document.getElementById("thumb"), unshot = document.getElementById("unshot");
+  function $(id){ return document.getElementById(id); }
+  function method(){ return f.querySelector("input[name=method]:checked").value; }
+  function mode(){
+    var m = method();
+    $("bankbox").hidden = m !== "bank";
+    $("refbox").hidden = m === "cash";
+    $("reflab").textContent = m === "bank" ? PS.L("স্লিপ বা রেফারেন্স নম্বর", "Slip or reference number") : PS.L("লেনদেন আইডি (TrxID)", "Transaction ID (TrxID)");
+    $("notebox").querySelector("label").textContent = m === "cash" ? PS.L("কে উপস্থিত ছিলেন (নোট)", "Who was present (note)") : PS.L("নোট (ইচ্ছা হলে)", "Note (optional)");
   }
-  document.getElementById("f").addEventListener("submit", function(e){
+  f.addEventListener("change", function(e){ if(e.target.name === "method") mode(); });
+  $("shot").addEventListener("change", function(e){
+    var file = e.target.files[0]; if(!file) return;
+    PS.shrink(file, function(url){ photo = url; thumb.src = url; thumb.hidden = false; unshot.hidden = false; $("rec").checked = true; });
+  });
+  unshot.onclick = function(){ photo = ""; thumb.hidden = true; unshot.hidden = true; $("shot").value = ""; };
+  function risky(p){ return p.method === "cash" || !p.rec; }
+  function paint(){
+    var v = PS.state.vault || [], total = 0, bad = 0, norec = 0;
+    v.forEach(function(p){ total += p.amt; if(risky(p)) bad++; if(!p.rec) norec++; });
+    $("sum").innerHTML =
+      '<div><span>' + PS.L("মোট দিয়েছেন", "Total paid") + '</span><b>' + PS.taka(total) + '</b></div>' +
+      '<div><span>' + PS.L("পেমেন্ট", "Payments") + '</span><b>' + PS.n(v.length) + '</b></div>' +
+      '<div class="' + (bad ? "warn" : "") + '"><span>' + PS.L("দুর্বল প্রমাণ", "Weak proof") + '</span><b>' + PS.n(bad) + '</b></div>' +
+      '<p>' + (bad ? PS.L("নগদ বা রসিদহীন পেমেন্টের প্রমাণ দুর্বল। পরের বার ব্যাংক বা বিকাশে দিন এবং রসিদের ছবি তুলে রাখুন।", "Cash or receipt-less payments are weak proof. Next time pay by bank or bKash and photograph the receipt.") : PS.L("ভালো, সব পেমেন্টের প্রমাণ আছে।", "Good, every payment has proof.")) + '</p>';
+    var head = '<thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে ও কিসের জন্য", "To and for") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Paid by") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th><th></th></tr></thead>';
+    var body = v.length ? v.map(function(p, i){
+      var m = M[p.method] || M.cash, w = W[p.why] || W.other;
+      var how = PS.L(m[0], m[1]) + (p.bank ? " · " + PS.esc(p.bank) : "") + (p.ref ? '<br><span class="muted small">' + PS.esc(p.ref) + '</span>' : "");
+      var rc = p.photo ? '<button type="button" class="linkbtn" data-view="' + i + '">' + PS.L("ছবি দেখুন", "View photo") + '</button>' : (p.rec ? '<span class="badge ok">' + PS.L("আছে", "Yes") + '</span>' : '<span class="badge bad">' + PS.L("নেই", "No") + '</span>');
+      return '<tr><td data-label="' + PS.L("তারিখ", "Date") + '">' + PS.esc(p.date) + '</td><td data-label="' + PS.L("কাকে", "To") + '"><b>' + PS.esc(p.to) + '</b><br><span class="muted small">' + PS.L(w[0], w[1]) + (p.note ? " · " + PS.esc(p.note) : "") + '</span></td><td data-label="' + PS.L("টাকা", "Amount") + '">' + PS.taka(p.amt) + '</td><td data-label="' + PS.L("মাধ্যম", "Paid by") + '">' + how + '</td><td data-label="' + PS.L("রসিদ", "Receipt") + '">' + rc + '</td><td><button class="btn danger sm" type="button" data-del="' + i + '">' + PS.L("মুছুন", "Delete") + '</button></td></tr>';
+    }).join("") : '<tr><td colspan="6" class="muted">' + PS.L("এখনো কোনো পেমেন্ট লেখা হয়নি। উপরের ফর্মে লিখুন, অথবা নমুনা দেখুন।", "No payments yet. Add one above, or load a sample.") + '</td></tr>';
+    $("tbl").innerHTML = head + '<tbody>' + body + '</tbody>';
+  }
+  f.addEventListener("submit", function(e){
     e.preventDefault();
-    PS.state.vault.push({date:document.getElementById("date").value.trim(), to:document.getElementById("to").value.trim(), amt:Number(document.getElementById("amt").value), method:document.getElementById("method").value, rec:document.getElementById("rec").checked});
-    PS.save(); e.target.reset(); paint(); PS.toast(PS.L("সংরক্ষণ হয়েছে", "Saved"));
+    var m = method();
+    PS.state.vault.push({date:$("date").value, to:$("to").value.trim(), amt:Number($("amt").value), why:$("why").value, method:m, bank:m === "bank" ? $("bank").value.trim() : "", ref:m === "cash" ? "" : $("ref").value.trim(), note:$("note").value.trim(), rec:$("rec").checked, photo:photo});
+    PS.save(); f.reset(); unshot.onclick(); mode(); paint(); PS.toast(PS.L("সংরক্ষণ হয়েছে", "Saved"));
   });
-  document.getElementById("tbl").addEventListener("click", function(e){
-    var b = e.target.closest("[data-del]"); if(!b) return;
-    PS.confirm(PS.L("পেমেন্ট মুছবেন?", "Delete this payment?"), PS.L("এটি তালিকা থেকে সরে যাবে।", "It will be removed from your list."), PS.L("মুছুন", "Delete"), function(){ PS.state.vault.splice(Number(b.dataset.del), 1); PS.save(); paint(); }, true);
+  $("tbl").addEventListener("click", function(e){
+    var d = e.target.closest("[data-del]"), w = e.target.closest("[data-view]");
+    if(w){ PS.lightbox(PS.state.vault[Number(w.dataset.view)].photo); return; }
+    if(!d) return;
+    PS.confirm(PS.L("পেমেন্ট মুছবেন?", "Delete this payment?"), PS.L("এটি তালিকা থেকে সরে যাবে।", "It will be removed from your list."), PS.L("মুছুন", "Delete"), function(){ PS.state.vault.splice(Number(d.dataset.del), 1); PS.save(); paint(); }, true);
   });
-  document.getElementById("sample").onclick = function(){
+  $("sample").onclick = function(){
     PS.state.vault = [
-      {date:"2026-10-12", to:"আব্দুল করিম (দালাল)", amt:20000, method:"cash", rec:false},
-      {date:"2026-10-28", to:"পদ্মা ওভারসিজ এজেন্সি", amt:150000, method:"bank", rec:true},
-      {date:"2026-11-09", to:"পদ্মা ওভারসিজ এজেন্সি", amt:200000, method:"bkash", rec:false},
-      {date:"2026-11-20", to:"মেডিকেল সেন্টার, মতিঝিল", amt:6500, method:"cash", rec:true}
+      {date:"2026-10-12", to:"আব্দুল করিম (দালাল)", amt:20000, why:"agent", method:"cash", bank:"", ref:"", note:"গ্রামের বাড়িতে", rec:false, photo:""},
+      {date:"2026-10-28", to:"পদ্মা ওভারসিজ এজেন্সি", amt:150000, why:"agent", method:"bank", bank:"সোনালী ব্যাংক", ref:"স্লিপ 48213", note:"", rec:true, photo:""},
+      {date:"2026-11-09", to:"পদ্মা ওভারসিজ এজেন্সি", amt:200000, why:"visa", method:"bkash", bank:"", ref:"TrxID 9K4M2LQ7", note:"", rec:false, photo:""},
+      {date:"2026-11-20", to:"মেডিকেল সেন্টার, মতিঝিল", amt:6500, why:"medical", method:"nagad", bank:"", ref:"TrxID 7HD20PQ", note:"", rec:true, photo:""}
     ];
     PS.save(); paint(); PS.toast(PS.L("নমুনা পেমেন্ট যোগ হয়েছে", "Sample payments added"));
   };
-  document.addEventListener("langchange", paint);
-  paint();
+  function report(){
+    var v = PS.state.vault || [], total = 0;
+    var rows = v.map(function(p){ total += p.amt; var m = M[p.method] || M.cash, w = W[p.why] || W.other;
+      return '<tr><td>' + PS.esc(p.date) + '</td><td>' + PS.esc(p.to) + '</td><td>' + PS.L(w[0], w[1]) + '</td><td>' + PS.taka(p.amt) + '</td><td>' + PS.L(m[0], m[1]) + (p.bank ? ", " + PS.esc(p.bank) : "") + (p.ref ? ", " + PS.esc(p.ref) : "") + '</td><td>' + (p.rec ? PS.L("আছে", "Yes") : PS.L("নেই", "No")) + '</td></tr>'; }).join("");
+    return '<h1>' + PS.L("পেমেন্টের তালিকা", "Payment record") + '</h1><p>' + PS.L("প্রবাসী শিল্ড রসিদ খাতা। মোট: ", "Probashi Shield receipt book. Total: ") + PS.taka(total) + '</p><table><thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে", "To") + '</th><th>' + PS.L("কিসের জন্য", "For") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Paid by") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+  $("pdf").onclick = function(){
+    if(!(PS.state.vault || []).length){ PS.toast(PS.L("আগে একটি পেমেন্ট যোগ করুন", "Add a payment first")); return; }
+    $("printArea").innerHTML = report();
+    document.body.classList.add("printing");
+    PS.toast(PS.L("খুলে যাওয়া উইন্ডোতে “PDF হিসেবে সেভ” বেছে নিন", "In the window that opens, choose “Save as PDF”"));
+    setTimeout(function(){ window.print(); }, 400);
+  };
+  window.addEventListener("afterprint", function(){ document.body.classList.remove("printing"); });
+  $("share").onclick = function(){
+    var v = PS.state.vault || [];
+    if(!v.length){ PS.toast(PS.L("আগে একটি পেমেন্ট যোগ করুন", "Add a payment first")); return; }
+    var total = 0, text = v.map(function(p){ total += p.amt; var m = M[p.method] || M.cash; return p.date + " · " + p.to + " · " + p.amt + " BDT · " + PS.L(m[0], m[1]) + (p.ref ? " · " + p.ref : ""); }).join("\n");
+    text = PS.L("আমার পেমেন্টের তালিকা", "My payment record") + "\n" + text + "\n" + PS.L("মোট: ", "Total: ") + total + " BDT";
+    if(navigator.share){ navigator.share({title:"Probashi Shield", text:text}).catch(function(){}); }
+    else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){ PS.toast(PS.L("কপি হয়েছে। এখন যে কোনো জায়গায় পেস্ট করুন।", "Copied. Paste it anywhere.")); }); }
+  };
+  document.addEventListener("langchange", function(){ mode(); paint(); });
+  var d = new Date(); $("date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  mode(); paint();
 });

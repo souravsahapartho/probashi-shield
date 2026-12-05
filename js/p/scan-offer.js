@@ -1,5 +1,9 @@
 document.addEventListener("psready", function(){
   var txt = document.getElementById("txt"), out = document.getElementById("out"), last = null;
+  var prev = document.getElementById("prev"), rm = document.getElementById("rm");
+  function pick(e){ var f = e.target.files[0]; if(!f) return; PS.shrink(f, function(u){ prev.src = u; prev.hidden = false; rm.hidden = false; txt.focus(); }); }
+  document.getElementById("cam").addEventListener("change", pick); document.getElementById("gal").addEventListener("change", pick);
+  rm.onclick = function(){ prev.hidden = true; rm.hidden = true; document.getElementById("cam").value = ""; document.getElementById("gal").value = ""; };
   document.querySelectorAll(".chip[data-s]").forEach(function(b){
     b.addEventListener("click", function(){ var s = PS_SCANS[b.dataset.s]; txt.value = PS.L(s.bn, s.en); last = b.dataset.s; show(last); });
   });
@@ -23,6 +27,6 @@ document.addEventListener("psready", function(){
       '<h3>' + PS.L("কেন এই স্কোর", "Why this score") + '</h3><ul class="flags">' + flags + '</ul>' +
       '<div class="cta"><button class="btn alt sm" id="lis" type="button">' + PS.L("শুনুন", "Listen") + '</button><a class="btn alt sm" href="report.html">' + PS.L("এটি রিপোর্ট করুন", "Report this") + '</a></div>' +
       '</div></div>';
-    document.getElementById("lis").onclick = function(){ PS.listen(PS.L(s.advice.bn, s.advice.en) + ". " + s.flags.map(function(f){ return PS.L(f.bn, f.en); }).join(". ")); };
+    document.getElementById("lis").onclick = function(){ PS.listen(PS.L(s.advice.bn, s.advice.en) + ". " + s.flags.map(function(f){ return PS.L(f.bn, f.en); }).join(". "), "/audio/scan-" + k + ".mp3", this); };
   }
 });

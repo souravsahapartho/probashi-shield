@@ -2,6 +2,7 @@ document.addEventListener("psready", function(){
   var q = document.getElementById("q"), c = document.getElementById("c"), list = document.getElementById("list");
   function opts(){
     var cur = c.value, set = {};
+    if(!PS.state.agents || !PS.state.agents.length) return;
     PS.state.agents.forEach(function(a){ a.countries.forEach(function(x){ set[x] = 1; }); });
     c.innerHTML = '<option value="">' + PS.L("সব দেশ", "All countries") + '</option>' + Object.keys(set).sort().map(function(x){ return '<option value="' + x + '">' + PS.country(x) + '</option>'; }).join("");
     c.value = cur;

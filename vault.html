@@ -38,27 +38,46 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/" data-en="Home">হোম</a><span aria-hidden="true">/</span><span aria-current="page" data-en="Receipt book">রসিদ খাতা</span></nav>
   <h1 data-en="Receipt book">রসিদ খাতা</h1>
   <p class="muted" data-en="Write down every payment you make. If you are ever cheated, this list is your proof.">আপনি যত টাকা দেন সব লিখে রাখুন। কখনো প্রতারিত হলে এই তালিকাই আপনার প্রমাণ।</p>
-  <div class="grid g2" style="align-items:start">
-    <form class="panel" id="f">
-      <div class="ph" data-en="Add a payment">নতুন পেমেন্ট যোগ করুন</div>
-      <div class="pb">
-        <div class="field"><label for="date" data-en="Date">তারিখ</label><input id="date" type="text" inputmode="numeric" required data-ph-bn="যেমন: ২০২৬-১১-২৫" data-ph-en="e.g. 2026-11-25" placeholder="২০২৬-১১-২৫"></div>
-        <div class="field"><label for="to" data-en="Paid to (name)">কাকে দিয়েছেন (নাম)</label><input id="to" type="text" required></div>
+  <div class="vsum" id="sum"></div>
+  <form class="panel vform" id="f">
+    <div class="ph" data-en="Add a payment">নতুন পেমেন্ট যোগ করুন</div>
+    <div class="pb">
+      <div class="vgrid">
+        <div class="field"><label for="date" data-en="Date">তারিখ</label><input id="date" type="date" required></div>
+        <div class="field"><label for="to" data-en="Paid to">কাকে দিয়েছেন</label><input id="to" type="text" required autocomplete="off"></div>
         <div class="field"><label for="amt" data-en="Amount (BDT)">টাকার পরিমাণ</label><input id="amt" type="number" min="1" inputmode="numeric" required></div>
-        <div class="field"><label for="method" data-en="How did you pay?">কীভাবে দিয়েছেন?</label>
-          <select id="method"><option value="bank" data-en="Bank transfer">ব্যাংক</option><option value="bkash" data-en="bKash / mobile money">বিকাশ / মোবাইল ব্যাংকিং</option><option value="cash" data-en="Cash">নগদ</option></select></div>
-        <div class="field"><label><input type="checkbox" id="rec" style="width:20px;height:20px;vertical-align:middle;accent-color:#0b5d3b"> <span data-en="I received a receipt">আমি রসিদ পেয়েছি</span></label></div>
-        <button class="btn" type="submit" data-en="Save payment">পেমেন্ট সংরক্ষণ</button> <button class="btn ghost sm" type="button" id="sample" data-en="Load sample payments">নমুনা পেমেন্ট দেখুন</button>
+        <div class="field"><label for="why" data-en="What for">কিসের জন্য</label>
+          <select id="why"><option value="agent" data-en="Agent or service fee">এজেন্টের ফি</option><option value="visa" data-en="Visa or work permit">ভিসা বা ওয়ার্ক পারমিট</option><option value="medical" data-en="Medical test">মেডিকেল পরীক্ষা</option><option value="training" data-en="Training">প্রশিক্ষণ</option><option value="ticket" data-en="Air ticket">বিমান টিকিট</option><option value="other" data-en="Other">অন্য</option></select></div>
       </div>
-    </form>
-    <div>
-      <div class="panel" style="margin-bottom:16px"><div class="ph" data-en="Summary">সারসংক্ষেপ</div><div class="pb" id="sum"></div></div>
+      <fieldset class="how"><legend data-en="How did you pay?">কীভাবে দিয়েছেন?</legend>
+        <label><input type="radio" name="method" value="bank" checked><span data-en="Bank">ব্যাংক</span></label>
+        <label><input type="radio" name="method" value="bkash"><span data-en="bKash">বিকাশ</span></label>
+        <label><input type="radio" name="method" value="nagad"><span data-en="Nagad">নগদ (অ্যাপ)</span></label>
+        <label><input type="radio" name="method" value="rocket"><span data-en="Rocket">রকেট</span></label>
+        <label><input type="radio" name="method" value="cash"><span data-en="Cash in hand">হাতে নগদ টাকা</span></label>
+      </fieldset>
+      <div class="vgrid" id="extra">
+        <div class="field" id="bankbox"><label for="bank" data-en="Bank name">ব্যাংকের নাম</label><input id="bank" type="text" list="banks" autocomplete="off"><datalist id="banks"><option value="সোনালী ব্যাংক"><option value="জনতা ব্যাংক"><option value="অগ্রণী ব্যাংক"><option value="রূপালী ব্যাংক"><option value="ইসলামী ব্যাংক"><option value="ডাচ-বাংলা ব্যাংক"><option value="ব্র্যাক ব্যাংক"><option value="সিটি ব্যাংক"><option value="ইস্টার্ন ব্যাংক"><option value="পূবালী ব্যাংক"><option value="প্রবাসী কল্যাণ ব্যাংক"></datalist></div>
+        <div class="field" id="refbox"><label for="ref" id="reflab" data-en="Transaction ID or slip number">লেনদেন আইডি বা স্লিপ নম্বর</label><input id="ref" type="text" autocomplete="off"></div>
+        <div class="field" id="notebox"><label for="note" data-en="Note (optional)">নোট (ইচ্ছা হলে)</label><input id="note" type="text" autocomplete="off"></div>
+      </div>
+      <div class="vfoot">
+        <label class="chk"><input type="checkbox" id="rec"><span data-en="I got a receipt">রসিদ পেয়েছি</span></label>
+        <div class="photo" id="photoBox">
+          <label class="btn ghost sm" for="shot"><span data-en="Photo of receipt">রসিদের ছবি</span></label>
+          <input id="shot" class="sr-file" type="file" accept="image/*" capture="environment">
+          <img id="thumb" alt="" hidden><button type="button" class="linkbtn" id="unshot" hidden data-en="Remove">সরান</button>
+        </div>
+        <div class="vact"><button class="btn" type="submit" data-en="Save payment">সংরক্ষণ করুন</button></div>
+      </div>
     </div>
-  </div>
-  <div class="panel" style="margin-top:20px"><div class="ph" data-en="Your payments">আপনার পেমেন্টগুলো</div>
+  </form>
+  <div class="panel" style="margin-top:18px"><div class="ph"><span data-en="Your payments">আপনার পেমেন্ট</span>
+    <span class="vtools"><button class="btn ghost sm" type="button" id="sample" data-en="Load sample">নমুনা দেখুন</button><button class="btn alt sm" type="button" id="pdf" data-en="Download PDF">PDF ডাউনলোড</button><button class="btn alt sm" type="button" id="share" data-en="Share">শেয়ার</button></span></div>
     <div class="tablewrap"><table class="t stack" id="tbl"></table></div>
   </div>
-</div>
+  <div id="printArea" aria-hidden="true"></div>
+  </div>
 </section>
 </main>
 <div id="site-footer"><footer class="site-footer"><div class="wrap"><div class="cols"><div><div class="fbrand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 6 10v13c0 11 7.5 19.5 18 22 10.5-2.5 18-11 18-22V10L24 3z" fill="#f2b01e"/><path d="M15 24l6 6 12-13" fill="none" stroke="#061f3d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Probashi Shield">প্রবাসী শিল্ড</span></div><p data-en="A free tool that helps aspiring migrant workers check agents, costs and job offers before paying anything.">বিদেশ যেতে ইচ্ছুক কর্মীদের টাকা দেওয়ার আগে এজেন্ট, খরচ ও অফার যাচাই করতে সাহায্য করার একটি বিনামূল্যের টুল।</p></div><div><h4 data-en="Tools">টুল</h4><ul><li><a href="/check-agent" data-en="Check an agent">এজেন্ট যাচাই</a></li><li><a href="/cost-check" data-en="Check costs">খরচ যাচাই</a></li><li><a href="/scan-offer" data-en="Scan an offer">অফার স্ক্যান</a></li><li><a href="/tracker" data-en="Step tracker">ধাপ ট্র্যাকার</a></li><li><a href="/vault" data-en="Receipt book">রসিদ খাতা</a></li></ul></div><div><h4 data-en="Learn and report">জানুন ও জানান</h4><ul><li><a href="/learn" data-en="Tutorials">টিউটোরিয়াল</a></li><li><a href="/agents" data-en="Verified agents">যাচাইকৃত এজেন্ট</a></li><li><a href="/report" data-en="Report a scam">অভিযোগ জানান</a></li><li><a href="/about" data-en="About the project">প্রকল্প পরিচিতি</a></li></ul></div><div><h4 data-en="Official sources">সরকারি উৎস</h4><ul><li><a href="https://bmet.gov.bd" target="_blank" rel="noopener noreferrer">BMET</a></li><li><a href="https://baira.org.bd" target="_blank" rel="noopener noreferrer">BAIRA</a></li></ul></div></div><div class="legal"><p data-en="This tool does not replace official verification. Always confirm with BMET and your local District Employment and Manpower Office (DEMO). Sample agents and reports are fictional.">এই টুল সরকারি যাচাইয়ের বিকল্প নয়। সবসময় বিএমইটি ও স্থানীয় জেলা কর্মসংস্থান ও জনশক্তি অফিসে (DEMO) নিশ্চিত হয়ে নিন। নমুনা এজেন্ট ও অভিযোগ কাল্পনিক।</p><span>© 2026 Probashi Shield · <a class="adminlink" href="/admin" data-en="Admin (demo)">অ্যাডমিন (ডেমো)</a></span></div></div></footer><a class="totop" id="toTop" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a><nav class="tabbar" aria-label="Quick"><a href="/" data-k="home"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></i><span data-en="Home">হোম</span></a><a href="/check-agent" data-k="agent"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></i><span data-en="Agent">এজেন্ট</span></a><a href="/cost-check" data-k="cost"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-1.5 3-1.5s3 .6 3 1.7c0 2.3-6 1.2-6 3.6 0 1.1 1.3 1.7 3 1.7s3-.5 3-1.5"/></svg></i><span data-en="Cost">খরচ</span></a><a href="/scan-offer" data-k="scan"><i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></i><span data-en="Scan">স্ক্যান</span></a><button type="button" class="js-more" aria-label="Menu"><i><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></i><span data-en="More">আরও</span></button></nav></div>

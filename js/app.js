@@ -67,12 +67,56 @@
     bg.classList.add("open"); y2.focus();
   };
 
-  PS.listen = function(text){
+  var player = null;
+  function stopAudio(){
+    if(player){ player.pause(); player = null; }
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    document.querySelectorAll(".listen.on").forEach(function(x){ x.classList.remove("on"); });
+  }
+  function speak(text, btn){
     if(!("speechSynthesis" in window)){ PS.toast(PS.L("এই ব্রাউজারে শোনার সুবিধা নেই", "Listening is not supported in this browser")); return; }
-    window.speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = PS.lang === "bn" ? "bn-BD" : "en-US";
+    var vs = window.speechSynthesis.getVoices(), want = PS.lang === "bn" ? "bn" : "en";
+    var v = vs.filter(function(x){ return x.lang.toLowerCase().indexOf(want) === 0; })[0];
+    if(v) u.voice = v; else if(PS.lang === "bn") PS.toast(PS.L("এই ফোনে বাংলা কণ্ঠ নেই। সেটিংসে বাংলা ভয়েস ডাউনলোড করুন।", "No Bangla voice on this device. Install one in your phone settings."));
+    u.onend = function(){ if(btn) btn.classList.remove("on"); };
     window.speechSynthesis.speak(u);
+  }
+  PS.listen = function(text, audio, btn){
+    var was = btn && btn.classList.contains("on");
+    stopAudio();
+    if(was) return;
+    if(btn) btn.classList.add("on");
+    if(audio && PS.lang === "bn"){
+      var a = new Audio(audio);
+      a.onended = function(){ if(btn) btn.classList.remove("on"); player = null; };
+      a.onerror = function(){ player = null; speak(text, btn); };
+      player = a;
+      var pr = a.play(); if(pr && pr.catch) pr.catch(function(){ player = null; speak(text, btn); });
+    } else speak(text, btn);
+  };
+
+  PS.shrink = function(file, cb){
+    var r = new FileReader();
+    r.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var m = 900, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL("image/jpeg", 0.65));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  };
+
+  PS.lightbox = function(src){
+    var bg = document.createElement("div"); bg.className = "modal-bg open";
+    bg.innerHTML = '<div class="modal lb"><img alt="" src="' + src + '"><div class="row"><button class="btn alt" type="button">' + PS.L("বন্ধ করুন", "Close") + '</button></div></div>';
+    bg.addEventListener("click", function(e){ if(e.target === bg || e.target.tagName === "BUTTON") bg.remove(); });
+    document.body.appendChild(bg);
   };
 
   var ICONS = {
