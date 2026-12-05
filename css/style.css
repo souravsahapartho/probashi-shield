@@ -276,6 +276,25 @@ body[data-page=learn] #gloss,body[data-page=learn] #faq{columns:2 460px;column-g
 body[data-page=learn] #faq details,body[data-page=learn] #gloss>*{break-inside:avoid}
 body[data-page=about] .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 
+@media (max-width:1060px){
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .preview{margin:10px 0 0;max-width:none}
+  .g4,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .statbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .bento .b1{grid-column:span 12;grid-row:auto}
+  .bento .b2,.bento .b3,.bento .b4,.bento .b5{grid-column:span 6}
+  .site-footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm{grid-template-columns:1fr}
+  .adm nav{position:static;display:flex;overflow-x:auto}
+  .adm nav a{white-space:nowrap;border-bottom:0;border-right:1px solid var(--line)}
+  .adm nav a.on{box-shadow:inset 0 -4px 0 var(--brand)}
+  body[data-page=agent] main>section>.wrap,body[data-page=scan] main>section>.wrap,body[data-page=report] main>section>.wrap{display:block}
+  body[data-page=agent] form.panel,body[data-page=scan] form.panel,body[data-page=report] form.panel{position:static;margin-bottom:20px}
+  body[data-page=cost] .g2,body[data-page=vault] .g2{grid-template-columns:1fr}
+}
 @media (max-width:760px){
   .topstrip span:last-child{display:none}
   .g2,.g3{grid-template-columns:1fr}
@@ -463,3 +482,10 @@ body.menu-open{overflow:hidden}
 .brand b,.stat b,.kpi b,.fbrand,.score,.story q{font-family:var(--serif)}
 .hero h1,.band h2{font-family:var(--serif)}
 body{font-size:1.02rem;line-height:1.75}
+.hero::after{display:none}
+.hero::before{background:radial-gradient(800px 380px at 90% -10%,rgba(35,110,200,.35),transparent 70%)}
+.site-footer li{margin-bottom:2px}
+.site-footer li a,.site-footer .adminlink,.crumbs a,main li>a{display:inline-block;padding:7px 0}
+.site-footer .legal .adminlink{padding:7px 4px}
+@media (max-width:760px){.site-footer li a{padding:9px 0}}
+@media (max-width:480px){.badge{white-space:normal;border-radius:14px;line-height:1.4;padding:4px 11px}}

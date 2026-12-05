@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://probashi-shield-psi.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/check-agent</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/cost-check</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/scan-offer</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/tracker</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/vault</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/report</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/agents</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/learn</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://probashi-shield-psi.vercel.app/about</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/check-agent</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/cost-check</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/scan-offer</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/tracker</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/vault</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/report</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/agents</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/learn</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/about</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

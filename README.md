@@ -2,7 +2,13 @@
 
 A free, Bangla-first tool that helps aspiring migrant workers check a recruiting agent, the price and a job offer before paying, keeps a receipt book, and lets workers report scams.
 
-Aethermind 2026 · Category: Fintech and Financial Inclusion · SDG Target 10.7 (safe, orderly and regular migration)
+Live demo: https://probashi-shield-bd.vercel.app
+
+Aethermind 2026 · Track: Microfinance and Financial Inclusion · SDG Target 10.7 (safe, orderly and regular migration)
+
+## Why this fits the track
+
+Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents, and lose that money to fake agents and inflated fees. The tool helps them check an agent, compare the asked fee with the reference cost, understand loan cost and keep payment receipts before the money leaves their hands. That makes migration finance safer for people with little access to fair financial information.
 
 ## Status: Round 1 static prototype
 
@@ -17,21 +23,21 @@ This repository currently holds only a static frontend mockup and documentation,
 
 | Page | Purpose |
 |---|---|
-| `index.html` | Landing page |
-| `check-agent.html` | Check an agent by licence number |
-| `cost-check.html` | Compare an asked amount with the reference cost, plus loan cost calculator |
-| `scan-offer.html` | Offer scan (sample results) |
-| `tracker.html` | Migration step tracker |
-| `vault.html` | Receipt book |
-| `report.html` | Report a scam |
-| `agents.html` | Verified agent directory |
-| `learn.html` | Tutorials, glossary, FAQ with listen buttons |
-| `about.html` | Problem, business model, roadmap and sources |
-| `admin/index.html` | Admin panel (demo sign-in shown on the page) |
+| `/` | Landing page |
+| `/check-agent` | Check an agent by licence number |
+| `/cost-check` | Compare an asked amount with the reference cost, plus loan cost calculator |
+| `/scan-offer` | Offer scan (sample results) |
+| `/tracker` | Migration step tracker |
+| `/vault` | Receipt book |
+| `/report` | Report a scam |
+| `/agents` | Verified agent directory |
+| `/learn` | Tutorials, glossary, FAQ with listen buttons |
+| `/about` | Problem, business model, roadmap and sources |
+| `/admin` | Admin panel (demo sign-in shown on the page) |
 
 ## Run locally
 
-No build step. Open `index.html`, or serve the folder:
+No build step. Open `/`, or serve the folder:
 
 ```
 python3 -m http.server 8000
@@ -39,12 +45,12 @@ python3 -m http.server 8000
 
 ## Design notes
 
-Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, keyboard focus styles, responsive layouts from phone to desktop. Fonts: Noto Sans, Noto Serif and their Bengali versions from Google Fonts.
+Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, keyboard focus styles, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali from Google Fonts.
 
 ## AI tools and third-party sources used
 
 - Claude (Anthropic) was used to help write the HTML, CSS and JavaScript of this prototype.
-- Fonts: Google Fonts (Noto family).
+- Fonts: Google Fonts (Source and Noto families).
 - Reference figures come from public news reports and official bodies listed on the About page. Reference cost caps are dated and must be confirmed with BMET.
 
 ## Planned for the build phase (11-20 December 2026)

@@ -30,7 +30,7 @@ document.addEventListener("psready", function(){
   }
   function card(a){
     var ad = advice[a.status];
-    var cc = a.countries.join(", ");
+    var cc = a.countries.map(PS.country).join(", ");
     return '<div class="panel" style="margin-bottom:16px"><div class="pb">' +
       '<div class="result-head"><h3>' + PS.esc(PS.agentName(a)) + '</h3>' + PS.badge(a.status) + '</div>' +
       (ad ? '<div class="notice ' + ad.c + '">' + PS.L(ad.bn, ad.en) + '</div>' : '') +

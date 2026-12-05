@@ -7,6 +7,8 @@
 
   PS.lang = get("ps_lang", "bn");
   PS.big = get("ps_big", "0") === "1";
+  var CN = {"Saudi Arabia":"সৌদি আরব","Qatar":"কাতার","Kuwait":"কুয়েত","Malaysia":"মালয়েশিয়া","Oman":"ওমান","Bahrain":"বাহরাইন","Singapore":"সিঙ্গাপুর","UAE":"সংযুক্ত আরব আমিরাত","Libya":"লিবিয়া","Cambodia":"কম্বোডিয়া"};
+  PS.country = function(x){ return PS.lang === "bn" && CN[x] ? CN[x] : x; };
   PS.L = function(bn, en){ return PS.lang === "bn" ? bn : en; };
   PS.n = function(num){
     var s = Number(num).toLocaleString(PS.lang === "bn" ? "bn-BD" : "en-US");
