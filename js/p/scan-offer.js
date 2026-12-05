@@ -1,9 +1,6 @@
 document.addEventListener("psready", function(){
   var txt = document.getElementById("txt"), out = document.getElementById("out"), last = null;
-  var prev = document.getElementById("prev"), rm = document.getElementById("rm");
-  function pick(e){ var f = e.target.files[0]; if(!f) return; PS.shrink(f, function(u){ prev.src = u; prev.hidden = false; rm.hidden = false; txt.focus(); }); }
-  document.getElementById("cam").addEventListener("change", pick); document.getElementById("gal").addEventListener("change", pick);
-  rm.onclick = function(){ prev.hidden = true; rm.hidden = true; document.getElementById("cam").value = ""; document.getElementById("gal").value = ""; };
+  PS.photoPicker({box:"cap", onchange:function(u){ if(u) txt.focus(); }});
   document.querySelectorAll(".chip[data-s]").forEach(function(b){
     b.addEventListener("click", function(){ var s = PS_SCANS[b.dataset.s]; txt.value = PS.L(s.bn, s.en); last = b.dataset.s; show(last); });
   });

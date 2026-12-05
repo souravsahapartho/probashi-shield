@@ -24,7 +24,7 @@
     put(KEY, JSON.stringify(state));
   }
   PS.state = state;
-  PS.save = function(){ put(KEY, JSON.stringify(state)); };
+  PS.save = function(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ PS.toast(PS.L("সংরক্ষণের জায়গা ভরে গেছে। কিছু ছবি মুছে আবার চেষ্টা করুন।", "Storage is full. Delete some photos and try again.")); return false; } };
   PS.reset = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
 
   PS.statusMap = {
@@ -73,6 +73,8 @@
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
     document.querySelectorAll(".listen.on").forEach(function(x){ x.classList.remove("on"); });
   }
+  document.addEventListener("langchange", stopAudio);
+  window.addEventListener("pagehide", stopAudio);
   function speak(text, btn){
     if(!("speechSynthesis" in window)){ PS.toast(PS.L("এই ব্রাউজারে শোনার সুবিধা নেই", "Listening is not supported in this browser")); return; }
     var u = new SpeechSynthesisUtterance(text);
@@ -107,9 +109,62 @@
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
         cb(c.toDataURL("image/jpeg", 0.65));
       };
+      img.onerror = function(){ PS.toast(PS.L("ছবিটি খোলা গেল না", "Could not open that image")); };
       img.src = r.result;
     };
+    r.onerror = function(){ PS.toast(PS.L("ছবিটি পড়া গেল না", "Could not read that image")); };
     r.readAsDataURL(file);
+  };
+
+  PS.camera = function(cb, fallback){
+    var md = navigator.mediaDevices;
+    if(!md || !md.getUserMedia || !window.isSecureContext){ if(fallback) fallback(); return; }
+    var stream = null, facing = "environment";
+    var bg = document.createElement("div"); bg.className = "cam-bg"; bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true");
+    bg.innerHTML = '<div class="cam"><video playsinline muted autoplay></video><div class="cam-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="cam-hint">' + PS.L("কাগজটি ফ্রেমের ভেতরে রাখুন। আলো ভালো রাখুন।", "Keep the paper inside the frame. Use good light.") + '</p><div class="cam-bar"><button type="button" class="btn alt sm" data-c="x">' + PS.L("বাতিল", "Cancel") + '</button><button type="button" class="cam-shot" data-c="s" aria-label="' + PS.L("ছবি তুলুন", "Take photo") + '"></button><button type="button" class="btn alt sm" data-c="f">' + PS.L("ক্যামেরা বদলান", "Switch camera") + '</button></div></div>';
+    var v = bg.querySelector("video");
+    function stop(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } }
+    function close(){ stop(); document.removeEventListener("keydown", esc); bg.remove(); document.body.classList.remove("noscroll"); }
+    function esc(e){ if(e.key === "Escape") close(); }
+    function start(){
+      stop();
+      md.getUserMedia({video:{facingMode:{ideal:facing}, width:{ideal:1920}, height:{ideal:1080}}, audio:false}).then(function(st){
+        stream = st; v.srcObject = st; var p = v.play(); if(p && p.catch) p.catch(function(){});
+      }).catch(function(err){
+        close();
+        PS.toast(err && err.name === "NotAllowedError" ? PS.L("ক্যামেরার অনুমতি দেওয়া হয়নি। ফোনের ছবি তোলার অপশন খুলছি।", "Camera permission was denied. Opening the phone camera instead.") : PS.L("ক্যামেরা চালু করা গেল না। ফোনের ছবি তোলার অপশন খুলছি।", "Could not start the camera. Opening the phone camera instead."));
+        if(fallback) fallback();
+      });
+    }
+    bg.addEventListener("click", function(e){
+      var b = e.target.closest("[data-c]"); if(!b) return;
+      if(b.dataset.c === "x") close();
+      if(b.dataset.c === "f"){ facing = facing === "environment" ? "user" : "environment"; start(); }
+      if(b.dataset.c === "s"){
+        if(!v.videoWidth){ PS.toast(PS.L("ক্যামেরা তৈরি হচ্ছে, একটু অপেক্ষা করুন", "Camera is getting ready, wait a moment")); return; }
+        var k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+        var url = c.toDataURL("image/jpeg", 0.7); close(); cb(url);
+      }
+    });
+    document.addEventListener("keydown", esc);
+    document.body.appendChild(bg); document.body.classList.add("noscroll");
+    start();
+  };
+
+  PS.photoPicker = function(opts){
+    var wrap = document.getElementById(opts.box), prev = wrap.querySelector("img"), rm = wrap.querySelector("[data-rm]"), gal = wrap.querySelector("input[type=file]"), take = wrap.querySelector("[data-take]");
+    function set(url){ opts.value = url; if(url){ prev.src = url; prev.hidden = false; rm.hidden = false; } else { prev.removeAttribute("src"); prev.hidden = true; rm.hidden = true; gal.value = ""; } if(opts.onchange) opts.onchange(url); }
+    function bad(file){
+      if(!/^image\//.test(file.type)){ PS.toast(PS.L("শুধু ছবি বেছে নিন", "Please choose an image")); return true; }
+      if(file.size > 15 * 1024 * 1024){ PS.toast(PS.L("ছবিটি অনেক বড়। ছোট ছবি নিন।", "That image is too large. Pick a smaller one.")); return true; }
+      return false;
+    }
+    gal.addEventListener("change", function(){ var f = gal.files[0]; if(!f || bad(f)) return; PS.shrink(f, set); });
+    take.addEventListener("click", function(){ PS.camera(set, function(){ gal.setAttribute("capture", "environment"); gal.click(); gal.removeAttribute("capture"); }); });
+    rm.addEventListener("click", function(){ set(""); });
+    return {set:set};
   };
 
   PS.lightbox = function(src){

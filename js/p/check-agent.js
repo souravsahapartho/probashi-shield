@@ -19,7 +19,7 @@ document.addEventListener("psready", function(){
   };
   function run(){
     var v = q.value.trim();
-    if(!v){ out.innerHTML = ""; return; }
+    if(!v){ out.innerHTML = '<div class="notice info">' + PS.L("লাইসেন্স নম্বর বা এজেন্সির নাম লিখুন।", "Type a licence number or an agency name.") + '</div>'; return; }
     var res = find(v);
     if(!res.length){
       out.innerHTML = '<div class="notice bad"><b>' + PS.L("তালিকায় পাওয়া যায়নি", "Not found in the list") + '</b><br>' + PS.L("এই নম্বর বা নামে কোনো লাইসেন্সপ্রাপ্ত এজেন্সি মেলেনি। নম্বরটি আবার দেখুন। না মিললে টাকা বা পাসপোর্ট দেবেন না।", "No licensed agency matched this number or name. Check the number again. If it still does not match, do not give money or your passport.") + '</div>' +

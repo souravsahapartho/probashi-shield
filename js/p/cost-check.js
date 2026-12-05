@@ -9,6 +9,7 @@ document.addEventListener("psready", function(){
   function calc(){
     var c = PS_COSTS.filter(function(x){ return x.key === sel.value; })[0] || PS_COSTS[0];
     var a = Number(asked.value) || 0;
+    if(!(a > 0)){ res.innerHTML = '<div class="notice info">' + PS.L("এজেন্ট যত টাকা চেয়েছে তা লিখুন।", "Type the amount the agent asked for.") + '</div>'; return; }
     var ratio = a / c.cap, cls = "", head, msg;
     if(ratio <= 1){ head = PS.L("খরচ সীমার মধ্যে", "Within the reference cost"); msg = PS.L("এই অঙ্ক রেফারেন্স খরচের মধ্যে। তবুও বিস্তারিত হিসাব ও রসিদ চেয়ে নিন।", "This is within the reference cost. Still ask for an itemised breakdown and receipts."); }
     else if(ratio <= 1.25){ cls = "warn"; head = PS.L("একটু বেশি, সাবধান", "Slightly high, be careful"); msg = PS.L("সীমার চেয়ে কিছু বেশি চাওয়া হচ্ছে। কেন বেশি, লিখিতভাবে জিজ্ঞেস করুন।", "They are asking a little above the reference. Ask in writing why."); }
@@ -25,6 +26,8 @@ document.addEventListener("psready", function(){
   }
   function calcLoan(){
     var p = Number(loan.value) || 0, r = Number(rate.value) || 0, m = Number(months.value) || 0;
+    if(!(p > 0) || !(m >= 1)){ lres.innerHTML = '<div class="notice info">' + PS.L("ঋণের পরিমাণ ও মাস লিখুন।", "Enter the loan amount and the number of months.") + '</div>'; return; }
+    if(r < 0) r = 0;
     var interest = p * (r / 100) * m, total = p + interest;
     lres.innerHTML = '<dl class="kv" style="margin:0"><dt>' + PS.L("মোট সুদ", "Total interest") + '</dt><dd><b>' + PS.taka(Math.round(interest)) + '</b></dd>' +
       '<dt>' + PS.L("মোট ফেরত", "Total to repay") + '</dt><dd><b>' + PS.taka(Math.round(total)) + '</b></dd>' +

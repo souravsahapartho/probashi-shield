@@ -45,7 +45,7 @@
       <div class="vgrid">
         <div class="field"><label for="date" data-en="Date">তারিখ</label><input id="date" type="date" required></div>
         <div class="field"><label for="to" data-en="Paid to">কাকে দিয়েছেন</label><input id="to" type="text" required autocomplete="off"></div>
-        <div class="field"><label for="amt" data-en="Amount (BDT)">টাকার পরিমাণ</label><input id="amt" type="number" min="1" inputmode="numeric" required></div>
+        <div class="field"><label for="amt" data-en="Amount (BDT)">টাকার পরিমাণ</label><input id="amt" type="number" min="1" max="100000000" inputmode="numeric" required></div>
         <div class="field"><label for="why" data-en="What for">কিসের জন্য</label>
           <select id="why"><option value="agent" data-en="Agent or service fee">এজেন্টের ফি</option><option value="visa" data-en="Visa or work permit">ভিসা বা ওয়ার্ক পারমিট</option><option value="medical" data-en="Medical test">মেডিকেল পরীক্ষা</option><option value="training" data-en="Training">প্রশিক্ষণ</option><option value="ticket" data-en="Air ticket">বিমান টিকিট</option><option value="other" data-en="Other">অন্য</option></select></div>
       </div>
@@ -63,11 +63,7 @@
       </div>
       <div class="vfoot">
         <label class="chk"><input type="checkbox" id="rec"><span data-en="I got a receipt">রসিদ পেয়েছি</span></label>
-        <div class="photo" id="photoBox">
-          <label class="btn ghost sm" for="shot"><span data-en="Photo of receipt">রসিদের ছবি</span></label>
-          <input id="shot" class="sr-file" type="file" accept="image/*" capture="environment">
-          <img id="thumb" alt="" hidden><button type="button" class="linkbtn" id="unshot" hidden data-en="Remove">সরান</button>
-        </div>
+        <div class="photo capture" id="vp"><button type="button" class="btn ghost sm" data-take data-en="Photo of receipt">রসিদের ছবি তুলুন</button><label class="btn ghost sm" for="vpg" data-en="From gallery">গ্যালারি</label><input id="vpg" class="sr-file" type="file" accept="image/*"><img alt="" hidden><button type="button" class="linkbtn" data-rm hidden data-en="Remove">সরান</button></div>
         <div class="vact"><button class="btn" type="submit" data-en="Save payment">সংরক্ষণ করুন</button></div>
       </div>
     </div>

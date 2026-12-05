@@ -45,13 +45,7 @@
     <div class="pb">
       <div class="field">
         <label data-en="Photo of the offer letter or message">অফার চিঠি বা মেসেজের ছবি</label>
-        <div class="capture" id="cap">
-          <label class="btn alt sm" for="cam"><span data-en="Take a photo">ছবি তুলুন</span></label>
-          <label class="btn ghost sm" for="gal"><span data-en="Choose from gallery">গ্যালারি থেকে নিন</span></label>
-          <input id="cam" class="sr-file" type="file" accept="image/*" capture="environment">
-          <input id="gal" class="sr-file" type="file" accept="image/*">
-          <img id="prev" alt="" hidden><button type="button" class="linkbtn" id="rm" hidden data-en="Remove photo">ছবি সরান</button>
-        </div>
+        <div class="capture" id="cap"><button type="button" class="btn alt sm" data-take data-en="Take a photo">ছবি তুলুন</button><label class="btn ghost sm" for="capg" data-en="Choose from gallery">গ্যালারি থেকে নিন</label><input id="capg" class="sr-file" type="file" accept="image/*"><img alt="" hidden><button type="button" class="linkbtn" data-rm hidden data-en="Remove photo">ছবি সরান</button></div>
         <p class="hint" id="capnote" data-en="The photo stays on your phone. Reading the words from a photo is coming soon, so for now type or paste what it says, or pick a sample.">ছবি আপনার ফোনেই থাকে। ছবি থেকে লেখা পড়ার সুবিধা শিগগিরই আসছে। আপাতত ছবিতে যা লেখা আছে তা নিচে লিখুন বা পেস্ট করুন, অথবা একটি নমুনা বেছে নিন।</p>
       </div>
       <div class="field">

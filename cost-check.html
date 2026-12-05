@@ -44,7 +44,7 @@
       <div class="ph" data-en="1. Compare with the reference cost">১. রেফারেন্স খরচের সাথে তুলনা</div>
       <div class="pb">
         <div class="field"><label for="country" data-en="Country">দেশ</label><select id="country"></select></div>
-        <div class="field"><label for="asked" data-en="Amount the agent asked (BDT)">এজেন্ট যত টাকা চেয়েছে (টাকা)</label><input id="asked" type="number" inputmode="numeric" min="0" step="1000" value="500000"></div>
+        <div class="field"><label for="asked" data-en="Amount the agent asked (BDT)">এজেন্ট যত টাকা চেয়েছে (টাকা)</label><input id="asked" type="number" inputmode="numeric" min="1" max="100000000" step="1000" value="500000"></div>
         <div id="res" aria-live="polite"></div>
         <p class="hint" id="srcnote"></p>
       </div>
@@ -53,8 +53,8 @@
     <div class="panel">
       <div class="ph" data-en="2. What will a loan really cost?">২. ঋণ নিলে আসলে কত লাগবে?</div>
       <div class="pb">
-        <div class="field"><label for="loan" data-en="Amount you will borrow (BDT)">ঋণের পরিমাণ (টাকা)</label><input id="loan" type="number" inputmode="numeric" min="0" step="1000" value="300000"></div>
-        <div class="field"><label for="rate" data-en="Interest per month (%)">মাসিক সুদ (%)</label><input id="rate" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+        <div class="field"><label for="loan" data-en="Amount you will borrow (BDT)">ঋণের পরিমাণ (টাকা)</label><input id="loan" type="number" inputmode="numeric" min="1" max="100000000" step="1000" value="300000"></div>
+        <div class="field"><label for="rate" data-en="Interest per month (%)">মাসিক সুদ (%)</label><input id="rate" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="3"></div>
         <div class="field"><label for="months" data-en="Months to repay">কত মাসে শোধ করবেন</label><input id="months" type="number" inputmode="numeric" min="1" max="60" value="12"></div>
         <div id="loanres" aria-live="polite"></div>
         <p class="hint" data-en="Simple interest. Informal lenders often charge 2–4% a month, which is 24–48% a year.">সরল সুদ। অনানুষ্ঠানিক মহাজনরা প্রায়ই মাসে ২–৪% নেয়, যা বছরে ২৪–৪৮%।</p>

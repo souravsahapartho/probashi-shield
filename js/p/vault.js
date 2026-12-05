@@ -2,7 +2,6 @@ document.addEventListener("psready", function(){
   var M = {bank:["ব্যাংক","Bank"],bkash:["বিকাশ","bKash"],nagad:["নগদ (অ্যাপ)","Nagad"],rocket:["রকেট","Rocket"],cash:["হাতে নগদ","Cash"]};
   var W = {agent:["এজেন্টের ফি","Agent fee"],visa:["ভিসা","Visa"],medical:["মেডিকেল","Medical"],training:["প্রশিক্ষণ","Training"],ticket:["টিকিট","Ticket"],other:["অন্য","Other"]};
   var f = document.getElementById("f"), photo = "";
-  var thumb = document.getElementById("thumb"), unshot = document.getElementById("unshot");
   function $(id){ return document.getElementById(id); }
   function method(){ return f.querySelector("input[name=method]:checked").value; }
   function mode(){
@@ -13,11 +12,7 @@ document.addEventListener("psready", function(){
     $("notebox").querySelector("label").textContent = m === "cash" ? PS.L("কে উপস্থিত ছিলেন (নোট)", "Who was present (note)") : PS.L("নোট (ইচ্ছা হলে)", "Note (optional)");
   }
   f.addEventListener("change", function(e){ if(e.target.name === "method") mode(); });
-  $("shot").addEventListener("change", function(e){
-    var file = e.target.files[0]; if(!file) return;
-    PS.shrink(file, function(url){ photo = url; thumb.src = url; thumb.hidden = false; unshot.hidden = false; $("rec").checked = true; });
-  });
-  unshot.onclick = function(){ photo = ""; thumb.hidden = true; unshot.hidden = true; $("shot").value = ""; };
+  var pp = PS.photoPicker({box:"vp", onchange:function(u){ photo = u; if(u) $("rec").checked = true; }});
   function risky(p){ return p.method === "cash" || !p.rec; }
   function paint(){
     var v = PS.state.vault || [], total = 0, bad = 0, norec = 0;
@@ -40,7 +35,7 @@ document.addEventListener("psready", function(){
     e.preventDefault();
     var m = method();
     PS.state.vault.push({date:$("date").value, to:$("to").value.trim(), amt:Number($("amt").value), why:$("why").value, method:m, bank:m === "bank" ? $("bank").value.trim() : "", ref:m === "cash" ? "" : $("ref").value.trim(), note:$("note").value.trim(), rec:$("rec").checked, photo:photo});
-    PS.save(); f.reset(); unshot.onclick(); mode(); paint(); PS.toast(PS.L("সংরক্ষণ হয়েছে", "Saved"));
+    if(!PS.save()){ PS.state.vault.pop(); return; } f.reset(); pp.set(""); setToday(); mode(); paint(); PS.toast(PS.L("সংরক্ষণ হয়েছে", "Saved"));
   });
   $("tbl").addEventListener("click", function(e){
     var d = e.target.closest("[data-del]"), w = e.target.closest("[data-view]");
@@ -80,6 +75,6 @@ document.addEventListener("psready", function(){
     else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){ PS.toast(PS.L("কপি হয়েছে। এখন যে কোনো জায়গায় পেস্ট করুন।", "Copied. Paste it anywhere.")); }); }
   };
   document.addEventListener("langchange", function(){ mode(); paint(); });
-  var d = new Date(); $("date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-  mode(); paint();
+  function setToday(){ var d = new Date(); $("date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); $("date").max = $("date").value; }
+  setToday(); mode(); paint();
 });
