@@ -22,7 +22,7 @@ document.addEventListener("psready", function(){
       '<div class="result-head"><div class="score ' + cls + '" aria-label="score">' + PS.n(s.score) + '</div><div><h3>' + level + '</h3><p class="muted" style="margin:0">' + PS.L("১০০-এর মধ্যে ঝুঁকির স্কোর", "Risk score out of 100") + '</p></div></div>' +
       '<div class="notice ' + (cls || "ok") + '"><b>' + PS.L(s.advice.bn, s.advice.en) + '</b></div>' +
       '<h3>' + PS.L("কেন এই স্কোর", "Why this score") + '</h3><ul class="flags">' + flags + '</ul>' +
-      '<div class="cta"><button class="btn alt sm" id="lis" type="button">' + PS.L("শুনুন", "Listen") + '</button><a class="btn alt sm" href="report.html">' + PS.L("এটি রিপোর্ট করুন", "Report this") + '</a></div>' +
+      '<div class="cta"><button class="btn alt sm listen" id="lis" type="button">' + PS.L("শুনুন", "Listen") + '</button><a class="btn alt sm" href="report.html">' + PS.L("এটি রিপোর্ট করুন", "Report this") + '</a></div>' +
       '</div></div>';
     document.getElementById("lis").onclick = function(){ PS.listen(PS.L(s.advice.bn, s.advice.en) + ". " + s.flags.map(function(f){ return PS.L(f.bn, f.en); }).join(". "), "/audio/scan-" + k + ".mp3", this); };
   }
