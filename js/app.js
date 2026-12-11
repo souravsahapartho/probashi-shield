@@ -32,6 +32,10 @@
     expired:{c:"warn",bn:"লাইসেন্সের মেয়াদ শেষ",en:"Licence expired"},
     suspended:{c:"bad",bn:"সাময়িক বাতিল",en:"Suspended"},
     review:{c:"warn",bn:"পর্যালোচনাধীন",en:"Under review"},
+    active:{c:"ok",bn:"লাইসেন্স চালু",en:"Licence active"},
+    cancelled:{c:"bad",bn:"লাইসেন্স বাতিল",en:"Licence cancelled"},
+    server_locked:{c:"bad",bn:"লাইসেন্স লক করা",en:"Licence locked"},
+    lapsed:{c:"warn",bn:"মেয়াদের তারিখ পার",en:"Validity date passed"},
     notfound:{c:"bad",bn:"তালিকায় নেই",en:"Not found"}
   };
   PS.badge = function(status){

@@ -1,49 +1,65 @@
 document.addEventListener("psready", function(){
   var q = document.getElementById("q"), out = document.getElementById("out");
-  var samples = ["RL-D101","RL-D106","RL-D107","RL-D108","RL-X999"];
+  var samples = ["RL1857","RL2058","RL0345","Abid","RL9999"];
+  var seq = 0, last = null;
   document.getElementById("chips").innerHTML = samples.map(function(s){ return '<button type="button" class="chip" data-v="' + s + '">' + s + '</button>'; }).join("");
   document.getElementById("chips").addEventListener("click", function(e){ var b = e.target.closest(".chip"); if(b){ q.value = b.dataset.v; run(); } });
   document.getElementById("f").addEventListener("submit", function(e){ e.preventDefault(); run(); });
-  document.addEventListener("langchange", function(){ if(q.value.trim()) run(); });
+  document.addEventListener("langchange", function(){ if(last) render(last); });
 
-  var norm = function(s){ return String(s).toLowerCase().replace(/[\s\-]/g, ""); };
-  function find(v){
-    var n = norm(v);
-    return PS.state.agents.filter(function(a){ return norm(a.rl) === n || norm(a.name).indexOf(n) > -1 || norm(a.nameEn).indexOf(n) > -1; });
-  }
   var advice = {
-    verified:{c:"ok",bn:"লাইসেন্স বৈধ। তবুও চুক্তি লিখিত নিন, ব্যাংকে টাকা দিন, রসিদ রাখুন।",en:"Licence is valid. Still get a written contract, pay through the bank and keep receipts."},
-    expired:{c:"warn",bn:"লাইসেন্সের মেয়াদ শেষ। নবায়নের প্রমাণ না দেখা পর্যন্ত টাকা দেবেন না।",en:"Licence expired. Do not pay until they show proof of renewal."},
-    suspended:{c:"bad",bn:"এই এজেন্সি সাময়িক বাতিল। এর মাধ্যমে কোনো টাকা বা কাগজ দেবেন না।",en:"This agency is suspended. Do not give money or documents."},
-    review:{c:"warn",bn:"অভিযোগ পর্যালোচনা চলছে। সাবধানে এগোন, অন্য এজেন্সির সাথেও তুলনা করুন।",en:"Complaints are under review. Be careful and compare with other agencies."}
+    active:{c:"ok",bn:"বিএমইটির তালিকায় লাইসেন্স চালু আছে। তবুও লিখিত চুক্তি নিন, ব্যাংকে টাকা দিন, রসিদ রাখুন।",en:"BMET lists this licence as active. Still get a written contract, pay through the bank and keep receipts."},
+    lapsed:{c:"warn",bn:"তালিকায় চালু লেখা, কিন্তু মেয়াদের তারিখ পার হয়ে গেছে। নবায়নের কাগজ না দেখা পর্যন্ত টাকা দেবেন না।",en:"Listed as active, but the validity date has passed. Do not pay until they show the renewal."},
+    expired:{c:"warn",bn:"লাইসেন্সের মেয়াদ শেষ। নবায়নের প্রমাণ না দেখা পর্যন্ত টাকা বা পাসপোর্ট দেবেন না।",en:"Licence expired. Do not give money or your passport until they show proof of renewal."},
+    cancelled:{c:"bad",bn:"এই লাইসেন্স বাতিল। এই এজেন্সির মাধ্যমে কোনো টাকা বা কাগজ দেবেন না।",en:"This licence is cancelled. Do not give money or documents through this agency."},
+    suspended:{c:"bad",bn:"এই লাইসেন্স সাময়িক বাতিল। এর মাধ্যমে কোনো টাকা বা কাগজ দেবেন না।",en:"This licence is suspended. Do not give money or documents."},
+    server_locked:{c:"bad",bn:"সরকারি সিস্টেমে এই লাইসেন্স লক করা। জেলা কর্মসংস্থান অফিসে জিজ্ঞেস না করে টাকা দেবেন না।",en:"This licence is locked in the government system. Ask your district employment office before paying."}
   };
+
   function run(){
     var v = q.value.trim();
-    if(!v){ out.innerHTML = '<div class="notice info">' + PS.L("লাইসেন্স নম্বর বা এজেন্সির নাম লিখুন।", "Type a licence number or an agency name.") + '</div>'; return; }
-    var res = find(v);
-    if(!res.length){
-      out.innerHTML = '<div class="notice bad"><b>' + PS.L("তালিকায় পাওয়া যায়নি", "Not found in the list") + '</b><br>' + PS.L("এই নম্বর বা নামে কোনো লাইসেন্সপ্রাপ্ত এজেন্সি মেলেনি। নম্বরটি আবার দেখুন। না মিললে টাকা বা পাসপোর্ট দেবেন না।", "No licensed agency matched this number or name. Check the number again. If it still does not match, do not give money or your passport.") + '</div>' +
-        '<a class="btn alt" href="report.html?rl=' + encodeURIComponent(v) + '">' + PS.L("এই এজেন্টকে রিপোর্ট করুন", "Report this agent") + '</a>';
+    if(!v){ out.innerHTML = '<div class="notice info">' + PS.L("লাইসেন্স নম্বর বা এজেন্সির নাম লিখুন।", "Type a licence number or an agency name.") + '</div>'; last = null; return; }
+    var mine = ++seq;
+    out.innerHTML = '<div class="notice info">' + PS.L("খোঁজা হচ্ছে…", "Searching…") + '</div>';
+    fetch("/api/agencies?q=" + encodeURIComponent(v), {headers:{Accept:"application/json"}})
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(data){ if(mine === seq){ last = data; render(data); } })
+      .catch(function(){ if(mine === seq){ last = null; out.innerHTML = '<div class="notice warn">' + PS.L("এখন তালিকা খোলা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন, অথবা বিএমইটির ওয়েবসাইটে নম্বরটি দেখুন।", "The list can't be reached right now. Try again in a moment, or check the number on BMET's website.") + '</div>'; } });
+  }
+
+  function render(data){
+    if(!data.results.length){
+      out.innerHTML = '<div class="notice bad"><b>' + PS.L("বিএমইটির তালিকায় পাওয়া যায়নি", "Not found in BMET's list") + '</b><br>' +
+        PS.L("এই নম্বর বা নামে কোনো লাইসেন্সপ্রাপ্ত এজেন্সি মেলেনি। নম্বরটি আবার দেখুন। না মিললে টাকা বা পাসপোর্ট দেবেন না।", "No licensed agency matched this number or name. Check the number again. If it still does not match, do not give money or your passport.") + '</div>' +
+        '<a class="btn alt" href="report.html?rl=' + encodeURIComponent(data.query) + '">' + PS.L("এই এজেন্টকে রিপোর্ট করুন", "Report this agent") + '</a>';
       return;
     }
-    out.innerHTML = res.map(card).join("");
+    out.innerHTML = data.results.map(card).join("");
   }
+
+  function fmtDate(iso){
+    if(!iso) return "-";
+    var d = new Date(iso + (iso.length === 10 ? "T00:00:00" : ""));
+    return d.toLocaleDateString(PS.lang === "bn" ? "bn-BD" : "en-GB", {day:"numeric", month:"short", year:"numeric"});
+  }
+
   function card(a){
-    var ad = advice[a.status];
-    var cc = a.countries.map(PS.country).join(", ");
+    var key = a.licenceStatus === "active" && a.validityLapsed ? "lapsed" : a.licenceStatus;
+    var ad = advice[key];
+    var src = a.source;
     return '<div class="panel" style="margin-bottom:16px"><div class="pb">' +
-      '<div class="result-head"><h3>' + PS.esc(PS.agentName(a)) + '</h3>' + PS.badge(a.status) + '</div>' +
+      '<div class="result-head"><h3>' + PS.esc(a.name) + '</h3>' + PS.badge(key) + '</div>' +
       (ad ? '<div class="notice ' + ad.c + '">' + PS.L(ad.bn, ad.en) + '</div>' : '') +
+      (a.confirmedReports ? '<div class="notice warn">' + PS.L("যাচাই করা অভিযোগ: ", "Confirmed complaints: ") + PS.n(a.confirmedReports) + '</div>' : '') +
       '<dl class="kv" style="margin:0">' +
-      '<dt>' + PS.L("লাইসেন্স নম্বর", "Licence no.") + '</dt><dd>' + PS.esc(a.rl) + '</dd>' +
-      '<dt>' + PS.L("জেলা", "District") + '</dt><dd>' + PS.esc(PS.L(a.district, a.districtEn)) + '</dd>' +
-      '<dt>' + PS.L("দেশ", "Countries") + '</dt><dd>' + PS.esc(cc) + '</dd>' +
-      '<dt>' + PS.L("চালু", "Operating since") + '</dt><dd>' + PS.n(a.since) + '</dd>' +
-      '<dt>' + PS.L("অভিযোগ", "Complaints") + '</dt><dd>' + PS.n(a.complaints) + '</dd>' +
-      '<dt>' + PS.L("কর্মীদের রেটিং", "Worker rating") + '</dt><dd>' + a.rating + ' / 5 (' + PS.n(a.reviews) + ' ' + PS.L("রিভিউ", "reviews") + ')</dd>' +
-      '<dt>' + PS.L("সর্বশেষ যাচাই", "Last checked") + '</dt><dd>' + PS.esc(a.checked) + '</dd></dl>' +
+      '<dt>' + PS.L("লাইসেন্স নম্বর", "Licence no.") + '</dt><dd>' + PS.esc(a.rlNo) + '</dd>' +
+      '<dt>' + PS.L("মেয়াদ", "Valid until") + '</dt><dd>' + PS.esc(fmtDate(a.validUntil)) + '</dd>' +
+      '<dt>' + PS.L("ঠিকানা", "Address") + '</dt><dd>' + PS.esc(a.address || "-") + '</dd>' +
+      '<dt>' + PS.L("অফিসের ফোন", "Office phone") + '</dt><dd>' + PS.esc(a.phone || "-") + '</dd>' +
+      '</dl>' +
+      '<p class="hint" style="margin-top:12px">' + PS.L("উৎস: ", "Source: ") + PS.esc(src.name) + ', ' + PS.L("হালনাগাদ ", "imported ") + PS.esc(fmtDate(src.importedAt)) + '</p>' +
       '<div class="cta"><a class="btn alt sm" href="cost-check.html">' + PS.L("খরচ যাচাই করুন", "Check the cost") + '</a>' +
-      '<a class="btn alt sm" href="report.html?rl=' + encodeURIComponent(a.rl) + '">' + PS.L("রিপোর্ট করুন", "Report") + '</a></div>' +
+      '<a class="btn alt sm" href="report.html?rl=' + encodeURIComponent(a.rlNo) + '">' + PS.L("রিপোর্ট করুন", "Report") + '</a></div>' +
       '</div></div>';
   }
 });
