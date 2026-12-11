@@ -1,0 +1,63 @@
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const port = Number(process.env.PORT) || 3000;
+
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".mp3": "audio/mpeg",
+  ".webmanifest": "application/manifest+json"
+};
+
+const routes = new Map();
+
+async function apiHandler(name) {
+  if (!routes.has(name)) {
+    routes.set(name, import(new URL(`../api/${name}.js`, import.meta.url).href).then(m => m.default).catch(() => null));
+  }
+  return routes.get(name);
+}
+
+async function fileFor(pathname) {
+  const clean = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[\/\\])+/, "");
+  if (/(^|[\/\\])(\.|node_modules|server|scripts|db|test)/.test(clean)) return null;
+  const tries = clean.endsWith("/") ? [clean + "index.html"] : [clean, clean + ".html", clean + "/index.html"];
+  for (const t of tries) {
+    const p = join(root, t);
+    try {
+      if ((await stat(p)).isFile()) return p;
+    } catch {}
+  }
+  return null;
+}
+
+createServer(async (req, res) => {
+  const url = new URL(req.url, `http://localhost:${port}`);
+  if (url.pathname.startsWith("/api/")) {
+    const handler = await apiHandler(url.pathname.slice(5).replace(/\/$/, ""));
+    if (!handler) {
+      res.writeHead(404, { "Content-Type": "application/json" });
+      return res.end('{"error":"not_found"}');
+    }
+    req.query = Object.fromEntries(url.searchParams);
+    return handler(req, res);
+  }
+  const file = await fileFor(url.pathname);
+  if (!file) {
+    res.writeHead(404, { "Content-Type": types[".html"] });
+    return res.end(await readFile(join(root, "404.html")));
+  }
+  res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
+  res.end(await readFile(file));
+}).listen(port, () => {
+  console.log(`Probashi Shield running at http://localhost:${port}`);
+  console.log(process.env.DATABASE_URL ? "Using DATABASE_URL" : "No DATABASE_URL set, using a local PGlite database with the sample agency rows");
+});
