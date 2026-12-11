@@ -1,0 +1,8 @@
+[
+  { "country_key": "sa", "country_bn": "সৌদি আরব", "country_en": "Saudi Arabia", "max_cost_bdt": 165000, "source": "BMET", "source_year": 2016 },
+  { "country_key": "my", "country_bn": "মালয়েশিয়া", "country_en": "Malaysia", "max_cost_bdt": 154000, "source": "Government announcement", "source_year": 2026 },
+  { "country_key": "kw", "country_bn": "কুয়েত", "country_en": "Kuwait", "max_cost_bdt": 106780, "source": "BMET", "source_year": null },
+  { "country_key": "qa", "country_bn": "কাতার", "country_en": "Qatar", "max_cost_bdt": 84000, "source": "BMET", "source_year": null },
+  { "country_key": "sg", "country_bn": "সিঙ্গাপুর (প্রশিক্ষণসহ)", "country_en": "Singapore (with training)", "max_cost_bdt": 262270, "source": "BMET", "source_year": 2016 },
+  { "country_key": "ly", "country_bn": "লিবিয়া", "country_en": "Libya", "max_cost_bdt": 145780, "source": "BMET", "source_year": 2016 }
+]
