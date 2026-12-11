@@ -11,7 +11,7 @@
 | Team | Team Dhaal |
 | Track | Microfinance and Financial Inclusion |
 | UN SDG | Target 10.7, safe, orderly and regular migration |
-| Round | Round 1 (static frontend prototype) |
+| Round | Build phase, 11 to 20 December 2026 |
 | Languages | Bangla (default) and English |
 
 ## The problem
@@ -33,14 +33,38 @@ Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents
 
 Free for workers. Verified agencies pay a monthly listing fee (it never changes their ranking), banks and mobile banking pay a referral fee for safe remittance accounts, microfinance institutions pay per approved low-interest loan, and NGOs or training centres pay for anonymous scam-trend reports. An agent can never buy the verified badge.
 
-## Status: Round 1 static prototype
+## Status: build phase
 
-This repository currently holds only a static frontend mockup and documentation, as the Aethermind 2026 rulebook requires before 11 December 2026, 12:00 PM.
+The Round 1 static prototype is being turned into a working product during the build window. What runs on the backend so far:
 
-- No backend, no database, no API and no AI/ML code.
-- All agents, users, reports and scores are fictional sample data in `js/data.js`.
-- The scam scan page only shows three prepared sample analyses. Live scoring is a build-phase task.
-- Entries you make (receipts, tracker, admin actions) are kept in your own browser through `localStorage` so the demo can be clicked through. This is not a database and is removed in the build phase.
+- **Database:** Postgres. Tables for licensed agencies, import runs, reference costs and scam reports (`db/schema.sql`).
+- **BMET agency list:** an importer for the licensed recruiting agency list on BMET's Overseas Employment Platform (`scripts/import-bmet.js`). Every Check Agent result shows the source and the import date.
+- **API:** `GET /api/agencies?q=` (licence number in any common form, including Bangla digits, or part of a name), `GET /api/costs` and `GET /api/health`.
+- **Check Agent** now reads from the API instead of the sample list.
+
+The other tools still use the sample data in `js/data.js` until their build days come. The repository holds 40 real rows from the official list, copied on 11 December 2026, so the app works before the full import is run.
+
+## Run locally
+
+Needs Node 20 or later.
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Without a `DATABASE_URL`, the app starts an in-memory Postgres (PGlite) loaded with the 40 sample rows, so nothing else needs installing.
+
+To use a real Postgres database, set `DATABASE_URL`, then:
+
+```
+npm run db:setup
+npm run import:bmet
+```
+
+`import:bmet` reads https://www.oep.gov.bd/agencies. If that page builds its table in the browser, open it, wait for all rows, save it with Ctrl+S as a complete web page and run `npm run import:bmet -- --file path/to/agencies.html`. A CSV with the same columns also works. Re-running an import updates agencies in place.
+
+Tests: `npm test`.
 
 ## Pages
 
@@ -58,30 +82,25 @@ This repository currently holds only a static frontend mockup and documentation,
 | `/about` | Problem, business model, roadmap and sources |
 | `/admin` | Admin panel (demo sign-in shown on the page) |
 
-## Run locally
-
-No build step. Open `/`, or serve the folder:
-
-```
-python3 -m http.server 8000
-```
-
 ## Design notes
 
 Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, keyboard focus styles, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali from Google Fonts.
 
 ## AI tools and third-party sources used
 
-- Claude (Anthropic) was used to help write the HTML, CSS and JavaScript of this prototype, the fictional sample data in `js/data.js`, the Bangla and English page text, and the SVG logo and app icons.
+- Claude (Anthropic) was used to help write the HTML, CSS and JavaScript of the Round 1 prototype, the fictional sample data in `js/data.js`, the Bangla and English page text, and the SVG logo and app icons.
+- Claude (Anthropic) is also used during the build phase to help write the backend, database schema, importer, API and tests.
 - ElevenLabs (text to speech, Bangla voice) generated the audio clips in `/audio`, which play on the Learn and Scan pages, and the narration of our pitch video. Those clips are AI-generated audio.
 - The browser's built-in speech synthesis is the fallback when a clip cannot play. It is a standard Web API, not a model we ship.
-- No AI model, outside API or OCR library runs in this site. The camera only captures a photo that stays in the user's own browser.
+- No AI model, outside API or OCR library runs in this site yet. The camera only captures a photo that stays in the user's own browser.
 - Fonts: Google Fonts (Source and Noto families).
+- Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests).
+- Data: licensed recruiting agency list from BMET's Overseas Employment Platform (oep.gov.bd), with the import date stored on every row.
 - Reference figures come from public news reports and official bodies listed on the About page. Reference cost caps are dated and must be confirmed with BMET.
 
-## Planned for the build phase (11-20 December 2026)
+## Still to come in the build phase
 
-Backend and database, our own offer-scoring model plus rule engine, official licence data import, real sign-in with OTP.
+Cost Check on the API with the SDG 10.7.1 months-of-salary figure, our own offer-scoring model plus rule engine for Offer Scan, reports with an admin review queue, receipts and tracker saved to an account, and sign-in with OTP.
 
 ## License
 
