@@ -1,0 +1,58 @@
+# AI in Probashi Shield
+
+This file explains every piece of AI in the product: what data it uses, how well it works, where it fails, and what happens to people's text and photos.
+
+## 1. Reading an offer photo (OCR)
+
+- **What:** Tesseract, through tesseract.js 7.0.0, reads the words in a photo of an offer letter or message. It reads Bangla, English and Hindi.
+- **Where it runs:** in the browser, on the phone. The engine and language files are served from our own site and load only when someone taps "read the words". The photo is never uploaded for reading.
+- **Our part:** a clean-up step before reading: grey scale, resize, even out the lighting, stretch the contrast, turn it black and white, and straighten a tilted page. The same steps exist in Python (`ml/ocr/preprocess.py`) and in the browser (`js/ocr.js`).
+- **Measured:** 30 offer texts we wrote (10 per language), drawn as clean scans, phone photos and bad photos. Character error rate after the clean-up step:
+
+| Language | Clean scan | Phone photo | Bad photo |
+|---|---|---|---|
+| Bangla | 3.5% | 0.8% | 5.7% |
+| English | 0% | 0% | 0.8% |
+| Hindi | 0.9% | 1.8% | 6.3% |
+
+  Without the clean-up step, bad photos had 39% to 41% errors. Full method: `ml/ocr/README.md`.
+- **Limits:** the test photos are drawn by our script, not taken with real phones. Handwriting and Arabic are not supported. The page always asks the user to check the text against the photo.
+
+## 2. Scam-risk score
+
+- **What:** a score from 0 to 100 for an offer's text, with the top reasons in plain Bangla.
+- **How:** 24 hand-written rules (`data/risk-rules.json`) and a logistic regression text classifier we trained ourselves on character 2 to 4 grams plus the rule hits. Plain numpy, no outside model. The weights are in `data/risk-model.json`, and the browser (`js/risk.js`) and Python (`ml/risk/score.py`) give the same answers, which a test checks.
+- **Data:** 240 short offers in Bangla and English, half scams and half fair, written by hand by Team Dhaal. All names, numbers and companies in them are made up. No real person's message is in the set, and no AI tool wrote it.
+- **Measured on 60 held-out texts (score 40 or more counts as flagged):**
+
+| | Precision | Recall | F1 |
+|---|---|---|---|
+| Rules only | 0.95 | 0.63 | 0.76 |
+| Classifier only | 0.75 | 0.90 | 0.82 |
+| Rules and classifier | 0.84 | 0.90 | 0.87 |
+
+  5-fold cross-validation over all 240 gives F1 0.82. Full results: `ml/risk/README.md` and `ml/risk/metrics.json`.
+- **Limits:** the set is small, and the same people wrote the rules and the data, so real-world accuracy will likely be lower. Negations such as "never pay by bKash" can still fire a rule. Hindi text only gets the rules.
+- **Fairness:** the score is about words in a text. It never names an agency as a fraud. Agency pages show only licence status and complaint counts from our own records.
+
+## 3. The explanation
+
+- Each result shows advice for its risk level and the reasons from the rules that fired, written by us in Bangla and English. When no rule fired but the score is medium or high, it says the wording looks like the scams in our set.
+- No large language model is used yet. A grounded LLM explainer that may only restate our own score and reasons is planned. It needs an API key, which costs money, so it waits for the team's go-ahead. The written templates stay as the fallback whenever the LLM is off or fails.
+
+## 4. Feedback for retraining
+
+- Under every result the user can say "looks like a scam", "looks safe" or "not sure".
+- The answer, the text (cut to 2,000 characters), the score, the level and the model version are stored in `risk_feedback`, without any account or name. Without a connection the answer waits on the phone and is sent later.
+- Admins can read the corrections and export them as CSV (`/api/admin/feedback.csv`) to review and add to the training set. Nothing is added to training without a person reading it first.
+
+## 5. Privacy
+
+- Photos are read on the phone and never uploaded for OCR.
+- Offer text is scored on the phone. It leaves the phone only when a signed-in user's check is saved to their own history (first 300 characters), or when someone answers the feedback question.
+- Report photos go to our server only when the user sends a report and ticks the consent box.
+
+## 6. AI tools used to build it
+
+- Claude (Anthropic) helped write the code, tests and documents.
+- ElevenLabs made the Bangla audio clips in `/audio`. These are AI-generated audio and are labelled as such in the README.
