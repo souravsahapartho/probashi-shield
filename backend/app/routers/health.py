@@ -1,3 +1,5 @@
+from datetime import UTC
+
 from fastapi import APIRouter
 from sqlalchemy import func, select
 
@@ -21,7 +23,7 @@ def health(db: DbSession):
         if last is None
         else {
             "source": last.source,
-            "readAt": last.read_at.isoformat(),
+            "readAt": (last.read_at if last.read_at.tzinfo else last.read_at.replace(tzinfo=UTC)).isoformat(),
             "rows": last.rows_saved,
             "sample": last.is_sample,
         },
