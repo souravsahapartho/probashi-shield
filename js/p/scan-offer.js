@@ -60,7 +60,23 @@ document.addEventListener("psready", function(){
   var LEVEL = {high:["উচ্চ ঝুঁকি", "High risk"], medium:["মাঝারি ঝুঁকি", "Medium risk"], low:["কম ঝুঁকি", "Low risk"]};
   var CLS = {high:"bad", medium:"warn", low:"ok"}, VERSION = 1;
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lastText = "", lastSample = null, lastResult = null;
+  var lastText = "", lastSample = null, lastResult = null, aiText = {}, aiAsked = {};
+
+  function aiBox(){
+    var box = document.getElementById("ai"), lang = PS.lang === "en" ? "en" : "bn";
+    if(!box || !lastResult) return;
+    if(aiText[lang]){
+      box.hidden = false;
+      box.querySelector(".ai-label").textContent = PS.L("এআই দিয়ে লেখা সহজ ব্যাখ্যা · শুধু উপরের স্কোর আর কারণ থেকে", "Plain explanation written by AI · based only on the score and reasons above");
+      box.querySelector(".ai-text").textContent = aiText[lang];
+      return;
+    }
+    if(aiAsked[lang] || !online) return;
+    aiAsked[lang] = true;
+    var r = lastResult;
+    PS.api("POST", "/explain", {score:r.score, level:r.level, reasons:r.reasons.map(function(x){ return x.id; }), good:r.good.map(function(x){ return x.id; }), lang:lang})
+      .then(function(d){ if(d && d.text && r === lastResult){ aiText[lang] = d.text; aiBox(); } }, function(){});
+  }
 
   function keep(r, text){
     if(!online || !PS.user) return;
@@ -79,7 +95,7 @@ document.addEventListener("psready", function(){
     if(!q.length || !online) return;
     PS.api("POST", "/feedback", q[0]).then(function(){ queue(queue().slice(1)); flushFeedback(); }, function(){});
   }
-  PS.online().then(function(ok){ online = ok; flushFeedback(); });
+  PS.online().then(function(ok){ online = ok; flushFeedback(); aiBox(); });
 
   function sendFeedback(label){
     var item = {text:lastText.slice(0, 20000), score:lastResult.score, level:lastResult.level, label:label, model_version:VERSION};
@@ -90,7 +106,7 @@ document.addEventListener("psready", function(){
   function scan(text, sample){
     text = text.trim();
     if(!text){ out.innerHTML = ""; return; }
-    lastText = text; lastSample = sample || null;
+    lastText = text; lastSample = sample || null; aiText = {}; aiAsked = {};
     out.innerHTML = '<div class="panel"><div class="pb"><div class="skel" style="height:120px"></div><div class="skel" style="height:18px;margin-top:14px"></div><div class="skel" style="height:18px;margin-top:8px;width:70%"></div></div></div>';
     PSRisk.load().then(function(){
       lastResult = PSRisk.check(text);
@@ -128,6 +144,7 @@ document.addEventListener("psready", function(){
     out.innerHTML = '<div class="panel result ' + cls + '"><div class="pb">' +
       '<div class="result-head">' + meter(r.score, cls) + '<div><h3>' + PS.L(LEVEL[r.level][0], LEVEL[r.level][1]) + '</h3><p class="muted" style="margin:0">' + PS.L("১০০-এর মধ্যে ঝুঁকির স্কোর", "Risk score out of 100") + '</p></div></div>' +
       '<div class="notice ' + cls + '"><b>' + PS.L(ADVICE[r.level][0], ADVICE[r.level][1]) + '</b></div>' +
+      '<div class="ai-note" id="ai" hidden aria-live="polite"><p class="ai-label small"></p><p class="ai-text"></p></div>' +
       (bad ? '<h3>' + PS.L("কেন এই স্কোর", "Why this score") + '</h3><ul class="flags">' + bad + '</ul>' : '') +
       (good ? '<h3>' + PS.L("ভালো দিক", "Good signs") + '</h3><ul class="flags">' + good + '</ul>' : '') +
       '<p class="muted small">' + PS.L("এই স্কোর শুধু লেখার সতর্কতার চিহ্ন দেখে। এটি কোনো এজেন্সিকে প্রতারক বলে না। লেখাটি আপনার ফোনেই যাচাই হয়েছে।", "This score only looks at warning signs in the text. It does not call any agency a fraud. The text was checked on your phone.") + '</p>' +
@@ -135,6 +152,7 @@ document.addEventListener("psready", function(){
       '<div class="fb" id="fb"><p><b>' + PS.L("আপনার কী মনে হয়?", "What do you think?") + '</b> <span class="muted">' + PS.L("আপনার উত্তরে মডেল আরও ভালো হবে। উত্তর দিলে লেখাটি নাম ছাড়া আমাদের কাছে পাঠানো হবে।", "Your answer helps the model improve. If you answer, the text is sent to us without your name.") + '</span></p>' +
       '<div class="chips"><button type="button" class="chip" data-fb="scam">' + PS.L("প্রতারণা মনে হচ্ছে", "Looks like a scam") + '</button><button type="button" class="chip" data-fb="safe">' + PS.L("নিরাপদ মনে হচ্ছে", "Looks safe") + '</button><button type="button" class="chip" data-fb="unsure">' + PS.L("নিশ্চিত নই", "Not sure") + '</button></div></div>' +
       '</div></div>';
+    aiBox();
     if(fresh) animate(r.score); else { out.querySelector(".fill").style.strokeDashoffset = String(100 - r.score); out.querySelector(".num").textContent = PS.n(r.score); }
     document.getElementById("lis").onclick = function(){
       PS.listen(PS.L(LEVEL[r.level][0], LEVEL[r.level][1]) + ". " + PS.L(ADVICE[r.level][0], ADVICE[r.level][1]) + " " + r.reasons.map(function(x){ return PS.L(x.bn, x.en); }).join(". "), lastSample ? "/audio/scan-" + lastSample + ".mp3" : null, this);
