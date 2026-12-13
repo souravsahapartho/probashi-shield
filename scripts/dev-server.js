@@ -18,6 +18,27 @@ const types = {
 };
 
 const routes = new Map();
+const pyTarget = process.env.PY_API || "http://127.0.0.1:8000";
+
+async function proxyPy(req, res, url) {
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const headers = {};
+  for (const k of ["content-type", "authorization", "accept"]) if (req.headers[k]) headers[k] = req.headers[k];
+  try {
+    const r = await fetch(pyTarget + "/api" + url.pathname.slice(3) + url.search, {
+      method: req.method,
+      headers,
+      body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks)
+    });
+    const out = Buffer.from(await r.arrayBuffer());
+    res.writeHead(r.status, { "Content-Type": r.headers.get("content-type") ?? "application/json" });
+    res.end(out);
+  } catch {
+    res.writeHead(502, { "Content-Type": "application/json" });
+    res.end('{"detail":{"code":"offline"}}');
+  }
+}
 
 async function apiHandler(name) {
   if (!routes.has(name)) {
@@ -41,6 +62,7 @@ async function fileFor(pathname) {
 
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`);
+  if (url.pathname.startsWith("/py/")) return proxyPy(req, res, url);
   if (url.pathname.startsWith("/api/")) {
     const handler = await apiHandler(url.pathname.slice(5).replace(/\/$/, ""));
     if (!handler) {

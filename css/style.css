@@ -47,6 +47,7 @@ p{margin:0 0 1em}
 .tools{display:flex;gap:8px;align-items:center;flex:none}
 .tbtn{background:#fff;border:1px solid var(--line-s);border-radius:99px;min-height:var(--tap);padding:0 13px;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;color:var(--ink);transition:border-color .15s,background .15s}
 .tbtn:hover{border-color:var(--brand);background:var(--brand-l)}
+a.tbtn{display:inline-flex;align-items:center;text-decoration:none}.tbtn.acct{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:calc(var(--tap) - 2px)}
 .tbtn[aria-pressed=true]{background:var(--brand-l);border-color:var(--brand);color:var(--brand)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 18px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:10px;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(13,36,87,.2);transition:background var(--fast),transform var(--fast) var(--ease),box-shadow var(--fast),border-color var(--fast);text-align:center;-webkit-tap-highlight-color:transparent}
