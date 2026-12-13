@@ -6,6 +6,7 @@ Team Dhaal, Aethermind 2026, Microfinance and Financial Inclusion track. Live de
 
 - [ ] Open the live site on the demo phone and on the laptop. Visit `/learn`, `/tracker`, `/cost-check` and `/scan-offer` once so the service worker caches them.
 - [ ] Sign in on the laptop as the demo admin, and in a second browser as a demo agency account.
+- [ ] Scan one photo on the demo phone so the OCR engine is cached.
 - [ ] Have two offer photos ready on the phone: one fair, one with scam signs (from `ml/ocr` test images, both marked sample).
 - [ ] Check `/impact` shows live numbers. If it shows "—", the backend is down: switch to the fallback below.
 - [ ] Phone brightness up, notifications off, screen recording of the full demo saved on the laptop as a last resort.
@@ -34,7 +35,7 @@ Team Dhaal, Aethermind 2026, Microfinance and Financial Inclusion track. Live de
 
 ## If the internet fails
 
-1. Stay on the phone with airplane mode on. Guides, tracker, cost check and the offer scan's rule check work from the cache.
-2. Agent check falls back to the bundled sample list, which is labelled as sample on screen. Say so out loud.
+1. Stay on the phone with airplane mode on. Guides, tracker, cost check and the offer scan's risk check on typed text work from the cache. Reading a photo offline works only if the OCR engine was used once on this phone, so do one photo scan before going on stage.
+2. Agent check needs the network. Offline it says the list can't be reached and points to BMET's site. Show that message, say why, and move on to the cost check.
 3. If the laptop has no network, play the saved screen recording for the admin, agency and NGO parts.
 4. Never claim a live number we can't show. Say "these are sample records" whenever the sample banner is up.
