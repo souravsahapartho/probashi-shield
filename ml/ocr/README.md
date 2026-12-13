@@ -43,13 +43,17 @@ The clean-up matters most on real-looking photos. On a bad photo it brings the c
 
 - These are rendered images, not photos of real paper offers. Real photos will have folds, stamps, handwriting, two columns and mixed scripts, so expect higher error rates. We will add real photos (with consent, names removed) when we have them.
 - Handwriting is not supported.
+- Use the models from `vendor/` as shown below. Some newer Linux packages ship different Bangla models, and with them whole lines can go missing.
 - Mixed Bangla and Arabic text, which is common on Gulf visas, is not handled. Arabic is not one of the loaded languages.
 - The browser build of Tesseract (tesseract.js) uses the same engine and models, but its numbers can differ slightly from the desktop build measured here.
 
 ## Run it
 
 ```
-sudo apt-get install tesseract-ocr tesseract-ocr-ben tesseract-ocr-hin fonts-noto-core
+sudo apt-get install tesseract-ocr fonts-noto-core libraqm0
+mkdir -p /tmp/tessdata
+for f in vendor/tessdata-fast-4.1.0/*.gz; do gunzip -c "$f" > /tmp/tessdata/$(basename "$f" .gz); done
+export TESSDATA_PREFIX=/tmp/tessdata
 pip install -r ml/requirements.txt
 python ml/ocr/bench.py
 pytest ml
