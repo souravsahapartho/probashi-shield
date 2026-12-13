@@ -3,6 +3,13 @@ import { noSideScroll, watchErrors } from "./helpers.js";
 
 const pages = ["/", "/check-agent", "/cost-check", "/scan-offer", "/tracker", "/vault", "/report", "/learn", "/pricing", "/ngo", "/impact", "/login"];
 
+async function themeToggle(page) {
+  const head = page.locator(".tools .js-theme");
+  if (await head.isVisible()) return head;
+  await page.locator(".menubtn").click();
+  return page.locator(".drawer-tools .js-theme");
+}
+
 async function lowContrast(page) {
   return page.evaluate(() => {
     const rgb = s => (s.match(/[\d.]+/g) || []).map(Number);
@@ -42,13 +49,13 @@ test("dark mode follows the phone setting and the toggle is remembered", async (
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/learn");
   await expect(page.locator("html")).toHaveClass(/dark/);
-  const toggle = page.locator(".js-theme:visible").first();
+  const toggle = await themeToggle(page);
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   await toggle.click();
   await expect(page.locator("html")).not.toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator("html")).not.toHaveClass(/dark/);
-  await page.locator(".js-theme:visible").first().click();
+  await (await themeToggle(page)).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.emulateMedia({ colorScheme: "light" });
   await page.reload();
