@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "note": "Rules written by Team Dhaal from public migration guidance. Weights are points out of 100. Negative weights are safe signs.",
+  "rules": [
+    {
+      "id": "advance_fee",
+      "weight": 22,
+      "patterns": [
+        "অগ্রিম",
+        "আগে .{0,12}(টাকা|জমা)",
+        "প্রথমে .{0,12}জমা",
+        "আজই .{0,20}(টাকা|দিন|পাঠান)",
+        "\\badvance\\b",
+        "deposit .{0,15}first",
+        "pay .{0,20}today",
+        "send .{0,25}today"
+      ],
+      "bn": "কাজ পাওয়ার আগেই টাকা চাওয়া হচ্ছে",
+      "en": "Money is asked for before any job is confirmed"
+    },
+    {
+      "id": "mobile_money",
+      "weight": 14,
+      "patterns": [
+        "বিকাশে",
+        "বিকাশ",
+        "নগদে পাঠান",
+        "রকেটে",
+        "\\bbkash\\b",
+        "\\bnagad\\b",
+        "\\brocket\\b"
+      ],
+      "bn": "মোবাইল ব্যাংকিংয়ে টাকা চাওয়া হচ্ছে, যা পরে প্রমাণ করা কঠিন",
+      "en": "Payment is asked by mobile money, which is hard to trace later"
+    },
+    {
+      "id": "cash_no_receipt",
+      "weight": 20,
+      "patterns": [
+        "রসিদ দেওয়া হবে না",
+        "হাতে হাতে",
+        "নগদে দিন",
+        "নগদ টাকা দিন",
+        "no receipt",
+        "cash only",
+        "cash in hand",
+        "pay cash"
+      ],
+      "bn": "নগদ টাকা চাওয়া হচ্ছে বা রসিদ দেওয়া হবে না",
+      "en": "Cash only, or no receipt will be given"
+    },
+    {
+      "id": "passport_hold",
+      "weight": 18,
+      "patterns": [
+        "পাসপোর্ট .{0,20}জমা",
+        "leave your passport",
+        "passport .{0,20}(with us|at our office)"
+      ],
+      "bn": "পাসপোর্ট জমা রাখতে বলা হচ্ছে, আইনত পাসপোর্ট আপনার কাছেই থাকবে",
+      "en": "You are asked to hand over your passport, which should stay with you"
+    },
+    {
+      "id": "visit_visa",
+      "weight": 22,
+      "patterns": [
+        "ভিজিট ভিসা",
+        "visit visa",
+        "ট্যুরিস্ট ভিসা",
+        "স্টুডেন্ট ভিসা",
+        "tourist visa",
+        "student visa"
+      ],
+      "bn": "কাজের ভিসার বদলে ভিজিট, ট্যুরিস্ট বা স্টুডেন্ট ভিসায় পাঠানোর কথা",
+      "en": "A visit, tourist or student visa instead of a work visa"
+    },
+    {
+      "id": "urgency",
+      "weight": 10,
+      "patterns": [
+        "জরুরি",
+        "আজ রাতের",
+        "সিট সীমিত",
+        "সিট বাতিল",
+        "\\burgent\\b",
+        "tonight",
+        "few seats",
+        "seats left",
+        "limited seats"
+      ],
+      "bn": "তাড়াহুড়ো করতে চাপ দেওয়া হচ্ছে",
+      "en": "You are being rushed to decide"
+    },
+    {
+      "id": "guarantee",
+      "weight": 12,
+      "patterns": [
+        "গ্যারান্টি",
+        "১০০%",
+        "guarantee",
+        "100%"
+      ],
+      "bn": "ভিসার নিশ্চয়তা দেওয়া হচ্ছে, যা কেউ দিতে পারে না",
+      "en": "A visa is guaranteed, which nobody can promise"
+    },
+    {
+      "id": "no_bmet",
+      "weight": 20,
+      "patterns": [
+        "বিএমইটি .{0,20}লাগবে না",
+        "রেজিস্ট্রেশন লাগবে না",
+        "no bmet",
+        "bmet .{0,15}not needed",
+        "সরকারি অফিসে যেতে হবে না",
+        "অফিসে আসার দরকার নেই",
+        "no need to go to any government office",
+        "no need to come to the office"
+      ],
+      "bn": "বিএমইটি নিবন্ধন ছাড়াই পাঠানোর কথা বলা হচ্ছে",
+      "en": "It skips BMET registration, which every worker needs"
+    },
+    {
+      "id": "easy_big_pay",
+      "weight": 12,
+      "patterns": [
+        "অভিজ্ঞতা লাগবে না",
+        "অভিজ্ঞতা ছাড়াই",
+        "খুব সহজ",
+        "ট্রেনিং ছাড়াই",
+        "no experience",
+        "very easy work",
+        "without any training",
+        "no training"
+      ],
+      "bn": "অভিজ্ঞতা বা প্রশিক্ষণ ছাড়াই বেশি বেতনের লোভ দেখানো হচ্ছে",
+      "en": "High pay with no experience or training"
+    },
+    {
+      "id": "hundi",
+      "weight": 18,
+      "patterns": [
+        "হুন্ডি",
+        "\\bhundi\\b"
+      ],
+      "bn": "হুন্ডিতে টাকা পাঠাতে বলা হচ্ছে, যা বেআইনি",
+      "en": "You are told to use hundi, which is illegal"
+    },
+    {
+      "id": "irregular_route",
+      "weight": 25,
+      "patterns": [
+        "বর্ডার",
+        "নৌকা",
+        "হয়ে .{0,20}ঢুকিয়ে",
+        "লিবিয়া হয়ে",
+        "border",
+        "by boat",
+        "through thailand",
+        "via libya",
+        "through romania"
+      ],
+      "bn": "অবৈধ পথে বা সীমান্ত পার করিয়ে পাঠানোর কথা",
+      "en": "An irregular route or border crossing is mentioned"
+    },
+    {
+      "id": "social_only",
+      "weight": 8,
+      "patterns": [
+        "ফেসবুকে",
+        "হোয়াটসঅ্যাপে",
+        "টেলিগ্রাম",
+        "facebook",
+        "whatsapp",
+        "telegram"
+      ],
+      "bn": "শুধু সামাজিক মাধ্যমে যোগাযোগ, অফিসের ঠিকানা নেই",
+      "en": "Contact only through social media, no office"
+    },
+    {
+      "id": "hidden_terms",
+      "weight": 18,
+      "patterns": [
+        "নাম বলা যাবে না",
+        "দেখানো যাবে না",
+        "বিমানবন্দরে দেওয়া হবে",
+        "cannot be shared",
+        "cannot show",
+        "find out after you arrive",
+        "চুক্তিপত্র .{0,20}(দেওয়া যাবে না|দেখানো যাবে না)",
+        "চুক্তির দরকার নেই",
+        "no contract",
+        "cannot give the contract",
+        "name is secret",
+        "নাম .{0,20}বলা যাবে না"
+      ],
+      "bn": "নিয়োগকর্তা বা চুক্তির তথ্য আগে দেখানো হচ্ছে না",
+      "en": "The employer or contract is kept hidden until it is too late"
+    },
+    {
+      "id": "no_licence",
+      "weight": 20,
+      "patterns": [
+        "লাইসেন্স নম্বর জানতে চাইবেন না",
+        "বিশ্বাস রাখুন",
+        "do not ask for our licence",
+        "just trust us"
+      ],
+      "bn": "লাইসেন্স নম্বর দিতে চাইছে না",
+      "en": "They avoid giving a licence number"
+    },
+    {
+      "id": "salary_cut",
+      "weight": 12,
+      "patterns": [
+        "বেতন কেটে",
+        "salary will be cut"
+      ],
+      "bn": "বেতন কেটে খরচ শোধের কথা, এতে আপনি ঋণে আটকে যেতে পারেন",
+      "en": "Pay will be cut to cover costs, which can trap you in debt"
+    },
+    {
+      "id": "free_visa",
+      "weight": 15,
+      "patterns": [
+        "ফ্রি ভিসা",
+        "free visa"
+      ],
+      "bn": "‘ফ্রি ভিসা’ সাধারণত নিয়োগকর্তা ছাড়া ভিসা, বিদেশে কাজ না পাওয়ার ঝুঁকি",
+      "en": "A 'free visa' usually means no real employer abroad"
+    },
+    {
+      "id": "personal_account",
+      "weight": 18,
+      "patterns": [
+        "ব্যক্তিগত নম্বরে",
+        "ভাইয়ের অ্যাকাউন্টে",
+        "এই মোবাইল নম্বরে",
+        "personal number",
+        "brother's account",
+        "to this mobile number",
+        "personal account"
+      ],
+      "bn": "এজেন্সির বদলে ব্যক্তিগত নম্বর বা অ্যাকাউন্টে টাকা চাওয়া হচ্ছে",
+      "en": "Money is asked into a personal number or account, not the agency's"
+    },
+    {
+      "id": "pay_to_hold",
+      "weight": 16,
+      "patterns": [
+        "টোকেন মানি",
+        "রিলিজ ফি",
+        "রেজিস্ট্রেশন ফি দিলে",
+        "সার্ভিস চার্জ",
+        "token money",
+        "release fee",
+        "registration fee",
+        "service charge first"
+      ],
+      "bn": "জায়গা ধরে রাখা বা ভিসা ছাড়ানোর নামে আলাদা ফি চাওয়া হচ্ছে",
+      "en": "Extra fees to hold a seat or release a visa"
+    },
+    {
+      "id": "no_office",
+      "weight": 14,
+      "patterns": [
+        "অফিস নেই",
+        "দালাল",
+        "we have no office",
+        "middleman",
+        "village agent"
+      ],
+      "bn": "অফিস নেই বা দালালের মাধ্যমে লেনদেন",
+      "en": "No office, or dealing through a middleman"
+    },
+    {
+      "id": "skip_checks",
+      "weight": 14,
+      "patterns": [
+        "মেডিকেল টেস্ট লাগবে না",
+        "ক্লাস করতে হবে না",
+        "কিনে নিন",
+        "no medical",
+        "certificate can be bought",
+        "no need to attend"
+      ],
+      "bn": "মেডিকেল বা প্রশিক্ষণের মতো বাধ্যতামূলক ধাপ এড়িয়ে যাওয়ার কথা",
+      "en": "Required steps like the medical or training are skipped"
+    },
+    {
+      "id": "safe_receipt",
+      "weight": -12,
+      "patterns": [
+        "রসিদ দেওয়া হবে।",
+        "রসিদ রেখে দিন",
+        "receipt is given",
+        "keep the receipt"
+      ],
+      "bn": "প্রতিটি পেমেন্টের রসিদ দেওয়ার কথা আছে",
+      "en": "A receipt is promised for every payment"
+    },
+    {
+      "id": "safe_bank",
+      "weight": -12,
+      "patterns": [
+        "ব্যাংকের মাধ্যমে",
+        "ব্যাংকে জমা",
+        "ব্যাংক অ্যাকাউন্টে",
+        "through a bank",
+        "into the bank",
+        "bank account"
+      ],
+      "bn": "টাকা ব্যাংকের মাধ্যমে নেওয়া হয়",
+      "en": "Money goes through a bank"
+    },
+    {
+      "id": "safe_official",
+      "weight": -14,
+      "patterns": [
+        "সরকার নির্ধারিত",
+        "সরকারি হারে",
+        "সরকারের ঘোষিত",
+        "government rate",
+        "government cap",
+        "official migration cost"
+      ],
+      "bn": "খরচ সরকারি হারের মধ্যে বলা হয়েছে",
+      "en": "The cost is said to be within the government rate"
+    },
+    {
+      "id": "safe_verify",
+      "weight": -12,
+      "patterns": [
+        "যাচাই করে নিন",
+        "মিলিয়ে দেখতে",
+        "দেখে নিন",
+        "verify",
+        "check our licence"
+      ],
+      "bn": "নিজে যাচাই করে নিতে বলা হয়েছে",
+      "en": "You are invited to verify it yourself"
+    }
+  ]
+}

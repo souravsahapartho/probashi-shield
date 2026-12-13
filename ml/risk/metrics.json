@@ -1,0 +1,103 @@
+{
+  "train": 180,
+  "test": 60,
+  "cut": 40,
+  "held_out": {
+    "rules_only": {
+      "precision": 0.95,
+      "recall": 0.633,
+      "f1": 0.76,
+      "tp": 19,
+      "fp": 1,
+      "fn": 11,
+      "tn": 29
+    },
+    "text_model_only": {
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.818,
+      "tp": 27,
+      "fp": 9,
+      "fn": 3,
+      "tn": 21
+    },
+    "combined": {
+      "precision": 0.844,
+      "recall": 0.9,
+      "f1": 0.871,
+      "tp": 27,
+      "fp": 5,
+      "fn": 3,
+      "tn": 25
+    },
+    "combined_ben": {
+      "precision": 0.824,
+      "recall": 0.933,
+      "f1": 0.875,
+      "tp": 14,
+      "fp": 3,
+      "fn": 1,
+      "tn": 12
+    },
+    "combined_eng": {
+      "precision": 0.867,
+      "recall": 0.867,
+      "f1": 0.867,
+      "tp": 13,
+      "fp": 2,
+      "fn": 2,
+      "tn": 13
+    }
+  },
+  "cross_val_5": {
+    "precision": 0.768,
+    "recall": 0.883,
+    "f1": 0.822,
+    "tp": 106,
+    "fp": 32,
+    "fn": 14,
+    "tn": 88
+  },
+  "held_out_mistakes": [
+    {
+      "text": "চুক্তিতে দিনে ৮ ঘণ্টা কাজ, সপ্তাহে এক দিন ছুটি।",
+      "y": 0,
+      "score": 52
+    },
+    {
+      "text": "বিকাশ বা নগদে কাউকে টাকা দেবেন না। সব ফি ব্যাংক কাউন্টারে জমা হবে।",
+      "y": 0,
+      "score": 63
+    },
+    {
+      "text": "আপনার পাসপোর্ট সবসময় আপনার কাছে থাকবে, আমরা শুধু ফটোকপি রাখি।",
+      "y": 0,
+      "score": 42
+    },
+    {
+      "text": "Hotel work in Dubai, English needed, interview in person at our office.",
+      "y": 0,
+      "score": 53
+    },
+    {
+      "text": "We will give a money receipt for every payment with our licence number on it.",
+      "y": 0,
+      "score": 55
+    },
+    {
+      "text": "বিমানবন্দরে কাউকে বলবেন না যে কাজে যাচ্ছেন।",
+      "y": 1,
+      "score": 29
+    },
+    {
+      "text": "Do not tell anyone at the airport that you are going for work.",
+      "y": 1,
+      "score": 20
+    },
+    {
+      "text": "Online interview, pay and we email your appointment letter the same day.",
+      "y": 1,
+      "score": 38
+    }
+  ]
+}
