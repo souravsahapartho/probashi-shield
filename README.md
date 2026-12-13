@@ -31,7 +31,7 @@ Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents
 
 ## How it makes money
 
-Free for workers. Verified agencies pay a monthly listing fee (it never changes their ranking), banks and mobile banking pay a referral fee for safe remittance accounts, microfinance institutions pay per approved low-interest loan, and NGOs or training centres pay for anonymous scam-trend reports. An agent can never buy the verified badge.
+Free for workers. Agencies can pay ৳১,৫০০ a month for Profile Plus (office hours and services on their profile, plus a monthly report sheet), which never changes their ranking. NGOs and partners get a totals dashboard and an API by agreement. Bank, mobile banking and microfinance referrals are later ideas. An agency can never buy the "papers checked" mark. Details: [docs/business.md](docs/business.md).
 
 ## Status: build phase
 
