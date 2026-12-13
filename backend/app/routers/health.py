@@ -1,0 +1,28 @@
+from fastapi import APIRouter
+from sqlalchemy import func, select
+
+from ..db import DbSession
+from ..models import Agency, ImportRun
+
+router = APIRouter()
+
+
+@router.get("/health")
+def health(db: DbSession):
+    total = db.scalar(select(func.count()).select_from(Agency)) or 0
+    active = db.scalar(select(func.count()).select_from(Agency).where(Agency.licence_status == "active")) or 0
+    last = db.scalars(select(ImportRun).order_by(ImportRun.read_at.desc()).limit(1)).first()
+    return {
+        "ok": True,
+        "database": db.get_bind().dialect.name,
+        "agencies": total,
+        "active": active,
+        "lastImport": None
+        if last is None
+        else {
+            "source": last.source,
+            "readAt": last.read_at.isoformat(),
+            "rows": last.rows_saved,
+            "sample": last.is_sample,
+        },
+    }
