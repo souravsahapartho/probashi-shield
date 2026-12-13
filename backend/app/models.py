@@ -173,7 +173,6 @@ class RiskFeedback(Base):
     __tablename__ = "risk_feedback"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     text: Mapped[str] = mapped_column(String(2000))
     score: Mapped[int] = mapped_column(Integer)

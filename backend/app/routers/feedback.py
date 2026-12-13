@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from ..db import DbSession
-from ..deps import AdminUser, OptionalUser
+from ..deps import AdminUser
 from ..models import RiskFeedback
 from ..security import as_utc, utcnow
 
@@ -23,12 +23,11 @@ class NewFeedback(BaseModel):
 
 
 @router.post("/feedback", status_code=status.HTTP_201_CREATED)
-def give_feedback(body: NewFeedback, db: DbSession, user: OptionalUser):
+def give_feedback(body: NewFeedback, db: DbSession):
     text = " ".join(body.text.split())
     if not text:
         raise HTTPException(422, detail={"code": "empty", "message": "Nothing to save."})
     row = RiskFeedback(
-        user_id=user.id if user else None,
         created_at=utcnow(),
         text=text[:2000],
         score=body.score,

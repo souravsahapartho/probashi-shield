@@ -1,3 +1,6 @@
+from app.models import RiskFeedback
+
+
 def test_anyone_can_correct_a_score(client):
     r = client.post("/api/feedback", json={"text": "আজই বিকাশে টাকা পাঠান", "score": 91, "level": "high", "label": "scam", "model_version": 1})
     assert r.status_code == 201
@@ -12,12 +15,13 @@ def test_feedback_is_checked(client):
     assert client.post("/api/feedback", json={**base, "text": "y" * 20001}).status_code == 422
 
 
-def test_long_text_is_cut_and_tied_to_the_user(client, as_role):
+def test_long_text_is_cut_and_kept_without_a_name(client, as_role, session):
     h = as_role("worker")
     client.post("/api/feedback", headers=h, json={"text": "a " * 3000, "score": 50, "level": "medium", "label": "safe", "model_version": 1})
     admin = as_role("admin")
     item = client.get("/api/admin/feedback", headers=admin).json()["items"][0]
     assert len(item["text"]) == 2000
+    assert "user_id" not in {c.name for c in RiskFeedback.__table__.columns}
 
 
 def test_only_admins_see_and_export_feedback(client, as_role):

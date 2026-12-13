@@ -18,7 +18,6 @@ def upgrade():
     op.create_table(
         "risk_feedback",
         sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
-        sa.Column("user_id", sa.Integer(), sa.ForeignKey("users.id", ondelete="SET NULL"), nullable=True),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("text", sa.String(2000), nullable=False),
         sa.Column("score", sa.Integer(), nullable=False),
@@ -26,7 +25,6 @@ def upgrade():
         sa.Column("label", sa.String(8), nullable=False),
         sa.Column("model_version", sa.Integer(), nullable=False),
     )
-    op.create_index("ix_risk_feedback_user_id", "risk_feedback", ["user_id"])
     op.create_index("ix_risk_feedback_created_at", "risk_feedback", ["created_at"])
 
 
