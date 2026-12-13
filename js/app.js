@@ -286,7 +286,7 @@
       PS.camera(set, function(reason){ PS.camHelp(reason, function(){ cam.click(); }, function(){ gal.click(); }); }, opts.max, opts.q);
     }
     take.addEventListener("click", function(){ open(false); });
-    return {set:set, open:open};
+    return {set:set, open:open, get value(){ return opts.value || ""; }};
   };
 
   PS.lightbox = function(src){
