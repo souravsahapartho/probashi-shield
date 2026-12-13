@@ -31,9 +31,7 @@ def upgrade():
     op.create_index("ix_api_keys_user_id", "api_keys", ["user_id"])
     op.create_table(
         "api_usage",
-        sa.Column(
-            "key_id", sa.Integer(), sa.ForeignKey("api_keys.id", ondelete="CASCADE"), primary_key=True
-        ),
+        sa.Column("key_id", sa.Integer(), sa.ForeignKey("api_keys.id", ondelete="CASCADE"), primary_key=True),
         sa.Column("day", sa.Date(), primary_key=True),
         sa.Column("calls", sa.Integer(), nullable=False),
     )
