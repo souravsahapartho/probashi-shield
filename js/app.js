@@ -198,15 +198,15 @@
     } else speak(text, btn);
   };
 
-  PS.shrink = function(file, cb){
+  PS.shrink = function(file, cb, max, q){
     var r = new FileReader();
     r.onload = function(){
       var img = new Image();
       img.onload = function(){
-        var m = 900, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        var m = max || 900, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement("canvas");
         c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-        cb(c.toDataURL("image/jpeg", 0.65));
+        cb(c.toDataURL("image/jpeg", q || 0.65));
       };
       img.onerror = function(){ PS.toast(PS.L("ছবিটি খোলা গেল না", "Could not open that image")); };
       img.src = r.result;
@@ -215,7 +215,7 @@
     r.readAsDataURL(file);
   };
 
-  PS.camera = function(cb, fallback){
+  PS.camera = function(cb, fallback, max, q){
     var md = navigator.mediaDevices;
     if(!md || !md.getUserMedia || !window.isSecureContext){ if(fallback) fallback(); return; }
     var stream = null, facing = "environment";
@@ -240,10 +240,10 @@
       if(b.dataset.c === "f"){ facing = facing === "environment" ? "user" : "environment"; start(); }
       if(b.dataset.c === "s"){
         if(!v.videoWidth){ PS.toast(PS.L("ক্যামেরা তৈরি হচ্ছে, একটু অপেক্ষা করুন", "Camera is getting ready, wait a moment")); return; }
-        var k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        var k = Math.min(1, (max || 1280) / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
         c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
         c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
-        var url = c.toDataURL("image/jpeg", 0.7); close(); cb(url);
+        var url = c.toDataURL("image/jpeg", q || 0.7); close(); cb(url);
       }
     });
     document.addEventListener("keydown", esc);
@@ -275,18 +275,18 @@
       if(file.size > 15 * 1024 * 1024){ PS.toast(PS.L("ছবিটি অনেক বড়। ছোট ছবি নিন।", "That image is too large. Pick a smaller one.")); return true; }
       return false;
     }
-    gal.addEventListener("change", function(){ var f = gal.files[0]; if(!f || bad(f)) return; PS.shrink(f, set); });
+    gal.addEventListener("change", function(){ var f = gal.files[0]; if(!f || bad(f)) return; PS.shrink(f, set, opts.max, opts.q); });
     var cam = document.createElement("input");
     cam.type = "file"; cam.accept = "image/*"; cam.setAttribute("capture", "environment"); cam.className = "sr-file"; cam.tabIndex = -1; cam.setAttribute("aria-hidden", "true");
     wrap.appendChild(cam);
-    cam.addEventListener("change", function(){ var f = cam.files[0]; cam.value = ""; if(!f || bad(f)) return; PS.shrink(f, set); });
+    cam.addEventListener("change", function(){ var f = cam.files[0]; cam.value = ""; if(!f || bad(f)) return; PS.shrink(f, set, opts.max, opts.q); });
     rm.addEventListener("click", function(){ set(""); });
     function open(auto){
       if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) || !window.isSecureContext){ if(!auto) cam.click(); return; }
-      PS.camera(set, function(reason){ PS.camHelp(reason, function(){ cam.click(); }, function(){ gal.click(); }); });
+      PS.camera(set, function(reason){ PS.camHelp(reason, function(){ cam.click(); }, function(){ gal.click(); }); }, opts.max, opts.q);
     }
     take.addEventListener("click", function(){ open(false); });
-    return {set:set, open:open};
+    return {set:set, open:open, get value(){ return opts.value || ""; }};
   };
 
   PS.lightbox = function(src){

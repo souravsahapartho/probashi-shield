@@ -14,10 +14,14 @@ const types = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".mp3": "audio/mpeg",
+  ".wasm": "application/wasm",
+  ".gz": "application/gzip",
   ".webmanifest": "application/manifest+json"
 };
 
 const routes = new Map();
+const vercel = JSON.parse(await readFile(join(root, "vercel.json"), "utf8"));
+const csp = vercel.headers.flatMap(h => h.headers).find(h => h.key === "Content-Security-Policy").value.replace(" upgrade-insecure-requests", "");
 const pyTarget = process.env.PY_API || "http://127.0.0.1:8000";
 
 async function proxyPy(req, res, url) {
@@ -77,7 +81,7 @@ createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": types[".html"] });
     return res.end(await readFile(join(root, "404.html")));
   }
-  res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" });
+  res.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream", "Content-Security-Policy": csp });
   res.end(await readFile(file));
 }).listen(port, () => {
   console.log(`Probashi Shield running at http://localhost:${port}`);

@@ -1,0 +1,168 @@
+{
+ "tesseract": "tesseract 5.3.4",
+ "psm": 6,
+ "results": [
+  {
+   "lang": "ben",
+   "cond": "clean",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0354,
+   "wer": 0.056,
+   "char_acc": 0.9646
+  },
+  {
+   "lang": "ben",
+   "cond": "clean",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.0322,
+   "wer": 0.0534,
+   "char_acc": 0.9678
+  },
+  {
+   "lang": "ben",
+   "cond": "hard",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0569,
+   "wer": 0.1473,
+   "char_acc": 0.9431
+  },
+  {
+   "lang": "ben",
+   "cond": "hard",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.3941,
+   "wer": 0.5724,
+   "char_acc": 0.6059
+  },
+  {
+   "lang": "ben",
+   "cond": "photo",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0082,
+   "wer": 0.0205,
+   "char_acc": 0.9918
+  },
+  {
+   "lang": "ben",
+   "cond": "photo",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.1145,
+   "wer": 0.2171,
+   "char_acc": 0.8855
+  },
+  {
+   "lang": "eng",
+   "cond": "clean",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0,
+   "wer": 0.0,
+   "char_acc": 1.0
+  },
+  {
+   "lang": "eng",
+   "cond": "clean",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.0,
+   "wer": 0.0,
+   "char_acc": 1.0
+  },
+  {
+   "lang": "eng",
+   "cond": "hard",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0079,
+   "wer": 0.0323,
+   "char_acc": 0.9921
+  },
+  {
+   "lang": "eng",
+   "cond": "hard",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.3288,
+   "wer": 0.6888,
+   "char_acc": 0.6712
+  },
+  {
+   "lang": "eng",
+   "cond": "photo",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0,
+   "wer": 0.0,
+   "char_acc": 1.0
+  },
+  {
+   "lang": "eng",
+   "cond": "photo",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.0495,
+   "wer": 0.1221,
+   "char_acc": 0.9505
+  },
+  {
+   "lang": "hin",
+   "cond": "clean",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0085,
+   "wer": 0.0358,
+   "char_acc": 0.9915
+  },
+  {
+   "lang": "hin",
+   "cond": "clean",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.0141,
+   "wer": 0.0414,
+   "char_acc": 0.9859
+  },
+  {
+   "lang": "hin",
+   "cond": "hard",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0631,
+   "wer": 0.1292,
+   "char_acc": 0.9369
+  },
+  {
+   "lang": "hin",
+   "cond": "hard",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.4074,
+   "wer": 0.5778,
+   "char_acc": 0.5926
+  },
+  {
+   "lang": "hin",
+   "cond": "photo",
+   "pipe": "pre",
+   "n": 10,
+   "cer": 0.0182,
+   "wer": 0.0567,
+   "char_acc": 0.9818
+  },
+  {
+   "lang": "hin",
+   "cond": "photo",
+   "pipe": "raw",
+   "n": 10,
+   "cer": 0.0839,
+   "wer": 0.1927,
+   "char_acc": 0.9161
+  }
+ ]
+}

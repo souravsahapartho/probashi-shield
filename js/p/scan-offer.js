@@ -8,9 +8,52 @@ document.addEventListener("psready", function(){
     PS.api("POST", "/scans", {text:txt.value.trim() || PS.L(s.bn, s.en), source:pp.value ? "photo" : "text", risk_score:s.score, level:s.score >= 60 ? "high" : (s.score >= 35 ? "medium" : "low"), reasons:s.flags.map(function(f, i){ return "sample-" + k + "-" + (i + 1); })})
       .then(function(){ PS.toast(PS.L("এই যাচাই আপনার অ্যাকাউন্টে রাখা হলো", "This check is saved to your account")); }, function(){});
   }
-  var pp = PS.photoPicker({box:"cap", onchange:function(u){
-    info.hidden = !u;
-    if(u){ info.textContent = PS.L("ছবির লেখা নিচের ঘরে লিখুন বা পেস্ট করুন, তারপর স্ক্যান চাপুন।", "Type or paste the text from the photo below, then tap Scan."); document.getElementById("cap").scrollIntoView({behavior:"smooth", block:"start"}); }
+  var ocr = document.getElementById("ocr"), go = document.getElementById("ocrGo"), prog = document.getElementById("ocrProg"), msg = document.getElementById("ocrMsg");
+  var langs = PS.lang === "en" ? "eng" : "ben+eng", reading = false;
+  var STEPS = {
+    prepare:["ছবি পরিষ্কার করা হচ্ছে", "Cleaning up the photo", 0, 10],
+    "loading tesseract core":["পড়ার টুল আনা হচ্ছে", "Getting the reading tool", 10, 35],
+    "initializing tesseract":["পড়ার টুল চালু হচ্ছে", "Starting the reading tool", 35, 40],
+    "loading language traineddata":["ভাষার ফাইল আনা হচ্ছে", "Getting the language file", 40, 70],
+    "initializing api":["প্রায় তৈরি", "Almost ready", 70, 75],
+    "recognizing text":["লেখা পড়া হচ্ছে", "Reading the words", 75, 100]
+  };
+  function pickLang(l){
+    langs = l;
+    ocr.querySelectorAll(".chip[data-l]").forEach(function(c){ c.setAttribute("aria-pressed", String(c.dataset.l === l)); });
+  }
+  pickLang(langs);
+  ocr.querySelectorAll(".chip[data-l]").forEach(function(c){ c.addEventListener("click", function(){ pickLang(c.dataset.l); }); });
+  function step(name, p){
+    var st = STEPS[name]; if(!st) return;
+    var pct = Math.round(st[2] + (st[3] - st[2]) * Math.max(0, Math.min(1, p)));
+    prog.hidden = false;
+    prog.querySelector("i").style.width = pct + "%";
+    prog.querySelector(".progress").setAttribute("aria-valuenow", String(pct));
+    document.getElementById("ocrStep").textContent = PS.L(st[0], st[1]) + " · " + PS.n(pct) + "%";
+  }
+  function note(cls, bn, en){ msg.innerHTML = '<div class="notice ' + cls + '">' + PS.L(bn, en) + '</div>'; }
+  function readPhoto(){
+    if(reading || !pp.value) return;
+    if(!window.PSOCR || !PSOCR.supported()){ note("warn", "এই ব্রাউজারে ছবি থেকে লেখা পড়া যায় না। ছবিতে যা লেখা আছে তা নিচের ঘরে লিখুন।", "This browser can't read words from a photo. Please type what the photo says in the box below."); return; }
+    reading = true; go.disabled = true; msg.innerHTML = "";
+    var src = pp.value;
+    PSOCR.read(src, langs, step).then(function(r){
+      if(src !== pp.value) return;
+      if(!r.text || r.text.length < 8){ note("warn", "ছবিতে পড়ার মতো লেখা পাওয়া যায়নি। ভালো আলোতে কাগজটি সোজা করে আবার ছবি তুলুন।", "No readable words were found. Take the photo again in good light, with the paper straight."); return; }
+      txt.value = r.text;
+      txt.dispatchEvent(new Event("input"));
+      if(r.confidence < 60) note("warn", "লেখা পড়া হয়েছে, কিন্তু ছবি পুরো পরিষ্কার নয় (নিশ্চয়তা " + PS.n(r.confidence) + "%)। নিচের লেখাটি ছবির সাথে মিলিয়ে ঠিক করে নিন।", "The words were read, but the photo is not very clear (" + r.confidence + "% sure). Check the text below against the photo and fix any mistakes.");
+      else note("ok", "ছবি থেকে লেখা নেওয়া হয়েছে (নিশ্চয়তা " + PS.n(r.confidence) + "%)। কোথাও ভুল থাকলে ঠিক করে নিন, তারপর স্ক্যান চাপুন।", "The words were taken from the photo (" + r.confidence + "% sure). Fix any mistakes, then tap Scan.");
+      txt.focus();
+    }, function(){
+      note("warn", "ছবির লেখা পড়া গেল না। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন, অথবা লেখাটি নিজে লিখুন।", "Could not read the photo. Check your internet and try again, or type the text yourself.");
+    }).then(function(){ reading = false; go.disabled = false; prog.hidden = true; });
+  }
+  go.addEventListener("click", readPhoto);
+  var pp = PS.photoPicker({box:"cap", max:2000, q:0.85, onchange:function(u){
+    info.hidden = true; ocr.hidden = !u; msg.innerHTML = "";
+    if(u) document.getElementById("cap").scrollIntoView({behavior:"smooth", block:"start"});
   }});
   if(/[?&]cam=1/.test(location.search)){
     if(window.history && history.replaceState) history.replaceState(null, "", location.pathname);
