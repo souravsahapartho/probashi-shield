@@ -6,6 +6,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.db import Base, get_db
 from app.main import app
+from app.users import create_user, start_session
 
 
 @pytest.fixture
@@ -23,3 +24,23 @@ def client(session):
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def as_role(client, session):
+    made = {}
+
+    def make(role="worker", phone=None):
+        n = len(made) + 1
+        user = create_user(
+            session,
+            name=f"{role} {n}",
+            password="secret123",
+            role=role,
+            email=f"{role}{n}@example.com",
+            phone=phone,
+        )
+        made[user.id] = user
+        return {"Authorization": f"Bearer {start_session(session, user)}"}
+
+    return make

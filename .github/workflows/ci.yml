@@ -86,6 +86,21 @@ jobs:
           assert [r["rlNo"] for r in bn] == ["RL1857"], bn
           saudi = [c for c in get("/api/costs")["results"] if c["key"] == "sa"]
           assert saudi and saudi[0]["bn"] == "সৌদি আরব", saudi
+          import base64
+          def send(method, path, body, token=None):
+              req = urllib.request.Request("http://127.0.0.1:8000" + path, data=json.dumps(body).encode(), method=method)
+              req.add_header("Content-Type", "application/json")
+              if token:
+                  req.add_header("Authorization", "Bearer " + token)
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)
+          token = send("POST", "/api/auth/signup", {"name": "রহিম", "phone": "01712345678", "password": "secret123"})["token"]
+          photo = "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8\xff" + b"0" * 300_000).decode()
+          rep = send("POST", "/api/reports", {"agency": "RL2058", "description": "টাকা নিয়ে ভিসা দেয়নি, ফোন বন্ধ।", "consent": True, "photos": [photo]}, token)
+          assert rep["agencyRl"] == "RL2058" and rep["photos"] == 1, rep
+          assert send("PUT", "/api/tracker", {"done": [0, 1, 1]}, token)["done"] == [0, 1]
+          scan = send("POST", "/api/scans", {"text": "অগ্রিম টাকা দিন", "risk_score": 80, "level": "high", "reasons": ["advance_fee"]}, token)
+          assert scan["reasons"] == ["advance_fee"], scan
           print("TiDB API checks passed")
           PY
 

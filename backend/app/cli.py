@@ -1,8 +1,11 @@
 import argparse
+import getpass
+import os
 from pathlib import Path
 
 from .db import SessionLocal
 from .importer import OEP_SOURCE, OEP_URL, import_agencies, read_csv, seed_costs, seed_sample
+from .users import UserError, create_user
 
 
 def main(argv=None):
@@ -19,6 +22,12 @@ def main(argv=None):
 
     sub.add_parser("seed-costs", help="load reference costs from data/cost-references.json")
     sub.add_parser("seed-sample", help="load the labelled sample rows into an empty database")
+
+    cu = sub.add_parser("create-user", help="add an admin, NGO viewer, agency or worker account")
+    cu.add_argument("--name", required=True)
+    cu.add_argument("--role", choices=["admin", "ngo", "agency", "worker"], required=True)
+    cu.add_argument("--phone")
+    cu.add_argument("--email")
 
     args = parser.parse_args(argv)
     with SessionLocal() as db:
@@ -37,6 +46,19 @@ def main(argv=None):
             print(f"Read {r.read} rows, saved {r.saved}, skipped {r.skipped} (run {r.run_id})")
             if args.expect and result.saved < args.expect:
                 raise SystemExit(f"Expected at least {args.expect} rows but saved {result.saved}")
+        elif args.command == "create-user":
+            password = os.environ.get("PS_NEW_PASSWORD") or getpass.getpass(
+                "Password (8 or more characters): "
+            )
+            if len(password) < 8:
+                raise SystemExit("Password must be at least 8 characters")
+            try:
+                user = create_user(
+                    db, name=args.name, password=password, role=args.role, phone=args.phone, email=args.email
+                )
+            except UserError as e:
+                raise SystemExit(e.message) from e
+            print(f"Created {user.role} account {user.id} for {user.name}")
         elif args.command == "seed-costs":
             print(f"Saved {seed_costs(db)} reference costs")
         else:
