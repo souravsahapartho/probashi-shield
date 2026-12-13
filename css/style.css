@@ -646,3 +646,6 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .player .pnav .btn{flex:1}
 @keyframes slidein{from{opacity:0;transform:translateX(12px)}}
 @media (prefers-reduced-motion:reduce){.player .pbody{animation:none}}
+.tourskip{min-height:var(--tap);padding:0 6px}
+.tourskip::after{content:none}
+#tour .pnav .btn{flex:1}
