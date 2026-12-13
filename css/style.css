@@ -609,3 +609,12 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .skel{height:64px;border-radius:var(--r-s);background:linear-gradient(90deg,var(--line) 25%,#f1f4f9 50%,var(--line) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.cheer{margin:10px 0 0;font-weight:600;color:var(--brand-d);min-height:1.5em}
+.cheer.win{color:var(--ok)}
+.progress.full i{background:var(--ok)}
+.tracker li{transition:background var(--mid),border-color var(--mid)}
+.tracker li.pop{animation:pop .35s var(--ease)}
+@keyframes pop{40%{transform:scale(1.02)}}
+.progpanel.party{animation:party .6s var(--ease)}
+@keyframes party{30%{box-shadow:0 0 0 6px var(--ok-l),var(--sh-m)}}
+@media (prefers-reduced-motion:reduce){.tracker li.pop,.progpanel.party{animation:none}}
