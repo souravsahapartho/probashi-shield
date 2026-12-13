@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .routers import agencies, auth, costs, health
+from .routers import admin, agencies, auth, costs, health, reports
 
 settings = get_settings()
 
@@ -17,3 +17,5 @@ app.include_router(health.router, prefix="/api")
 app.include_router(agencies.router, prefix="/api")
 app.include_router(costs.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
+app.include_router(reports.router, prefix="/api")
+app.include_router(admin.router, prefix="/api")

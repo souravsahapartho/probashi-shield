@@ -1,10 +1,10 @@
 from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter, Query, Response
-from sqlalchemy import case, select
+from sqlalchemy import case, func, select
 
 from ..db import DbSession
-from ..models import Agency
+from ..models import Agency, Report
 from ..text import normalize_name, parse_rl
 
 router = APIRouter()
@@ -16,7 +16,7 @@ def dhaka_today() -> date:
     return (datetime.now(UTC) + DHAKA).date()
 
 
-def shape(a: Agency, today: date) -> dict:
+def shape(a: Agency, today: date, confirmed: int = 0) -> dict:
     lapsed = a.valid_until is not None and a.valid_until < today
     imported = a.imported_at if a.imported_at.tzinfo else a.imported_at.replace(tzinfo=UTC)
     return {
@@ -27,10 +27,21 @@ def shape(a: Agency, today: date) -> dict:
         "licenceStatus": a.licence_status,
         "validUntil": a.valid_until.isoformat() if a.valid_until else None,
         "validityLapsed": lapsed,
-        "confirmedReports": 0,
+        "confirmedReports": confirmed,
         "canUse": a.licence_status == "active" and not lapsed,
         "source": {"name": a.source, "url": a.source_url, "importedAt": imported.isoformat()},
     }
+
+
+def shaped(db, rows, today: date) -> list[dict]:
+    counts = dict(
+        db.execute(
+            select(Report.agency_rl, func.count())
+            .where(Report.status == "confirmed", Report.agency_rl.in_([a.rl_no for a in rows] or [""]))
+            .group_by(Report.agency_rl)
+        ).all()
+    )
+    return [shape(a, today, counts.get(a.rl_no, 0)) for a in rows]
 
 
 @router.get("/agencies")
@@ -48,7 +59,7 @@ def search_agencies(
     rl = parse_rl(raw)
     if rl:
         rows = db.scalars(select(Agency).where(Agency.rl_number == rl[0])).all()
-        return {"query": raw, "by": "licence", "results": [shape(a, today) for a in rows]}
+        return {"query": raw, "by": "licence", "results": shaped(db, rows, today)}
     name = normalize_name(raw)
     if len(name) < 2:
         return {"query": raw, "by": "name", "results": []}
@@ -56,4 +67,4 @@ def search_agencies(
     rows = db.scalars(
         select(Agency).where(Agency.name_search.like(f"%{name}%")).order_by(rank, Agency.name).limit(limit)
     ).all()
-    return {"query": raw, "by": "name", "results": [shape(a, today) for a in rows]}
+    return {"query": raw, "by": "name", "results": shaped(db, rows, today)}
