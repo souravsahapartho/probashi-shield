@@ -148,6 +148,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 - ElevenLabs (text to speech, Bangla voice) generated the audio clips in `/audio`, which play on the Learn and Scan pages, and the narration of our pitch video. Those clips are AI-generated audio.
 - The browser's built-in speech synthesis is the fallback when a clip cannot play. It is a standard Web API, not a model we ship.
 - OCR: tesseract.js 7.0.0 and tesseract.js-core (Apache-2.0) run Tesseract in the browser, with the `tessdata_fast` Bangla, English and Hindi models (Apache-2.0, from the tesseract-ocr project, as packaged by Ubuntu). They are served from `/vendor` and load only when someone taps "read the words" on the Scan page, so the photo never leaves the phone. Download size the first time: the engine is about 2.9 MB, and the models are 0.55 MB (Bangla), 1.98 MB (English) and 0.92 MB (Hindi). Accuracy and method are in `ml/ocr/README.md`.
+- Explainer: Google Gemini API (free tier, `gemini-3.5-flash-lite` by default), called from our server with only the score and our own reason sentences, never the offer text. Its answers are labelled as AI-written on the page, checked before showing, and replaced by our written template if the key is missing or the call fails. See `AI.md`.
 - Scam-risk model: our own rules and logistic regression classifier (`ml/risk`, `data/risk-model.json`), trained on 240 offers Team Dhaal wrote by hand. No outside model or API. See `AI.md`.
 - The OCR test images in `ml/ocr` and `e2e/fixtures` are drawn by our own script from short offer texts we wrote. They are not real offers and not AI-generated.
 - Fonts: Source and Noto families under the SIL Open Font License, self-hosted woff2 subsets taken from Google Fonts.
@@ -157,7 +158,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 
 ## Still to come in the build phase
 
-Cost Check on the API with the SDG 10.7.1 months-of-salary figure, a grounded LLM explainer (needs a paid key, so it waits for the team's yes), measured Lighthouse numbers, and the final bug bash on a real phone.
+Cost Check on the API with the SDG 10.7.1 months-of-salary figure, measured Lighthouse numbers, and the final bug bash on a real phone.
 
 ## License
 
