@@ -14,7 +14,11 @@ test("a report with a photo goes to the server and gets a reference", async ({ p
   await page.locator("#f button[type=submit]").click();
   await expect(page.locator("#err")).toHaveText("সম্মতির ঘরে টিক দিন।");
   await page.locator("#ok").check();
+  const sent = page.waitForRequest(r => r.method() === "POST" && r.url().endsWith("/reports"));
   await page.locator("#f button[type=submit]").click();
+  const body = (await sent).postDataJSON();
+  expect(body.photos).toHaveLength(1);
+  expect(body.photos[0]).toMatch(/^data:image\//);
   await expect(page.locator("#done")).toContainText(/R-\d{6}/);
   await expect(page.locator("#mode")).toBeHidden();
   expect(errors).toEqual([]);
