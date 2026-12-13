@@ -98,6 +98,19 @@ Tests and lint: `pytest` and `ruff check .`
 
 The free Render plan sleeps after a quiet spell, so the first call after a pause can take up to a minute. Open the health URL a few minutes before a demo.
 
+## Measured speed
+
+Load test of the FastAPI backend, run with `python scripts/loadtest.py -n 500 -c 20` on Dec 13, 2026. One uvicorn process with SQLite and the 40-agency sample list, on a 4-core 2.1 GHz Xeon cloud machine, client on the same machine. These numbers are for our test box, not for Render or TiDB, which we will measure once the backend is live there.
+
+| Endpoint | Requests | Concurrency | OK | Req/s | p50 ms | p95 ms |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/api/health` | 500 | 20 | 500 | 329.2 | 60.9 | 76.1 |
+| `/api/costs` | 500 | 20 | 500 | 372.6 | 52.7 | 70.5 |
+| `/api/agencies?q=RL1857` | 500 | 20 | 500 | 251.2 | 79.8 | 104.5 |
+| `/api/agencies?q=overseas` | 500 | 20 | 500 | 145.8 | 136.3 | 169.7 |
+
+The p50 and p95 times include waiting in the queue behind 19 other requests. Lighthouse scores are not listed yet because we have not measured them; they will be added after a real run.
+
 ## Pages
 
 | Page | Purpose |
