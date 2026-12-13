@@ -1,0 +1,22 @@
+import { test, expect } from "@playwright/test";
+import { noSideScroll, watchErrors } from "./helpers.js";
+
+const pages = ["/", "/check-agent", "/cost-check", "/scan-offer", "/tracker", "/vault", "/report", "/learn", "/agents", "/about", "/login", "/admin"];
+
+for (const path of pages) {
+  test(`${path} fits the screen with no errors`, async ({ page }, info) => {
+    const errors = watchErrors(page);
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    await noSideScroll(page);
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll("main a.btn, main button.btn, main .tbtn, main input[type=checkbox], header .tbtn")]
+        .filter(el => el.offsetParent && el.getBoundingClientRect().height < 24)
+        .map(el => el.outerHTML.slice(0, 80))
+    );
+    expect(small, "tiny tap targets").toEqual([]);
+    const name = path === "/" ? "home" : path.slice(1);
+    await page.screenshot({ path: `test-results/shots/${info.project.name}-${name}.png`, fullPage: true });
+    expect(errors).toEqual([]);
+  });
+}
