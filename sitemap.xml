@@ -11,5 +11,6 @@
   <url><loc>https://probashi-shield-bd.vercel.app/learn</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://probashi-shield-bd.vercel.app/about</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://probashi-shield-bd.vercel.app/pricing</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://probashi-shield-bd.vercel.app/ngo</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://probashi-shield-bd.vercel.app/agency</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>
