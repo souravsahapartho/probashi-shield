@@ -4,9 +4,22 @@ import { watchErrors } from "./helpers.js";
 
 const fixture = name => fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url));
 
-test.beforeEach(({}, info) => {
+test.beforeEach(({ page }, info) => {
   test.skip(!["phone", "desktop"].includes(info.project.name), "OCR runs on one small and one large screen");
   test.setTimeout(120000);
+  const log = [];
+  page.on("console", m => log.push(`console ${m.type()}: ${m.text()}`));
+  page.on("pageerror", e => log.push(`pageerror: ${e.message}`));
+  page.on("worker", w => log.push(`worker: ${w.url()}`));
+  page.on("requestfailed", r => log.push(`failed: ${r.url()} ${r.failure()?.errorText}`));
+  page.on("response", r => { if (r.url().includes("/vendor/")) log.push(`${r.status()} ${r.url()} ${r.headers()["content-type"] || ""} ${r.headers()["content-encoding"] || ""}`); });
+  info.ocrLog = log;
+});
+
+test.afterEach(async ({ page }, info) => {
+  if (info.status === info.expectedStatus) return;
+  const step = await page.locator("#ocrStep").textContent().catch(() => "");
+  console.log(`--- ${info.title} [${info.project.name}] step: ${step}\n${info.ocrLog.join("\n")}`);
 });
 
 test("reads an English offer photo into the text box", async ({ page }) => {
