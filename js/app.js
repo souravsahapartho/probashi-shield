@@ -351,6 +351,28 @@
       t.insertBefore(a, t.querySelector(".js-lang"));
     });
     renderAccount();
+    var moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+    var sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    function paintTheme(){
+      var dark = root.classList.contains("dark");
+      document.querySelectorAll(".js-theme").forEach(function(tb){
+        tb.setAttribute("aria-pressed", dark);
+        tb.innerHTML = dark ? sun : moon;
+        var lbl = dark ? PS.L("আলো মোড", "Light mode") : PS.L("অন্ধকার মোড", "Dark mode");
+        tb.setAttribute("aria-label", lbl); tb.title = lbl;
+      });
+    }
+    document.querySelectorAll(".tools,.drawer-tools").forEach(function(t){
+      var tb = document.createElement("button"); tb.type = "button"; tb.className = "tbtn js-theme";
+      tb.onclick = function(){
+        var dark = !root.classList.contains("dark");
+        root.classList.toggle("dark", dark); put("ps_theme", dark ? "dark" : "light"); paintTheme();
+      };
+      var big = t.querySelector(".js-big");
+      t.insertBefore(tb, big ? big.nextSibling : null);
+    });
+    paintTheme();
+    document.addEventListener("langchange", paintTheme);
     root.classList.toggle("big", PS.big);
     document.querySelectorAll(".js-big").forEach(function(bb){
       bb.setAttribute("aria-pressed", PS.big);
