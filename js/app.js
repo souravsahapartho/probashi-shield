@@ -398,4 +398,10 @@
     wire(); PS.applyLang();
     document.dispatchEvent(new Event("psready"));
   });
+
+  window.addEventListener("offline", function(){ PS.toast(PS.L("আপনি অফলাইনে আছেন। গাইড, ট্র্যাকার আর খরচের হিসাব এখনো চলবে।", "You're offline. Guides, the tracker and the cost check still work.")); });
+  window.addEventListener("online", function(){ PS.toast(PS.L("আবার অনলাইনে ফিরেছেন", "You're back online")); });
+  if("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+  }
 })();
