@@ -74,7 +74,7 @@
           if(r.ok) return j;
           var d = j && j.detail, err = {status:r.status, code:d && d.code, message:d && d.message};
           if(Array.isArray(d)){ err.code = "invalid"; err.fields = d.map(function(x){ return x.loc && x.loc[x.loc.length - 1]; }); }
-          if(r.status === 401 && PS.token){ PS.setSession(""); renderAccount(); }
+          if(r.status === 401 && PS.token){ PS.setSession(""); renderAccount(); document.dispatchEvent(new Event("pssession")); }
           throw err;
         });
       });

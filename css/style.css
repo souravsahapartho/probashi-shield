@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{
   --brand:#1f4fbf;--brand-d:#173c93;--brand-x:#0d2457;--brand-l:#eaf0fc;--brand-m:#cbd9f6;
   --gold:#f2a516;--gold-d:#d48a05;--gold-l:#fff4dc;
@@ -519,7 +520,7 @@ select,option{color:var(--ink);background:#fff}select{color-scheme:light;appeara
 .how input:focus-visible+span{box-shadow:0 0 0 3px var(--brand-m)}
 .vgrid .field[hidden]{display:none}
 .vfoot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
-.vfoot .chk{margin:0;display:flex;gap:8px;align-items:center;font-weight:500}.vfoot .chk input{width:20px;height:20px;accent-color:var(--brand)}
+.vfoot .chk{margin:0;display:flex;gap:8px;align-items:center;font-weight:500}.vfoot .chk input{width:24px;height:24px;accent-color:var(--brand)}
 .photo{display:flex;align-items:center;gap:10px;position:relative}.photo img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .vact{margin-left:auto}
 .vtools{display:flex;gap:8px;flex-wrap:wrap}
@@ -598,7 +599,7 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .rolepick legend{font-weight:600;margin-bottom:6px}
 .rolepick label{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 14px;border:1px solid var(--line-s);border-radius:var(--r-s);cursor:pointer;background:#fff}
 .rolepick label:has(input:checked){border-color:var(--brand);background:var(--brand-l)}
-.rolepick input{width:20px;height:20px;accent-color:var(--brand)}
+.rolepick input{width:24px;height:24px;accent-color:var(--brand)}
 .acctbox .acts{margin-top:16px;gap:8px}
 .minehead{font-size:1.2rem;margin:28px 0 12px}
 .rlist{display:grid;gap:10px}
