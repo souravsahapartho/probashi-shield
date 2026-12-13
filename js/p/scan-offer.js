@@ -1,6 +1,13 @@
 document.addEventListener("psready", function(){
   var txt = document.getElementById("txt"), out = document.getElementById("out"), last = null;
-  var info = document.getElementById("shotinfo");
+  var info = document.getElementById("shotinfo"), online = false;
+  PS.online().then(function(ok){ online = ok; });
+  function keep(k){
+    if(!online || !PS.user) return;
+    var s = PS_SCANS[k];
+    PS.api("POST", "/scans", {text:txt.value.trim() || PS.L(s.bn, s.en), source:pp.value ? "photo" : "text", risk_score:s.score, level:s.score >= 60 ? "high" : (s.score >= 35 ? "medium" : "low"), reasons:s.flags.map(function(f, i){ return "sample-" + k + "-" + (i + 1); })})
+      .then(function(){ PS.toast(PS.L("এই যাচাই আপনার অ্যাকাউন্টে রাখা হলো", "This check is saved to your account")); }, function(){});
+  }
   var pp = PS.photoPicker({box:"cap", onchange:function(u){
     info.hidden = !u;
     if(u){ info.textContent = PS.L("ছবির লেখা নিচের ঘরে লিখুন বা পেস্ট করুন, তারপর স্ক্যান চাপুন।", "Type or paste the text from the photo below, then tap Scan."); document.getElementById("cap").scrollIntoView({behavior:"smooth", block:"start"}); }
@@ -10,7 +17,7 @@ document.addEventListener("psready", function(){
     setTimeout(function(){ pp.open(true); }, 350);
   }
   document.querySelectorAll(".chip[data-s]").forEach(function(b){
-    b.addEventListener("click", function(){ var s = PS_SCANS[b.dataset.s]; txt.value = PS.L(s.bn, s.en); last = b.dataset.s; show(last); });
+    b.addEventListener("click", function(){ var s = PS_SCANS[b.dataset.s]; txt.value = PS.L(s.bn, s.en); last = b.dataset.s; show(last); keep(last); });
   });
   document.getElementById("f").addEventListener("submit", function(e){
     e.preventDefault();
@@ -18,7 +25,7 @@ document.addEventListener("psready", function(){
     if(!v){ out.innerHTML = ""; return; }
     Object.keys(PS_SCANS).forEach(function(k){ if(PS_SCANS[k].bn === v || PS_SCANS[k].en === v) key = k; });
     last = key;
-    if(key) show(key);
+    if(key){ show(key); keep(key); }
     else out.innerHTML = '<div class="notice warn">' + PS.L("এই মুহূর্তে শুধু তিনটি নমুনা অফার যাচাই করা যায়। নিচের একটি বেছে নিন।", "Right now only the three sample offers can be checked. Please pick one below.") + '</div>';
   });
   document.addEventListener("langchange", function(){ if(last) show(last); });

@@ -27,6 +27,87 @@
   PS.save = function(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ PS.toast(PS.L("সংরক্ষণের জায়গা ভরে গেছে। কিছু ছবি মুছে আবার চেষ্টা করুন।", "Storage is full. Delete some photos and try again.")); return false; } };
   PS.reset = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
 
+  PS.API = "/py";
+  PS.token = get("ps_token", "");
+  try{ PS.user = JSON.parse(get("ps_user", "null")); }catch(e){ PS.user = null; }
+  if(!PS.token) PS.user = null;
+  PS.setSession = function(token, user){
+    PS.token = token || ""; PS.user = token ? user : null;
+    try{
+      if(token){ localStorage.setItem("ps_token", token); localStorage.setItem("ps_user", JSON.stringify(user)); }
+      else { localStorage.removeItem("ps_token"); localStorage.removeItem("ps_user"); }
+    }catch(e){}
+  };
+  var ERR = {
+    bad_login:"নম্বর, ইমেইল বা পাসওয়ার্ড মেলেনি।",
+    already_registered:"এই নম্বর বা ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করুন।",
+    bad_phone:"০১৭১২৩৪৫৬৭৮ এর মতো একটি বাংলাদেশি মোবাইল নম্বর দিন।",
+    bad_email:"সঠিক ইমেইল ঠিকানা দিন।",
+    contact_required:"মোবাইল নম্বর বা ইমেইল দিন।",
+    session_expired:"অনেকক্ষণ পার হয়েছে। আবার লগইন করুন।",
+    login_required:"আগে লগইন করুন।",
+    invalid_session:"আবার লগইন করুন।",
+    bad_photo:"ছবিটি নেওয়া গেল না। ২ এমবির ছোট JPG বা PNG ছবি দিন।",
+    consent_required:"সম্মতির ঘরে টিক দিন।",
+    already_reviewed:"এটি আগেই পর্যালোচনা হয়ে গেছে।",
+    forbidden:"এই কাজের অনুমতি আপনার নেই।",
+    offline:"ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।",
+    bad_date:"পেমেন্টের তারিখ ঠিক আছে কি না দেখুন।"
+  };
+  PS.errText = function(err){
+    var code = err && err.code;
+    if(PS.lang === "bn") return ERR[code] || "কিছু একটা ভুল হয়েছে। তথ্যগুলো দেখে আবার চেষ্টা করুন।";
+    return (err && err.message) || "Something went wrong. Check the details and try again.";
+  };
+  PS.api = function(method, path, body){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : 0;
+    var headers = {"Accept":"application/json"};
+    if(body !== undefined) headers["Content-Type"] = "application/json";
+    if(PS.token) headers.Authorization = "Bearer " + PS.token;
+    return fetch(PS.API + path, {method:method, headers:headers, body:body === undefined ? undefined : JSON.stringify(body), signal:ctl ? ctl.signal : undefined})
+      .catch(function(){ throw {status:0, code:"offline"}; })
+      .then(function(r){
+        clearTimeout(timer);
+        if(r.status === 204) return null;
+        return r.json().catch(function(){ return {}; }).then(function(j){
+          if(r.ok) return j;
+          var d = j && j.detail, err = {status:r.status, code:d && d.code, message:d && d.message};
+          if(Array.isArray(d)){ err.code = "invalid"; err.fields = d.map(function(x){ return x.loc && x.loc[x.loc.length - 1]; }); }
+          if(r.status === 401 && PS.token){ PS.setSession(""); renderAccount(); document.dispatchEvent(new Event("pssession")); }
+          throw err;
+        });
+      });
+  };
+  var onlineP = null;
+  PS.online = function(){
+    if(onlineP) return onlineP;
+    var cached = null;
+    try{ cached = JSON.parse(sessionStorage.getItem("ps_online") || "null"); }catch(e){}
+    if(cached && Date.now() - cached.t < 120000){ onlineP = Promise.resolve(cached.ok); return onlineP; }
+    onlineP = PS.api("GET", "/health").then(function(h){ return !!(h && h.ok); }, function(){ return false; }).then(function(ok){
+      try{ sessionStorage.setItem("ps_online", JSON.stringify({ok:ok, t:Date.now()})); }catch(e){}
+      return ok;
+    });
+    return onlineP;
+  };
+  PS.modeNote = function(el, ok, needLogin){
+    if(!el) return;
+    var msg, cls = "notice info";
+    if(!ok){ cls = "notice warn"; msg = PS.L("ডেমো মোড: সার্ভারে যোগাযোগ করা যাচ্ছে না, তাই তথ্য শুধু এই ফোনে থাকবে।", "Demo mode: the server can't be reached, so data stays on this phone only."); }
+    else if(needLogin && !PS.user) msg = PS.L('তথ্য সব ফোনে রাখতে <a href="/login?next=' + encodeURIComponent(location.pathname) + '">লগইন করুন</a>। লগইন ছাড়া তথ্য শুধু এই ফোনে থাকবে।', 'To keep your data on every phone, <a href="/login?next=' + encodeURIComponent(location.pathname) + '">log in</a>. Without it, data stays on this phone only.');
+    if(!msg){ el.innerHTML = ""; el.hidden = true; return; }
+    el.hidden = false; el.innerHTML = '<div class="' + cls + '" role="status">' + msg + '</div>';
+  };
+  function renderAccount(){
+    document.querySelectorAll(".js-acct").forEach(function(a){
+      a.textContent = PS.user ? PS.user.name.split(" ")[0] : PS.L("লগইন", "Log in");
+      a.setAttribute("aria-label", PS.user ? PS.L("আমার অ্যাকাউন্ট", "My account") : PS.L("লগইন", "Log in"));
+      a.href = PS.user ? "/login" : "/login?next=" + encodeURIComponent(location.pathname + location.search);
+    });
+  }
+  PS.renderAccount = renderAccount;
+
   PS.statusMap = {
     verified:{c:"ok",bn:"যাচাইকৃত",en:"Verified"},
     expired:{c:"warn",bn:"লাইসেন্সের মেয়াদ শেষ",en:"Licence expired"},
@@ -234,6 +315,11 @@
 
   function wire(){
     var root = document.documentElement;
+    document.querySelectorAll(".tools").forEach(function(t){
+      var a = document.createElement("a"); a.className = "tbtn js-acct acct"; a.href = "/login";
+      t.insertBefore(a, t.querySelector(".js-lang"));
+    });
+    renderAccount();
     root.classList.toggle("big", PS.big);
     document.querySelectorAll(".js-big").forEach(function(bb){
       bb.setAttribute("aria-pressed", PS.big);
@@ -243,7 +329,7 @@
       };
     });
     document.querySelectorAll(".js-lang").forEach(function(lb){
-      lb.onclick = function(){ PS.lang = PS.lang === "bn" ? "en" : "bn"; put("ps_lang", PS.lang); PS.applyLang(); document.dispatchEvent(new Event("langchange")); };
+      lb.onclick = function(){ PS.lang = PS.lang === "bn" ? "en" : "bn"; put("ps_lang", PS.lang); PS.applyLang(); renderAccount(); document.dispatchEvent(new Event("langchange")); };
     });
     var mb = document.getElementById("menuBtn"), nv = document.getElementById("nav");
     function setMenu(o){
