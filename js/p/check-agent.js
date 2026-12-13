@@ -21,10 +21,17 @@ document.addEventListener("psready", function(){
     if(!v){ out.innerHTML = '<div class="notice info">' + PS.L("লাইসেন্স নম্বর বা এজেন্সির নাম লিখুন।", "Type a licence number or an agency name.") + '</div>'; last = null; return; }
     var mine = ++seq;
     out.innerHTML = '<div class="notice info">' + PS.L("খোঁজা হচ্ছে…", "Searching…") + '</div>';
-    fetch("/api/agencies?q=" + encodeURIComponent(v), {headers:{Accept:"application/json"}})
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    var path = "/agencies?q=" + encodeURIComponent(v);
+    PS.online().then(function(ok){
+      if(ok) return PS.api("GET", path).catch(function(){ return plain(path); });
+      return plain(path);
+    })
       .then(function(data){ if(mine === seq){ last = data; render(data); } })
       .catch(function(){ if(mine === seq){ last = null; out.innerHTML = '<div class="notice warn">' + PS.L("এখন তালিকা খোলা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন, অথবা বিএমইটির ওয়েবসাইটে নম্বরটি দেখুন।", "The list can't be reached right now. Try again in a moment, or check the number on BMET's website.") + '</div>'; } });
+  }
+
+  function plain(path){
+    return fetch("/api" + path, {headers:{Accept:"application/json"}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
   }
 
   function render(data){
@@ -48,7 +55,8 @@ document.addEventListener("psready", function(){
     var ad = advice[key];
     var src = a.source;
     return '<div class="panel" style="margin-bottom:16px"><div class="pb">' +
-      '<div class="result-head"><h3>' + PS.esc(a.name) + '</h3>' + PS.badge(key) + '</div>' +
+      '<div class="result-head"><h3>' + PS.esc(a.name) + '</h3>' + PS.badge(key) + (a.documentsVerified ? ' <span class="badge ok docbadge">' + PS.icon("check") + PS.L("কাগজ যাচাই হয়েছে", "Papers checked") + '</span>' : '') + '</div>' +
+      (a.documentsVerified ? '<p class="small muted">' + PS.L("এজেন্সি নিজে লাইসেন্সের কাগজ জমা দিয়েছে এবং আমাদের দল তা বিএমইটির তালিকার সাথে মিলিয়েছে। এটি টাকা দিয়ে কেনা যায় না।", "The agency sent its licence papers and our team matched them with the BMET list. This can't be bought.") + '</p>' : '') +
       (ad ? '<div class="notice ' + ad.c + '">' + PS.L(ad.bn, ad.en) + '</div>' : '') +
       (a.confirmedReports ? '<div class="notice warn">' + PS.L("যাচাই করা অভিযোগ: ", "Confirmed complaints: ") + PS.n(a.confirmedReports) + '</div>' : '') +
       '<dl class="kv" style="margin:0">' +
@@ -56,7 +64,10 @@ document.addEventListener("psready", function(){
       '<dt>' + PS.L("মেয়াদ", "Valid until") + '</dt><dd>' + PS.esc(fmtDate(a.validUntil)) + '</dd>' +
       '<dt>' + PS.L("ঠিকানা", "Address") + '</dt><dd>' + PS.esc(a.address || "-") + '</dd>' +
       '<dt>' + PS.L("অফিসের ফোন", "Office phone") + '</dt><dd>' + PS.esc(a.phone || "-") + '</dd>' +
+      (a.profile && a.profile.officeHours ? '<dt>' + PS.L("অফিসের সময়", "Office hours") + '</dt><dd>' + PS.esc(a.profile.officeHours) + '</dd>' : '') +
+      (a.profile && a.profile.services ? '<dt>' + PS.L("সেবা", "Services") + '</dt><dd>' + PS.esc(a.profile.services) + '</dd>' : '') +
       '</dl>' +
+      (a.profile ? '<p class="hint">' + PS.L("অফিসের সময় ও সেবার তথ্য এজেন্সি নিজে দিয়েছে।", "Office hours and services are written by the agency itself.") + '</p>' : '') +
       '<p class="hint" style="margin-top:12px">' + PS.L("উৎস: ", "Source: ") + PS.esc(src.name) + ', ' + PS.L("হালনাগাদ ", "imported ") + PS.esc(fmtDate(src.importedAt)) + '</p>' +
       '<div class="cta"><a class="btn alt sm" href="cost-check.html">' + PS.L("খরচ যাচাই করুন", "Check the cost") + '</a>' +
       '<a class="btn alt sm" href="report.html?rl=' + encodeURIComponent(a.rlNo) + '">' + PS.L("রিপোর্ট করুন", "Report") + '</a></div>' +

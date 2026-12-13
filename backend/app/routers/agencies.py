@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query, Response
 from sqlalchemy import case, func, select
 
 from ..db import DbSession
-from ..models import Agency, Report
+from ..models import Agency, AgencyClaim, Report, Subscription
 from ..text import normalize_name, parse_rl
 
 router = APIRouter()
@@ -34,6 +34,23 @@ def shape(a: Agency, today: date, confirmed: int = 0) -> dict:
 
 
 def shaped(db, rows, today: date) -> list[dict]:
+    rls = [a.rl_no for a in rows] or [""]
+    claims = {
+        c.rl_no: c
+        for c in db.scalars(
+            select(AgencyClaim).where(AgencyClaim.rl_no.in_(rls), AgencyClaim.status == "verified")
+        ).all()
+    }
+    now = datetime.now(UTC)
+    paid = {
+        u
+        for u, end in db.execute(
+            select(Subscription.user_id, Subscription.period_end).where(
+                Subscription.user_id.in_([c.user_id for c in claims.values()] or [0])
+            )
+        ).all()
+        if (end if end.tzinfo else end.replace(tzinfo=UTC)) > now
+    }
     counts = dict(
         db.execute(
             select(Report.agency_rl, func.count())
@@ -41,7 +58,18 @@ def shaped(db, rows, today: date) -> list[dict]:
             .group_by(Report.agency_rl)
         ).all()
     )
-    return [shape(a, today, counts.get(a.rl_no, 0)) for a in rows]
+    out = []
+    for a in rows:
+        item = shape(a, today, counts.get(a.rl_no, 0))
+        c = claims.get(a.rl_no)
+        item["documentsVerified"] = c is not None
+        item["profile"] = (
+            {"officeHours": c.office_hours, "services": c.services}
+            if c is not None and c.user_id in paid and (c.office_hours or c.services)
+            else None
+        )
+        out.append(item)
+    return out
 
 
 @router.get("/agencies")
