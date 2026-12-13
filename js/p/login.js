@@ -86,6 +86,22 @@ document.addEventListener("psready", function(){
     });
   }
 
+  function scans(){
+    var box = $("scans");
+    box.innerHTML = '<div class="rlist"><div class="skel"></div></div>';
+    var lv = {high:["উচ্চ ঝুঁকি", "High risk", "bad"], medium:["মাঝারি ঝুঁকি", "Medium risk", "warn"], low:["কম ঝুঁকি", "Low risk", "ok"]};
+    PS.api("GET", "/scans?size=10").then(function(r){
+      if(!r.results.length){
+        box.innerHTML = '<div class="empty"><b>' + PS.L("এখনও কোনো অফার যাচাই করেননি", "No offers checked yet") + '</b><a href="/scan-offer">' + PS.L("একটি অফার স্ক্যান করুন", "Scan an offer") + '</a></div>';
+        return;
+      }
+      box.innerHTML = '<div class="rlist">' + r.results.map(function(x){
+        var l = lv[x.level] || lv.low;
+        return '<div class="ritem"><div class="top"><span>' + PS.esc(x.excerpt.length > 90 ? x.excerpt.slice(0, 88) + "…" : x.excerpt) + '</span><span class="badge ' + l[2] + '">' + PS.L(l[0], l[1]) + ' · ' + PS.n(x.riskScore) + '</span></div><span class="muted small">' + PS.esc(new Date(x.createdAt).toLocaleDateString(PS.lang === "bn" ? "bn-BD" : "en-GB")) + '</span></div>';
+      }).join("") + '</div>';
+    }, function(err){ box.innerHTML = '<div class="notice warn">' + PS.errText(err) + '</div>'; });
+  }
+
   function show(){
     var on = !!PS.user;
     $("out").hidden = on; $("in").hidden = !on;
@@ -94,6 +110,7 @@ document.addEventListener("psready", function(){
       $("whoSub").textContent = (roles[PS.user.role] ? PS.L(roles[PS.user.role][0], roles[PS.user.role][1]) : PS.user.role) + " · " + (PS.user.phone || PS.user.email || "");
       $("toAdmin").hidden = PS.user.role !== "admin";
       reports();
+      scans();
     }
   }
 
