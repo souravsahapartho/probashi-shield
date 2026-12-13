@@ -625,3 +625,24 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;flex-wrap:wrap}
 .chip[aria-pressed=true]{background:var(--brand-l);border-color:var(--brand);color:var(--brand-d)}
 .chips .chip{min-height:var(--tap)}
+.tutorial .ex{margin:14px 0 4px;padding:14px 16px}
+.tutorial .ex p{margin:4px 0 0}
+.tutorial .acts{margin-top:12px;gap:8px}
+.tutorial .acts .btn{min-height:var(--tap)}
+.player{max-width:520px;padding:20px 22px 22px}
+.player .phead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.player .phead .tbtn{min-width:var(--tap);padding:0}
+.player .dots{display:flex;gap:6px;margin:14px 0 4px}
+.player .dots i{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.player .dots i.seen{background:var(--brand-m)}
+.player .dots i.on{background:var(--brand)}
+.player .pbody{min-height:220px;display:grid;align-content:center;justify-items:center;text-align:center;padding:8px 0 16px;animation:slidein var(--mid) var(--ease)}
+.player .pic{width:96px;height:96px;border-radius:24px;background:var(--brand-l);display:grid;place-items:center;margin-bottom:14px}
+.player .pic.ok{background:var(--ok-l)}
+.player .pic svg{width:52px;height:52px;stroke:var(--brand);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.player .pic.ok svg{stroke:var(--ok)}
+.player .big{font-size:1.2rem;font-weight:600;line-height:1.55;margin:0}
+.player .pnav{justify-content:space-between;gap:10px}
+.player .pnav .btn{flex:1}
+@keyframes slidein{from{opacity:0;transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){.player .pbody{animation:none}}
