@@ -8,7 +8,7 @@ BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 def norm(text):
     t = unicodedata.normalize("NFC", text).lower().translate(BN_DIGITS)
-    t = re.sub(r"\d+", "0", t)
+    t = re.sub(r"[0-9]+", "0", t)
     t = re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", t)
     return t.strip()
 

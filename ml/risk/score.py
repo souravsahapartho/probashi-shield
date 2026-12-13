@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import rules as R
-from model import load, prob
+from model import MODEL_PATH, load, prob
 
 HERE = Path(__file__).resolve().parent
 LOW, HIGH = 40, 70
@@ -13,7 +13,7 @@ PATTERN = {
 
 
 class Scorer:
-    def __init__(self, model_path=HERE / "model.json", rules_path=R.RULES_PATH):
+    def __init__(self, model_path=MODEL_PATH, rules_path=R.RULES_PATH):
         self.rules = R.load(rules_path)
         self.model = load(model_path, self.rules)
         self.rule_w = json.loads(Path(model_path).read_text(encoding="utf-8"))["rules"]

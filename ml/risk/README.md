@@ -11,7 +11,7 @@ The scam lines follow warning signs from public migration guidance: money asked 
 ## Method
 
 1. **Rules** (`data/risk-rules.json`): 24 hand-written patterns, each with a Bangla and English reason. 20 are warning signs and 4 are good signs such as payment through a bank.
-2. **Text classifier** (`model.py`): logistic regression on hashed character 2 to 4 grams (16,384 buckets, FNV-1a hash), plus one feature per rule. Pure numpy, no other library. The trained weights are in `model.json` (about 80 KB).
+2. **Text classifier** (`model.py`): logistic regression on hashed character 2 to 4 grams (16,384 buckets, FNV-1a hash), plus one feature per rule. Pure numpy, no other library. The trained weights are in `data/risk-model.json` (about 80 KB), next to the rules, so the site and the API load the same file.
 3. **Score** (`score.py`): the classifier's probability times 100. 0 to 39 is low, 40 to 69 is medium and 70 and up is high. The reasons shown are the warning rules found in the text, most serious first. When the score is medium or high and no rule fired, the reason says the wording looks like the scams in our set.
 
 The cut-off of 40 was picked by 5-fold cross-validation on the training part only. It favours catching scams over avoiding false alarms, because a missed scam costs a worker far more.

@@ -6,6 +6,8 @@ import numpy as np
 from features import DIM, NGRAMS, vector
 import rules as R
 
+MODEL_PATH = R.RULES_PATH.parent / "risk-model.json"
+
 
 def row(text, rules):
     v = dict(vector(text))

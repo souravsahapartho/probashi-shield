@@ -3,7 +3,7 @@ import random
 from pathlib import Path
 
 import rules as R
-from model import export, prob, train
+from model import MODEL_PATH, export, prob, train
 
 HERE = Path(__file__).resolve().parent
 CUT = 40
@@ -87,7 +87,7 @@ def main():
     res["held_out_mistakes"] = wrong
     (HERE / "metrics.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     full = train([r["text"] for r in rows], [r["y"] for r in rows], rules)
-    export(full, HERE / "model.json")
+    export(full, MODEL_PATH)
     print(json.dumps({k: v for k, v in res.items() if k != "held_out_mistakes"}, indent=1))
     for w in wrong:
         print(w)
