@@ -53,7 +53,12 @@ def upgrade():
         sa.Column("source_url", sa.String(255)),
         sa.Column("import_run_id", sa.Integer(), sa.ForeignKey("import_runs.id", ondelete="SET NULL")),
         sa.Column("imported_at", sa.DateTime(timezone=True), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "updated_at",
+            sa.DateTime(timezone=True),
+            server_default=sa.text("CURRENT_TIMESTAMP"),
+            nullable=False,
+        ),
     )
     op.create_index("ix_agencies_rl_number", "agencies", ["rl_number"])
     op.create_index("ix_agencies_name_search", "agencies", ["name_search"])

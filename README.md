@@ -42,7 +42,7 @@ The Round 1 static prototype is being turned into a working product during the b
 - **API:** `GET /api/agencies?q=` (licence number in any common form, including Bangla digits, or part of a name), `GET /api/costs` and `GET /api/health`.
 - **Check Agent** now reads from the API instead of the sample list.
 - **FastAPI backend** in `backend/` (from 13 December): SQLAlchemy models, Alembic migrations, the same agency search, cost and health endpoints, a CSV importer that records the source, file and read time of every import, and pytest tests. It runs on any database set in `DATABASE_URL` (Postgres, TiDB or MySQL, or SQLite locally) and is set up for Render in `render.yaml`. The site moves its API calls to this backend once it is deployed.
-- **CI:** GitHub Actions lints and tests both backends on every pull request.
+- **CI:** GitHub Actions lints and tests both backends on every pull request, and runs the migrations, the import and the API against a real TiDB server.
 
 The other tools still use the sample data in `js/data.js` until their build days come. The repository holds 40 real rows from the official list, copied on 11 December 2026, so the app works before the full import is run.
 
@@ -85,6 +85,15 @@ uvicorn app.main:app --reload
 The API runs at http://localhost:8000/api/health, with interactive docs at http://localhost:8000/docs. `seed-sample` loads the 40 labelled sample rows into an empty database. For the full list, export it to CSV and run `python -m app.cli import-agencies path/to/agencies.csv --expect 2800`.
 
 Tests and lint: `pytest` and `ruff check .`
+
+### Deploy the backend (Render and TiDB Cloud)
+
+1. In TiDB Cloud, create a free Starter cluster in Singapore (`ap-southeast-1`). Open **Connect**, pick a database name such as `probashi`, create a password and copy the connection details.
+2. Build the URL as `mysql://USER:PASSWORD@HOST:4000/probashi`. The backend turns on TLS and utf8mb4 by itself for a TiDB Cloud host, so no certificate file is needed. Keep this URL out of git.
+3. In Render, choose **New > Blueprint**, pick this repository and let it read `render.yaml`. When it asks for `DATABASE_URL`, paste the URL from step 2.
+4. On the first deploy Render runs the migrations and loads the 40 sample rows. Check `https://<your-service>.onrender.com/api/health`.
+
+The free Render plan sleeps after a quiet spell, so the first call after a pause can take up to a minute. Open the health URL a few minutes before a demo.
 
 ## Pages
 

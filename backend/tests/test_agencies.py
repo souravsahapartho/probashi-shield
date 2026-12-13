@@ -91,3 +91,4 @@ def test_health_after_seed(seeded):
     body = seeded.get("/api/health").json()
     assert body["agencies"] == 40
     assert body["lastImport"]["sample"] is True
+    assert body["lastImport"]["readAt"] == "2026-12-11T06:33:00+00:00"
