@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     seed_sample: bool = True
     login_fail_limit: int = 8
     signup_per_hour: int = 30
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash-lite"
+    explain_per_minute: int = 12
 
     @property
     def origins(self) -> list[str]:

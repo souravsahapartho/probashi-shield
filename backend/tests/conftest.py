@@ -48,8 +48,12 @@ def as_role(client, session):
 
 @pytest.fixture(autouse=True)
 def fresh_limits():
-    from app.routers import auth
+    from app import explainer
+    from app.routers import auth, explain
 
     auth.failed_logins.clear()
     auth.signups.clear()
+    explain.per_ip.clear()
+    explain.overall.clear()
+    explainer.cache.clear()
     yield
