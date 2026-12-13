@@ -16,7 +16,8 @@ const types = {
   ".mp3": "audio/mpeg",
   ".wasm": "application/wasm",
   ".gz": "application/gzip",
-  ".webmanifest": "application/manifest+json"
+  ".webmanifest": "application/manifest+json",
+  ".woff2": "font/woff2"
 };
 
 const routes = new Map();

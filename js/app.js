@@ -64,7 +64,11 @@
     no_plan:"বন্ধ করার মতো কোনো প্ল্যান নেই।",
     note_required:"কী ঠিক করতে হবে তা নোটে লিখুন।",
     licence_not_active:"বিএমইটির তালিকায় এই লাইসেন্স চালু দেখাচ্ছে না।",
-    not_found:"খুঁজে পাওয়া যায়নি।"
+    not_found:"খুঁজে পাওয়া যায়নি।",
+    too_many_keys:"একসাথে ৫টির বেশি কী রাখা যায় না। পুরোনো একটি বাতিল করুন।",
+    rate_limited:"অনেকবার চেষ্টা হয়েছে। একটু পরে আবার করুন।",
+    too_many_tries:"অনেকবার ভুল হয়েছে। ১৫ মিনিট পরে আবার চেষ্টা করুন।",
+    too_large:"ফাইলটি অনেক বড়। ছোট করে আবার দিন।"
   };
   PS.errText = function(err){
     var code = err && err.code;
@@ -396,4 +400,10 @@
     wire(); PS.applyLang();
     document.dispatchEvent(new Event("psready"));
   });
+
+  window.addEventListener("offline", function(){ PS.toast(PS.L("আপনি অফলাইনে আছেন। গাইড, ট্র্যাকার আর খরচের হিসাব এখনো চলবে।", "You're offline. Guides, the tracker and the cost check still work.")); });
+  window.addEventListener("online", function(){ PS.toast(PS.L("আবার অনলাইনে ফিরেছেন", "You're back online")); });
+  if("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
+    window.addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
+  }
 })();

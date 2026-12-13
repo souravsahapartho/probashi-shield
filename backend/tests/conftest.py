@@ -44,3 +44,12 @@ def as_role(client, session):
         return {"Authorization": f"Bearer {start_session(session, user)}"}
 
     return make
+
+
+@pytest.fixture(autouse=True)
+def fresh_limits():
+    from app.routers import auth
+
+    auth.failed_logins.clear()
+    auth.signups.clear()
+    yield

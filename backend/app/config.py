@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./probashi.db"
     allowed_origins: str = "http://localhost:3000,https://probashi-shield-bd.vercel.app"
     seed_sample: bool = True
+    login_fail_limit: int = 8
+    signup_per_hour: int = 30
 
     @property
     def origins(self) -> list[str]:
