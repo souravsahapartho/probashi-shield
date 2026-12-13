@@ -18,7 +18,8 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:3100",
     locale: "bn-BD",
     timezoneId: "Asia/Dhaka",
-    trace: "retain-on-failure"
+    trace: "retain-on-failure",
+    serviceWorkers: "block"
   },
   projects: Object.entries(sizes).map(([name, viewport]) => ({
     name,
