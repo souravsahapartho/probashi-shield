@@ -584,3 +584,28 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .pill-warn{background:var(--warn-l);color:var(--warn)}
 .pill-bad{background:var(--bad-l);color:var(--bad)}
 .pill-info{background:var(--brand-l);color:var(--brand-d)}
+.acctbox{max-width:480px;margin:0 auto}
+.acctbox h1{font-size:clamp(1.5rem,4vw,2rem);margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--brand-l);border-radius:var(--r-pill);padding:4px;margin:18px 0 14px}
+.seg button{min-height:var(--tap);border:0;border-radius:var(--r-pill);background:transparent;font:inherit;font-weight:600;color:var(--brand-d);cursor:pointer;transition:background var(--fast),box-shadow var(--fast)}
+.seg button[aria-selected=true]{background:#fff;box-shadow:var(--sh)}
+.btn.wide{width:100%}
+.btn.line{background:#fff;color:var(--ink);border-color:var(--line-s);box-shadow:none}
+.btn.line:hover{border-color:var(--bad);color:var(--bad);background:#fff}
+.formerr{color:var(--bad);font-weight:500;min-height:1.4em;margin:0 0 10px}
+.formerr:empty{margin:0}
+.rolepick{border:0;padding:0;display:grid;gap:8px}
+.rolepick legend{font-weight:600;margin-bottom:6px}
+.rolepick label{display:flex;align-items:center;gap:10px;min-height:var(--tap);padding:0 14px;border:1px solid var(--line-s);border-radius:var(--r-s);cursor:pointer;background:#fff}
+.rolepick label:has(input:checked){border-color:var(--brand);background:var(--brand-l)}
+.rolepick input{width:20px;height:20px;accent-color:var(--brand)}
+.acctbox .acts{margin-top:16px;gap:8px}
+.minehead{font-size:1.2rem;margin:28px 0 12px}
+.rlist{display:grid;gap:10px}
+.ritem{background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px;display:grid;gap:4px}
+.ritem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.empty{text-align:center;padding:26px 16px;border:1px dashed var(--line-s);border-radius:var(--r);color:var(--muted)}
+.empty b{display:block;color:var(--ink);margin-bottom:4px}
+.skel{height:64px;border-radius:var(--r-s);background:linear-gradient(90deg,var(--line) 25%,#f1f4f9 50%,var(--line) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.skel{animation:none}}
