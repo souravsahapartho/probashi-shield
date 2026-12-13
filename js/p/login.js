@@ -63,7 +63,7 @@ document.addEventListener("psready", function(){
   $("logout").onclick = function(){
     var b = this; b.disabled = true;
     PS.api("POST", "/auth/logout").catch(function(){}).then(function(){
-      PS.setSession(""); PS.renderAccount(); b.disabled = false; show();
+      PS.setSession(""); PS.renderAccount(); b.disabled = false; show(); tab(false);
       PS.toast(PS.L("লগ আউট হয়েছে।", "You are logged out."));
     });
   };
@@ -119,7 +119,9 @@ document.addEventListener("psready", function(){
     document.querySelectorAll("#fLogin button[type=submit], #fJoin button[type=submit]").forEach(function(b){ b.disabled = !ok; });
     if(!ok) $("mode").innerHTML += '<p class="hint">' + PS.L("সংযোগ ফিরলে লগইন করতে পারবেন। এর মধ্যেও সব টুল ব্যবহার করা যাবে।", "You can log in when the connection is back. All tools still work meanwhile.") + '</p>';
     if(ok && PS.user) PS.api("GET", "/auth/me").then(function(u){ PS.setSession(PS.token, u); PS.renderAccount(); show(); }, function(){ show(); });
+    else show();
   });
   show();
   document.addEventListener("langchange", show);
+  document.addEventListener("pssession", show);
 });
