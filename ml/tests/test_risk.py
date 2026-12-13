@@ -1,4 +1,6 @@
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -73,3 +75,22 @@ def test_reported_numbers_hold():
     assert m["test"] >= 60
     assert m["held_out"]["combined"]["f1"] >= 0.8
     assert m["cross_val_5"]["f1"] >= 0.75
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node is not installed")
+def test_browser_scorer_gives_the_same_answers(scorer):
+    root = HERE.parents[1]
+    texts = [line for f in sorted((HERE / "data").glob("*.txt")) for line in f.read_text(encoding="utf-8").splitlines()]
+    texts += ["", "৫০,০০০ টাকা আজই!!", "Pay ১০,০০০ to 017XXXXXXXX now 😀"]
+    js = (
+        "const fs=require('fs'),w={};new Function('window',fs.readFileSync(process.argv[1]+'/js/risk.js','utf8'))(w);const r=w.PSRisk;"
+        "r.init(JSON.parse(fs.readFileSync(process.argv[1]+'/data/risk-rules.json')),JSON.parse(fs.readFileSync(process.argv[1]+'/data/risk-model.json')));"
+        "const t=JSON.parse(fs.readFileSync(0,'utf8'));"
+        "process.stdout.write(JSON.stringify(t.map(x=>r.check(x))))"
+    )
+    out = subprocess.run(["node", "-e", js, str(root)], input=json.dumps(texts), capture_output=True, text=True, check=True)
+    for t, got in zip(texts, json.loads(out.stdout)):
+        want = scorer.check(t)
+        assert got["level"] == want["level"], t
+        assert abs(got["score"] - want["score"]) <= 1, t
+        assert [r["id"] for r in got["reasons"]] == [r["id"] for r in want["reasons"]], t
