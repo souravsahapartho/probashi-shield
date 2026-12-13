@@ -1,5 +1,7 @@
 window.PSAdminLive = function(view, L){
-  var cur = "dash", rstatus = "new", page = 1;
+  var cur = "dash", rstatus = "new", cstatus = "submitted", page = 1;
+  var cst = {submitted:["warn", "অপেক্ষায়", "Waiting"], verified:["ok", "যাচাইকৃত", "Verified"], rejected:["bad", "ফেরত", "Sent back"]};
+  var dk = {licence:["লাইসেন্স সনদ", "Licence certificate"], trade:["ট্রেড লাইসেন্স", "Trade licence"], office:["অফিসের ছবি", "Office photo"]};
   var stl = {new:["warn", "নতুন", "New"], confirmed:["bad", "নিশ্চিত", "Confirmed"], dismissed:["mute", "খারিজ", "Dismissed"]};
   var roles = {worker:["কর্মী", "Worker"], agency:["এজেন্সি", "Agency"], admin:["অ্যাডমিন", "Admin"], ngo:["এনজিও", "NGO"]};
   function h1(bn, en){ return '<h1 style="font-size:1.6rem">' + L(bn, en) + '</h1>'; }
@@ -10,6 +12,12 @@ window.PSAdminLive = function(view, L){
     var pages = Math.max(1, Math.ceil(total / size));
     if(pages < 2) return "";
     return '<div class="pager"><button class="btn alt" type="button" data-pg="' + (page - 1) + '"' + (page < 2 ? " disabled" : "") + '>' + L("আগের", "Previous") + '</button><span>' + L(PS.n(pages) + "-এর মধ্যে " + PS.n(page), page + " of " + pages) + '</span><button class="btn alt" type="button" data-pg="' + (page + 1) + '"' + (page >= pages ? " disabled" : "") + '>' + L("পরের", "Next") + '</button></div>';
+  }
+  function openDoc(path, type){
+    fetch(PS.API + path, {headers:{Authorization:"Bearer " + PS.token}}).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+      if(type === "application/pdf"){ var u = URL.createObjectURL(b); window.open(u, "_blank", "noopener"); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); return; }
+      var fr = new FileReader(); fr.onload = function(){ PS.lightbox(fr.result); }; fr.readAsDataURL(b);
+    }).catch(function(){ PS.toast(L("ফাইলটি আনা গেল না", "Could not load the file")); });
   }
   function photo(path){
     fetch(PS.API + path, {headers:{Authorization:"Bearer " + PS.token}}).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
@@ -102,12 +110,58 @@ window.PSAdminLive = function(view, L){
     };
   }
 
+  function claims(){
+    wait();
+    PS.api("GET", "/admin/claims?status=" + cstatus + "&page=" + page + "&size=20").then(function(r){
+      view.innerHTML = h1("এজেন্সির কাগজ যাচাই", "Agency paper check") +
+        '<div class="chips" role="group" aria-label="' + L("অবস্থা", "Status") + '" style="margin:0 0 14px">' + ["submitted", "verified", "rejected", "all"].map(function(f){
+          var t = f === "all" ? L("সব", "All") : L(cst[f][1], cst[f][2]);
+          return '<button class="chip" type="button" data-f="' + f + '" aria-pressed="' + (cstatus === f) + '">' + t + (f === "submitted" ? " (" + PS.n(r.pending) + ")" : "") + '</button>';
+        }).join("") + '</div>' +
+        (r.results.length ? '<div class="qlist">' + r.results.map(function(x){
+          var s = cst[x.status] || cst.submitted, a = x.agency;
+          var docs = x.documents.map(function(d){ var k = dk[d.kind] || [d.kind, d.kind]; return '<button class="btn alt" type="button" data-doc="' + x.id + '/' + d.id + '" data-type="' + d.contentType + '">' + L(k[0], k[1]) + '</button>'; }).join("");
+          return '<article class="panel qitem"><div class="pb"><div class="top"><b>' + PS.esc(x.rlNo) + (a ? ' · ' + PS.esc(a.name) : '') + '</b><span class="badge ' + s[0] + '">' + L(s[1], s[2]) + '</span></div>' +
+            '<p class="muted small">' + PS.esc(x.contactName) + (x.officePhone ? ' · ' + PS.esc(x.officePhone) : '') + (x.submittedAt ? ' · ' + day(x.submittedAt) : '') + '</p>' +
+            (a ? '<p>' + L("বিএমইটির তালিকা: ", "BMET list: ") + (a.canUse ? '<span class="badge ok">' + L("লাইসেন্স চালু", "Licence active") + '</span>' : '<span class="badge bad">' + L("লাইসেন্স চালু নয়", "Licence not active") + '</span>') + (a.address ? ' <span class="muted small">' + PS.esc(a.address) + '</span>' : '') + '</p>' : '') +
+            (x.reviewNote ? '<p class="small"><b>' + L("নোট:", "Note:") + '</b> ' + PS.esc(x.reviewNote) + '</p>' : '') +
+            '<div class="acts">' + docs + (x.status === "submitted" ? '<button class="btn" type="button" data-cact="verified" data-id="' + x.id + '"' + (a && a.canUse ? '' : ' disabled') + '>' + L("যাচাই করুন", "Verify") + '</button><button class="btn line" type="button" data-cact="rejected" data-id="' + x.id + '">' + L("ফেরত পাঠান", "Send back") + '</button>' : '') + '</div></div></article>';
+        }).join("") + '</div>' + pager(r.total, r.size) : '<div class="empty"><b>' + L("এখানে কিছু নেই", "Nothing here") + '</b>' + L("এজেন্সি কাগজ পাঠালে এখানে দেখাবে।", "Papers show up here when an agency sends them.") + '</div>') +
+        '<p class="hint">' + L("প্রতিটি কাগজ খুলে নাম, আরএল নম্বর ও ঠিকানা বিএমইটির তালিকার সাথে মেলান। যাচাই কখনো প্ল্যান বা টাকার সাথে যুক্ত নয়।", "Open every paper and match the name, RL number and address with the BMET list. Verification is never tied to a plan or payment.") + '</p>' +
+        '<div class="modal-bg" id="rejBg"><form class="modal" id="rejForm" role="dialog" aria-modal="true" aria-labelledby="rejT"><h3 id="rejT">' + L("কেন ফেরত পাঠাচ্ছেন?", "Why send it back?") + '</h3><div class="field"><label for="rejN">' + L("এজেন্সি এই নোট দেখবে", "The agency will see this note") + '</label><textarea id="rejN" rows="3" maxlength="1000" required></textarea></div><div class="row"><button class="btn alt" type="button" id="rejNo">' + L("বাতিল", "Cancel") + '</button><button class="btn danger" type="submit">' + L("ফেরত পাঠান", "Send back") + '</button></div></form></div>';
+      view.querySelectorAll("[data-f]").forEach(function(b){ b.onclick = function(){ cstatus = b.dataset.f; page = 1; claims(); }; });
+      view.querySelectorAll("[data-pg]").forEach(function(b){ b.onclick = function(){ page = Number(b.dataset.pg); claims(); }; });
+      view.querySelectorAll("[data-doc]").forEach(function(b){ b.onclick = function(){ var p = b.dataset.doc.split("/"); openDoc("/admin/claims/" + p[0] + "/documents/" + p[1], b.dataset.type); }; });
+      var bg = document.getElementById("rejBg"), target = null;
+      function decide(id, body){
+        view.querySelectorAll("[data-cact]").forEach(function(x){ x.disabled = true; });
+        PS.api("POST", "/admin/claims/" + id + "/review", body).then(function(){
+          PS.toast(body.decision === "verified" ? L("যাচাইকৃত হয়েছে", "Verified") : L("ফেরত পাঠানো হয়েছে", "Sent back")); claims();
+        }, function(err){ PS.toast(PS.errText(err)); claims(); });
+      }
+      document.getElementById("rejNo").onclick = function(){ bg.classList.remove("open"); };
+      document.getElementById("rejForm").onsubmit = function(e){
+        e.preventDefault();
+        var note = document.getElementById("rejN").value.trim();
+        if(!note){ document.getElementById("rejN").focus(); return; }
+        bg.classList.remove("open"); decide(target, {decision:"rejected", note:note});
+      };
+      view.querySelectorAll("[data-cact]").forEach(function(b){
+        b.onclick = function(){
+          target = b.dataset.id;
+          if(b.dataset.cact === "rejected"){ bg.classList.add("open"); document.getElementById("rejN").focus(); return; }
+          PS.confirm(L("যাচাইকৃত করবেন?", "Mark as verified?"), L("সব কাগজ খুলে দেখেছেন এবং বিএমইটির তালিকার সাথে মিলেছে, তবেই চাপুন।", "Only press this after opening every paper and matching it with the BMET list."), L("যাচাই করুন", "Verify"), function(){ decide(target, {decision:"verified"}); });
+        };
+      });
+    }, fail);
+  }
+
   return function route(){
     var next = (location.hash || "#dash").slice(1);
-    if(["dash", "agents", "reports", "users"].indexOf(next) < 0) next = "dash";
+    if(["dash", "agents", "reports", "users", "claims"].indexOf(next) < 0) next = "dash";
     if(next !== cur) page = 1;
     cur = next;
     document.querySelectorAll("#side a[data-v]").forEach(function(a){ a.classList.toggle("on", a.dataset.v === cur); });
-    ({dash:dash, agents:agents, reports:reports, users:users})[cur]();
+    ({dash:dash, agents:agents, reports:reports, users:users, claims:claims})[cur]();
   };
 };

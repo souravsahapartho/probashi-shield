@@ -197,6 +197,7 @@ document.addEventListener("psready", function(){
       live = window.PSAdminLive(view, L);
       document.getElementById("loginForm").hidden = true;
       document.getElementById("liveLogin").hidden = false;
+      document.getElementById("claimsLink").hidden = false;
     }
     gate();
   });
