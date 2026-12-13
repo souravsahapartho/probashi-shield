@@ -25,7 +25,15 @@ document.addEventListener("psready", function(){
   function log(bn, en){ S.log.unshift({t:now(), bn:bn, en:en}); PS.save(); }
   function agentByRl(rl){ return S.agents.filter(function(a){ return a.rl === rl; })[0]; }
 
+  var live = null;
   function gate(){
+    if(live){
+      var admin = PS.user && PS.user.role === "admin";
+      login.style.display = admin ? "none" : "";
+      app.style.display = admin ? "" : "none";
+      if(admin) live();
+      return;
+    }
     var ok = authed();
     login.style.display = ok ? "none" : "";
     app.style.display = ok ? "" : "none";
@@ -49,9 +57,13 @@ document.addEventListener("psready", function(){
       err.style.display = "block";
     });
   });
-  document.getElementById("out").addEventListener("click", function(e){ e.preventDefault(); setAuth(false); location.hash = ""; gate(); });
-  window.addEventListener("hashchange", function(){ if(authed()) route(); });
-  document.addEventListener("langchange", function(){ if(authed()) route(); });
+  document.getElementById("out").addEventListener("click", function(e){
+    e.preventDefault();
+    if(live){ PS.api("POST", "/auth/logout").catch(function(){}).then(function(){ PS.setSession(""); PS.renderAccount(); location.hash = ""; gate(); }); return; }
+    setAuth(false); location.hash = ""; gate();
+  });
+  window.addEventListener("hashchange", function(){ if(live) gate(); else if(authed()) route(); });
+  document.addEventListener("langchange", function(){ if(live) gate(); else if(authed()) route(); });
 
   function route(){
     cur = (location.hash || "#dash").slice(1);
@@ -179,5 +191,13 @@ document.addEventListener("psready", function(){
     });
   }
 
-  gate();
+  PS.online().then(function(ok){
+    PS.modeNote(document.getElementById("mode"), ok);
+    if(ok){
+      live = window.PSAdminLive(view, L);
+      document.getElementById("loginForm").hidden = true;
+      document.getElementById("liveLogin").hidden = false;
+    }
+    gate();
+  });
 });

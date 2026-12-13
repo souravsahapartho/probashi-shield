@@ -618,3 +618,10 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .progpanel.party{animation:party .6s var(--ease)}
 @keyframes party{30%{box-shadow:0 0 0 6px var(--ok-l),var(--sh-m)}}
 @media (prefers-reduced-motion:reduce){.tracker li.pop,.progpanel.party{animation:none}}
+.qlist{display:grid;gap:12px}
+.qitem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.qitem p{margin:6px 0}
+.qitem .acts{margin-top:10px;gap:8px}
+.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0;flex-wrap:wrap}
+.chip[aria-pressed=true]{background:var(--brand-l);border-color:var(--brand);color:var(--brand-d)}
+.chips .chip{min-height:var(--tap)}
