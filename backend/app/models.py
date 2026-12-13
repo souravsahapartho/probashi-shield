@@ -169,4 +169,17 @@ class Scan(Base):
     reasons: Mapped[list] = mapped_column(JSON)
 
 
+class RiskFeedback(Base):
+    __tablename__ = "risk_feedback"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    text: Mapped[str] = mapped_column(String(2000))
+    score: Mapped[int] = mapped_column(Integer)
+    level: Mapped[str] = mapped_column(String(8))
+    label: Mapped[str] = mapped_column(String(8))
+    model_version: Mapped[int] = mapped_column(Integer)
+
+
 Index("ix_import_runs_read_at", ImportRun.read_at)
