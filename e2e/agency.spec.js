@@ -5,11 +5,11 @@ const POOL = ["RL2889", "RL2397", "RL1736", "RL2837", "RL0618", "RL3021", "RL140
 const SIZES = ["phone", "tablet", "laptop", "desktop"];
 const pdf = { name: "licence.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n% test licence\n%%EOF\n") };
 
-function licence(info, offset = 0) {
-  return POOL[(SIZES.indexOf(info.project.name) * 2 + offset + info.retry) % POOL.length];
+function licence(info) {
+  return POOL[(SIZES.indexOf(info.project.name) * 2 + info.retry) % POOL.length];
 }
 
-test("an agency sends its papers, an admin verifies them and workers see it", async ({ page, request }, info) => {
+test("an agency sends its papers, an admin verifies them and workers see it", async ({ page, request, browser }, info) => {
   const rl = licence(info);
   const errors = watchErrors(page);
   await useSession(page, await signUp(request, "agency"));
@@ -46,7 +46,8 @@ test("an agency sends its papers, an admin verifies them and workers see it", as
   await expect(check.locator(".docbadge")).toHaveCount(0);
   await check.close();
 
-  const admin = await page.context().newPage();
+  const staff = await browser.newContext();
+  const admin = await staff.newPage();
   await useSession(admin, await logIn(request, "01999999999", "e2e-admin-pass"));
   await admin.goto("/admin#claims");
   const card = admin.locator(".qitem", { hasText: rl });
@@ -54,7 +55,7 @@ test("an agency sends its papers, an admin verifies them and workers see it", as
   await card.getByRole("button", { name: "যাচাই করুন" }).click();
   await admin.locator("#mYes").click();
   await expect(admin.locator(".qitem", { hasText: rl })).toHaveCount(0);
-  await admin.close();
+  await staff.close();
 
   await page.reload();
   await expect(page.locator(".pstep .notice.ok")).toContainText("অভিনন্দন");
@@ -70,22 +71,22 @@ test("an agency sends its papers, an admin verifies them and workers see it", as
   expect(errors).toEqual([]);
 });
 
-test("an admin sends papers back with a note the agency can read", async ({ page, request }, info) => {
-  const rl = licence(info, 1);
+test("an admin sends papers back with a note the agency can read", async ({ page, request }) => {
   const agency = await signUp(request, "agency");
+  const who = "রুমা আক্তার (" + agency.user.id + ")";
   const auth = { Authorization: `Bearer ${agency.token}` };
-  expect((await request.put("/py/agency/claim", { headers: auth, data: { rl, contact_name: "রুমা আক্তার" } })).ok()).toBeTruthy();
+  expect((await request.put("/py/agency/claim", { headers: auth, data: { rl: "RL1581", contact_name: who } })).ok()).toBeTruthy();
   const file = "data:application/pdf;base64," + pdf.buffer.toString("base64");
   expect((await request.post("/py/agency/documents", { headers: auth, data: { kind: "licence", file } })).ok()).toBeTruthy();
   expect((await request.post("/py/agency/claim/submit", { headers: auth })).ok()).toBeTruthy();
 
   await useSession(page, await logIn(request, "01999999999", "e2e-admin-pass"));
   await page.goto("/admin#claims");
-  const card = page.locator(".qitem", { hasText: "রুমা আক্তার" });
+  const card = page.locator(".qitem", { hasText: who });
   await card.getByRole("button", { name: "ফেরত পাঠান" }).click();
   await page.locator("#rejN").fill("লাইসেন্স সনদের ছবি ঝাপসা। পরিষ্কার ছবি দিন।");
   await page.locator("#rejForm button[type=submit]").click();
-  await expect(page.locator(".qitem", { hasText: "রুমা আক্তার" })).toHaveCount(0);
+  await expect(page.locator(".qitem", { hasText: who })).toHaveCount(0);
 
   const mine = await request.get("/py/agency/me", { headers: auth });
   const body = await mine.json();
