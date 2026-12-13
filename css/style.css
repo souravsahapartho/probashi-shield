@@ -650,3 +650,10 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .tourskip{min-height:var(--tap);padding:0 6px}
 .tourskip::after{content:none}
 #tour .pnav .btn{flex:1}
+.ocrbox{margin-top:14px;padding:14px;border:1px solid var(--brand-m);background:var(--brand-l);border-radius:14px;display:grid;gap:10px}
+.ocrbox .chips{margin:0}
+.ocrbox .hint{margin:0}
+.ocrprog{display:grid;gap:6px}
+.ocrprog span{font-size:.9rem;color:var(--muted)}
+#ocrMsg:empty{display:none}
+#ocrMsg .notice{margin:0}
