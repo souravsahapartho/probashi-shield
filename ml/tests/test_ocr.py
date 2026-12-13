@@ -45,6 +45,5 @@ def test_clean_gives_a_black_and_white_page():
 @pytest.mark.skipif(not shutil.which("tesseract"), reason="tesseract is not installed")
 @pytest.mark.parametrize("lang", ["ben", "eng", "hin"])
 def test_photo_is_read_well_after_cleaning(lang):
-    t = TEXTS[lang][1]
-    img = photo(page(t, lang), 5)
-    assert cer(t, ocr(clean(img)[0], LANGS[lang])) < 0.15
+    img = Image.open(Path(__file__).resolve().parent / "fixtures" / f"offer-{lang}.jpg")
+    assert cer(TEXTS[lang][1], ocr(clean(img)[0], LANGS[lang])) < 0.15
