@@ -41,6 +41,8 @@ The Round 1 static prototype is being turned into a working product during the b
 - **BMET agency list:** an importer for the licensed recruiting agency list on BMET's Overseas Employment Platform (`scripts/import-bmet.js`). Every Check Agent result shows the source and the import date.
 - **API:** `GET /api/agencies?q=` (licence number in any common form, including Bangla digits, or part of a name), `GET /api/costs` and `GET /api/health`.
 - **Check Agent** now reads from the API instead of the sample list.
+- **FastAPI backend** in `backend/` (from 13 December): SQLAlchemy models, Alembic migrations, the same agency search, cost and health endpoints, a CSV importer that records the source, file and read time of every import, and pytest tests. It runs on any database set in `DATABASE_URL` (Postgres, TiDB or MySQL, or SQLite locally) and is set up for Render in `render.yaml`. The site moves its API calls to this backend once it is deployed.
+- **CI:** GitHub Actions lints and tests both backends on every pull request.
 
 The other tools still use the sample data in `js/data.js` until their build days come. The repository holds 40 real rows from the official list, copied on 11 December 2026, so the app works before the full import is run.
 
@@ -66,6 +68,24 @@ npm run import:bmet
 
 Tests: `npm test`.
 
+### FastAPI backend
+
+Needs Python 3.12 or later.
+
+```
+cd backend
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env
+alembic upgrade head
+python -m app.cli seed-sample
+uvicorn app.main:app --reload
+```
+
+The API runs at http://localhost:8000/api/health, with interactive docs at http://localhost:8000/docs. `seed-sample` loads the 40 labelled sample rows into an empty database. For the full list, export it to CSV and run `python -m app.cli import-agencies path/to/agencies.csv --expect 2800`.
+
+Tests and lint: `pytest` and `ruff check .`
+
 ## Pages
 
 | Page | Purpose |
@@ -89,12 +109,12 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 ## AI tools and third-party sources used
 
 - Claude (Anthropic) was used to help write the HTML, CSS and JavaScript of the Round 1 prototype, the fictional sample data in `js/data.js`, the Bangla and English page text, and the SVG logo and app icons.
-- Claude (Anthropic) is also used during the build phase to help write the backend, database schema, importer, API and tests.
+- Claude (Anthropic) is also used during the build phase to help write the backend, database schema, migrations, importer, API, CI workflow, design tokens and tests.
 - ElevenLabs (text to speech, Bangla voice) generated the audio clips in `/audio`, which play on the Learn and Scan pages, and the narration of our pitch video. Those clips are AI-generated audio.
 - The browser's built-in speech synthesis is the fallback when a clip cannot play. It is a standard Web API, not a model we ship.
 - No AI model, outside API or OCR library runs in this site yet. The camera only captures a photo that stays in the user's own browser.
 - Fonts: Google Fonts (Source and Noto families).
-- Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests).
+- Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests). Python: FastAPI, Uvicorn, SQLAlchemy, Alembic, pydantic-settings, psycopg, PyMySQL, and for tests and lint pytest, HTTPX and Ruff.
 - Data: licensed recruiting agency list from BMET's Overseas Employment Platform (oep.gov.bd), with the import date stored on every row.
 - Reference figures come from public news reports and official bodies listed on the About page. Reference cost caps are dated and must be confirmed with BMET.
 
