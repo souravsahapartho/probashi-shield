@@ -43,6 +43,7 @@ The clean-up matters most on real-looking photos. On a bad photo it brings the c
 
 - These are rendered images, not photos of real paper offers. Real photos will have folds, stamps, handwriting, two columns and mixed scripts, so expect higher error rates. We will add real photos (with consent, names removed) when we have them.
 - Handwriting is not supported.
+- Desktop Tesseract 5.5.0 dropped two of three lines on one Bangla test photo that 5.3.4 and the site's tesseract.js 7 read in full, so the CI check runs on Ubuntu 24.04 with 5.3.4, the version these numbers come from.
 - Use the models from `vendor/` as shown below. Some newer Linux packages ship different Bangla models, and with them whole lines can go missing.
 - Mixed Bangla and Arabic text, which is common on Gulf visas, is not handled. Arabic is not one of the loaded languages.
 - The browser build of Tesseract (tesseract.js) uses the same engine and models, but its numbers can differ slightly from the desktop build measured here.
