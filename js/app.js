@@ -137,19 +137,33 @@
     var bg = document.getElementById("modalBg");
     if(!bg){
       bg = document.createElement("div"); bg.id = "modalBg"; bg.className = "modal-bg";
-      bg.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><h3 id="mTitle"></h3><p id="mBody"></p><div class="row"><button class="btn alt" id="mNo"></button><button class="btn" id="mYes"></button></div></div>';
+      bg.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mBody"><h3 id="mTitle"></h3><p id="mBody"></p><div class="row"><button class="btn alt" id="mNo"></button><button class="btn" id="mYes"></button></div></div>';
       document.body.appendChild(bg);
-      bg.addEventListener("click", function(e){ if(e.target === bg) bg.classList.remove("open"); });
+      bg.addEventListener("click", function(e){ if(e.target === bg) bg.close(); });
+      bg.addEventListener("keydown", function(e){
+        if(e.key === "Escape"){ e.preventDefault(); bg.close(); return; }
+        if(e.key !== "Tab") return;
+        var f = bg.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      });
+      bg.close = function(){
+        bg.classList.remove("open");
+        if(bg.opener && document.contains(bg.opener)) bg.opener.focus();
+        bg.opener = null;
+      };
     }
+    bg.opener = document.activeElement;
     bg.querySelector("#mTitle").textContent = title;
     bg.querySelector("#mBody").textContent = body;
     var no = bg.querySelector("#mNo"), yes = bg.querySelector("#mYes");
     no.textContent = PS.L("বাতিল", "Cancel");
     yes.textContent = okLabel; yes.className = "btn" + (danger ? " danger" : "");
     var y2 = yes.cloneNode(true); yes.parentNode.replaceChild(y2, yes);
-    y2.addEventListener("click", function(){ bg.classList.remove("open"); cb(); });
-    no.onclick = function(){ bg.classList.remove("open"); };
-    bg.classList.add("open"); y2.focus();
+    var done = false;
+    y2.addEventListener("click", function(){ if(done) return; done = true; bg.close(); cb(); });
+    no.onclick = function(){ bg.close(); };
+    bg.classList.add("open"); (danger ? no : y2).focus();
   };
 
   var player = null;
