@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import get_settings
-from .routers import admin, agencies, auth, costs, health, receipts, reports
+from .routers import admin, agencies, auth, costs, health, receipts, reports, scans, tracker
 
 settings = get_settings()
 
@@ -10,7 +10,7 @@ app = FastAPI(title="Probashi Shield API", version="0.3.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origins,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(health.router, prefix="/api")
@@ -20,3 +20,5 @@ app.include_router(auth.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(admin.router, prefix="/api")
 app.include_router(receipts.router, prefix="/api")
+app.include_router(tracker.router, prefix="/api")
+app.include_router(scans.router, prefix="/api")
