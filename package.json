@@ -12,7 +12,8 @@
     "dev": "node scripts/dev-server.js",
     "db:setup": "node scripts/db-setup.js",
     "import:bmet": "node scripts/import-bmet.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "stamp": "node scripts/stamp.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
