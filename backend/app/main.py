@@ -11,6 +11,7 @@ from .routers import (
     feedback,
     health,
     ngo,
+    partner,
     receipts,
     reports,
     scans,
@@ -24,7 +25,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origins,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "X-API-Key"],
     expose_headers=["X-RateLimit-Limit", "X-RateLimit-Remaining", "X-Daily-Remaining", "Retry-After"],
 )
 app.include_router(health.router, prefix="/api")
@@ -39,3 +40,4 @@ app.include_router(scans.router, prefix="/api")
 app.include_router(feedback.router, prefix="/api")
 app.include_router(agency.router, prefix="/api")
 app.include_router(ngo.router, prefix="/api")
+app.include_router(partner.router, prefix="/api")
