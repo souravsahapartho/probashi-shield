@@ -1,0 +1,56 @@
+import { test, expect } from "@playwright/test";
+import { watchErrors } from "./helpers.js";
+
+test("a typed scam offer gets a high score with Bangla reasons", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/scan-offer");
+  await page.locator("#txt").fill("জরুরি! আজই ৫০ হাজার টাকা আমার ব্যক্তিগত নম্বরে বিকাশে পাঠান, ভিসা গ্যারান্টি।");
+  await page.locator("#f button[type=submit]").click();
+  await expect(page.locator("#out .meter.bad")).toBeVisible();
+  await expect(page.locator("#out h3").first()).toHaveText("উচ্চ ঝুঁকি");
+  await expect(page.locator("#out .flags li").first()).toBeVisible();
+  await expect(page.locator("#out .meter .num")).not.toHaveText("০", { timeout: 3000 });
+  expect(errors).toEqual([]);
+});
+
+test("a fair offer scores low and shows its good signs", async ({ page }) => {
+  await page.goto("/scan-offer");
+  await page.locator("#txt").fill("মালয়েশিয়ার কারখানায় শ্রমিক নিয়োগ। মোট খরচ সরকার নির্ধারিত হারে, ব্যাংকের মাধ্যমে পরিশোধ।");
+  await page.locator("#f button[type=submit]").click();
+  await expect(page.locator("#out .meter.ok")).toBeVisible();
+  await expect(page.locator("#out .flags li.good")).toHaveCount(2);
+});
+
+test("empty input shows nothing and huge input still works", async ({ page }) => {
+  await page.goto("/scan-offer");
+  await page.locator("#f button[type=submit]").click();
+  await expect(page.locator("#out")).toBeEmpty();
+  await page.locator("#txt").fill("বিকাশে টাকা দিন ".repeat(3000));
+  await page.locator("#f button[type=submit]").click();
+  await expect(page.locator("#out .meter")).toBeVisible();
+});
+
+test("feedback is sent once, even on a double tap", async ({ page }) => {
+  await page.goto("/scan-offer");
+  await page.locator(".chip[data-s]").first().click();
+  await expect(page.locator("#out .meter")).toBeVisible();
+  const sent = [];
+  page.on("request", r => { if (r.method() === "POST" && r.url().endsWith("/feedback")) sent.push(r.postDataJSON()); });
+  await page.locator("[data-fb=scam]").dblclick();
+  await expect(page.locator("#fb .notice")).toBeVisible();
+  await expect(page.locator("[data-fb=safe]")).toBeDisabled();
+  await page.waitForTimeout(500);
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toMatchObject({ label: "scam", level: "high", model_version: 1 });
+});
+
+test("with the server down, feedback waits on the phone", async ({ page }) => {
+  await page.route("**/py/**", r => r.abort());
+  await page.goto("/scan-offer");
+  await page.locator(".chip[data-s]").nth(1).click();
+  await page.locator("[data-fb=safe]").click();
+  await expect(page.locator("#fb .notice")).toBeVisible();
+  const q = await page.evaluate(() => JSON.parse(localStorage.getItem("ps_fb_queue") || "[]"));
+  expect(q).toHaveLength(1);
+  expect(q[0].label).toBe("safe");
+});

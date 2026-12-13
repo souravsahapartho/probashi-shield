@@ -22,7 +22,7 @@ Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents
 
 - **Check agent:** look up a recruiting agency by licence number or name and see its status, district, complaints and worker rating.
 - **Cost check:** compare the amount an agent asks with the reference cost for the destination country, and see what a loan really costs.
-- **Scan offer:** take or pick a photo of an offer and the words are read on the phone (Bangla, English or Hindi), or paste the message, then get the warning signs with a risk score. The risk model comes on 16 December; until then the score works for three prepared sample offers.
+- **Scan offer:** take or pick a photo of an offer and the words are read on the phone (Bangla, English or Hindi), or paste the message, then get a risk score from our own model with the warning signs in plain Bangla, and say whether the result looks right.
 - **Step tracker:** a checklist for every step from registration to departure, each with a red flag to watch for.
 - **Receipt book:** record every payment (bKash, Nagad, Rocket, bank or cash) with a receipt photo, then export a PDF or share it.
 - **Report a scam:** describe what happened and attach proof for the admin review queue.
@@ -45,6 +45,7 @@ The Round 1 static prototype is being turned into a working product during the b
 - **CI:** GitHub Actions lints and tests both backends on every pull request, runs the migrations, the import and the API against a real TiDB server, runs Playwright tests at phone, tablet, laptop and desktop sizes, and measures OCR with Tesseract.
 - **Accounts and data (14 December):** sign-up and login for workers and agencies, reports with proof photos, receipts, the step tracker and scan history are saved to the account; the admin review queue works on real reports. Without a connection the tools fall back to a labelled demo mode that keeps data on the phone.
 - **Offer photo OCR (15 December):** see `ml/ocr/README.md`. On rendered phone-style photos the clean-up step brings the character error rate to 0.8% for Bangla, 0% for English and 1.8% for Hindi (from 11.5%, 5.0% and 8.4% without it).
+- **Scam-risk model (16 and 17 December):** rules plus our own trained classifier, F1 0.87 on held-out texts. It runs on the phone with an animated risk meter, and a feedback button stores corrections for retraining. Details in `AI.md` and `ml/risk/README.md`.
 
 The other tools still use the sample data in `js/data.js` until their build days come. The repository holds 40 real rows from the official list, copied on 11 December 2026, so the app works before the full import is run.
 
@@ -104,7 +105,7 @@ The free Render plan sleeps after a quiet spell, so the first call after a pause
 | `/` | Landing page |
 | `/check-agent` | Check an agent by licence number |
 | `/cost-check` | Compare an asked amount with the reference cost, plus loan cost calculator |
-| `/scan-offer` | Offer scan (sample results) |
+| `/scan-offer` | Offer scan |
 | `/tracker` | Migration step tracker |
 | `/vault` | Receipt book |
 | `/report` | Report a scam |
@@ -124,6 +125,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 - ElevenLabs (text to speech, Bangla voice) generated the audio clips in `/audio`, which play on the Learn and Scan pages, and the narration of our pitch video. Those clips are AI-generated audio.
 - The browser's built-in speech synthesis is the fallback when a clip cannot play. It is a standard Web API, not a model we ship.
 - OCR: tesseract.js 7.0.0 and tesseract.js-core (Apache-2.0) run Tesseract in the browser, with the `tessdata_fast` Bangla, English and Hindi models (Apache-2.0, from the tesseract-ocr project, as packaged by Ubuntu). They are served from `/vendor` and load only when someone taps "read the words" on the Scan page, so the photo never leaves the phone. Download size the first time: the engine is about 2.9 MB, and the models are 0.55 MB (Bangla), 1.98 MB (English) and 0.92 MB (Hindi). Accuracy and method are in `ml/ocr/README.md`.
+- Scam-risk model: our own rules and logistic regression classifier (`ml/risk`, `data/risk-model.json`), trained on 240 offers Team Dhaal wrote by hand. No outside model or API. See `AI.md`.
 - The OCR test images in `ml/ocr` and `e2e/fixtures` are drawn by our own script from short offer texts we wrote. They are not real offers and not AI-generated.
 - Fonts: Google Fonts (Source and Noto families).
 - Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests). Python: FastAPI, Uvicorn, SQLAlchemy, Alembic, pydantic-settings, psycopg, PyMySQL, and for tests and lint pytest, HTTPX and Ruff. OCR test: NumPy and Pillow. Browser tests: Playwright (a dev dependency of about 14 MB, not shipped to users).
@@ -132,7 +134,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 
 ## Still to come in the build phase
 
-Cost Check on the API with the SDG 10.7.1 months-of-salary figure, our own offer-scoring model plus rule engine for Offer Scan, the grounded explainer and feedback button, the agency portal, the NGO dashboard and partner API, offline mode and the speed pass.
+Cost Check on the API with the SDG 10.7.1 months-of-salary figure, a grounded LLM explainer (needs a paid key, so it waits for the team's yes), the agency portal, the NGO dashboard and partner API, offline mode and the speed pass.
 
 ## License
 
