@@ -1,0 +1,21 @@
+{
+  "name": "probashi-shield",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Check the agent, the price and the job offer before you pay.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "db:setup": "node scripts/db-setup.js",
+    "import:bmet": "node scripts/import-bmet.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "pg": "^8.23.1"
+  }
+}
