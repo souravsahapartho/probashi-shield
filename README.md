@@ -47,6 +47,11 @@ The Round 1 static prototype is being turned into a working product during the b
 - **Offer photo OCR (15 December):** see `ml/ocr/README.md`. On rendered phone-style photos the clean-up step brings the character error rate to 0.8% for Bangla, 0% for English and 1.8% for Hindi (from 11.5%, 5.0% and 8.4% without it).
 - **Scam-risk model (16 and 17 December):** rules plus our own trained classifier, F1 0.87 on held-out texts. It runs on the phone with an animated risk meter, and a feedback button stores corrections for retraining. Details in `AI.md` and `ml/risk/README.md`.
 
+- **Agency portal and pricing (18 December):** agencies upload their licence and office papers, an admin checks them, and only then does the "papers checked" mark appear. The Profile Plus subscription runs in sandbox mode with no real payment, and paying never changes the mark or the ranking. Plans are on `/pricing`.
+- **NGO dashboard and partner API (19 December):** `/ngo` shows totals by month with any group under 5 people hidden, a CSV download and partner key management. The partner API (`/partner/v1`, guide in `docs/partner-api.md`) checks an `X-API-Key` and limits each key per minute and per day.
+- **Offline and speed (19 December):** a service worker keeps the guides, tracker, cost check and the scan model on the phone after the first visit. Fonts are served from our own site, and repeated failed logins and very large uploads are slowed down or refused.
+- **Impact page, docs and dark mode (20 December):** `/impact` shows live totals with small numbers hidden. `docs/architecture.md`, `docs/business.md` and `docs/demo-script.md` cover the system, the money model and the live demo. The site follows the phone's dark mode, with a switch in the header.
+
 The other tools still use the sample data in `js/data.js` until their build days come. The repository holds 40 real rows from the official list, copied on 11 December 2026, so the app works before the full import is run.
 
 ## Run locally
@@ -125,11 +130,16 @@ The p50 and p95 times include waiting in the queue behind 19 other requests. Lig
 | `/agents` | Verified agent directory |
 | `/learn` | Tutorials, glossary, FAQ with listen buttons |
 | `/about` | Problem, business model, roadmap and sources |
+| `/login` | Sign up and log in (worker, agency, admin, NGO viewer) |
+| `/agency` | Agency portal: papers, profile and sandbox subscription |
+| `/pricing` | Plans for agencies and partners |
+| `/ngo` | NGO dashboard with CSV download and partner keys |
+| `/impact` | Live totals, small numbers hidden |
 | `/admin` | Admin panel (demo sign-in shown on the page) |
 
 ## Design notes
 
-Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, keyboard focus styles, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali (SIL Open Font License), served from our own /fonts folder as the Bengali and Latin subsets that Google Fonts publishes.
+Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, light and dark mode, keyboard focus styles, a service worker for offline use, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali (SIL Open Font License), served from our own /fonts folder as the Bengali and Latin subsets that Google Fonts publishes.
 
 ## AI tools and third-party sources used
 
@@ -147,7 +157,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 
 ## Still to come in the build phase
 
-Cost Check on the API with the SDG 10.7.1 months-of-salary figure, a grounded LLM explainer (needs a paid key, so it waits for the team's yes), the agency portal, the NGO dashboard and partner API, offline mode and the speed pass.
+Cost Check on the API with the SDG 10.7.1 months-of-salary figure, a grounded LLM explainer (needs a paid key, so it waits for the team's yes), measured Lighthouse numbers, and the final bug bash on a real phone.
 
 ## License
 
