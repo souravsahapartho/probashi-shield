@@ -1,7 +1,7 @@
-const PAGES = "ps-pages-v1";
-const ASSETS = "ps-assets-v1";
+const PAGES = "ps-pages-v2";
+const ASSETS = "ps-assets-v2";
 const CORE = ["/", "/learn", "/tracker", "/cost-check", "/scan-offer", "/check-agent", "/vault", "/report", "/about"];
-const DATA = ["/data/risk-rules.json", "/manifest.webmanifest", "/favicon.svg", "/logo.svg", "/icon-192.png"];
+const DATA = ["/fonts/noto-sans-bengali.woff2", "/fonts/source-sans-3.woff2", "/data/risk-rules.json", "/manifest.webmanifest", "/favicon.svg", "/logo.svg", "/icon-192.png"];
 
 async function precache() {
   const pages = await caches.open(PAGES);
@@ -75,7 +75,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(fromNetworkFirst(request));
     return;
   }
-  if (/^\/(css|js|vendor|audio)\//.test(url.pathname)) {
+  if (/^\/(css|js|vendor|audio|fonts)\//.test(url.pathname)) {
     event.respondWith(fromCacheFirst(request));
     return;
   }

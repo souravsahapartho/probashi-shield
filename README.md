@@ -116,7 +116,7 @@ The free Render plan sleeps after a quiet spell, so the first call after a pause
 
 ## Design notes
 
-Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, keyboard focus styles, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali from Google Fonts.
+Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, keyboard focus styles, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali (SIL Open Font License), served from our own /fonts folder as the Bengali and Latin subsets that Google Fonts publishes.
 
 ## AI tools and third-party sources used
 
@@ -127,7 +127,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 - OCR: tesseract.js 7.0.0 and tesseract.js-core (Apache-2.0) run Tesseract in the browser, with the `tessdata_fast` Bangla, English and Hindi models (Apache-2.0, from the tesseract-ocr project, as packaged by Ubuntu). They are served from `/vendor` and load only when someone taps "read the words" on the Scan page, so the photo never leaves the phone. Download size the first time: the engine is about 2.9 MB, and the models are 0.55 MB (Bangla), 1.98 MB (English) and 0.92 MB (Hindi). Accuracy and method are in `ml/ocr/README.md`.
 - Scam-risk model: our own rules and logistic regression classifier (`ml/risk`, `data/risk-model.json`), trained on 240 offers Team Dhaal wrote by hand. No outside model or API. See `AI.md`.
 - The OCR test images in `ml/ocr` and `e2e/fixtures` are drawn by our own script from short offer texts we wrote. They are not real offers and not AI-generated.
-- Fonts: Google Fonts (Source and Noto families).
+- Fonts: Source and Noto families under the SIL Open Font License, self-hosted woff2 subsets taken from Google Fonts.
 - Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests). Python: FastAPI, Uvicorn, SQLAlchemy, Alembic, pydantic-settings, psycopg, PyMySQL, and for tests and lint pytest, HTTPX and Ruff. OCR test: NumPy and Pillow. Browser tests: Playwright (a dev dependency of about 14 MB, not shipped to users).
 - Data: licensed recruiting agency list from BMET's Overseas Employment Platform (oep.gov.bd), with the import date stored on every row.
 - Reference figures come from public news reports and official bodies listed on the About page. Reference cost caps are dated and must be confirmed with BMET.
