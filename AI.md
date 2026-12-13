@@ -38,7 +38,10 @@ This file explains every piece of AI in the product: what data it uses, how well
 ## 3. The explanation
 
 - Each result shows advice for its risk level and the reasons from the rules that fired, written by us in Bangla and English. When no rule fired but the score is medium or high, it says the wording looks like the scams in our set.
-- No large language model is used yet. A grounded LLM explainer that may only restate our own score and reasons is planned. It needs an API key, which costs money, so it waits for the team's go-ahead. The written templates stay as the fallback whenever the LLM is off or fails.
+- On top of that, the server can ask Google's Gemini API (free tier, model set in `GEMINI_MODEL`, default `gemini-3.5-flash-lite`) to restate the result in two or three plain sentences. It is grounded: the model gets only our score, level, advice and the reason sentences we wrote, never the offer text, and it is told not to add facts, numbers, names or links or to call anyone a fraud.
+- Every answer is checked before it is shown. It is thrown away if it is empty or too long, has a link, an email or any number other than the score, or (for Bangla) is not mostly in Bangla script. The page labels it "এআই দিয়ে লেখা সহজ ব্যাখ্যা" so nobody mistakes it for our own text.
+- With no `GEMINI_API_KEY`, a slow or failed call, or more than 12 calls a minute (10 per person), the endpoint returns nothing and the page shows only the written template, which always stays on screen. Answers are cached by result, so the same result never calls the API twice.
+- Limits: a model can still word things oddly even inside these checks, so the template advice stays visible above it, and the AI text never changes the score.
 
 ## 4. Feedback for retraining
 
@@ -49,7 +52,7 @@ This file explains every piece of AI in the product: what data it uses, how well
 ## 5. Privacy
 
 - Photos are read on the phone and never uploaded for OCR.
-- Offer text is scored on the phone. It leaves the phone only when a signed-in user's check is saved to their own history (first 300 characters), or when someone answers the feedback question.
+- Offer text is scored on the phone. The AI explainer never sees it, only the score and our reason ids. The text leaves the phone only when a signed-in user's check is saved to their own history (first 300 characters), or when someone answers the feedback question.
 - Report photos go to our server only when the user sends a report and ticks the consent box.
 
 ## 6. AI tools used to build it

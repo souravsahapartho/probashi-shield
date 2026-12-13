@@ -54,3 +54,31 @@ test("with the server down, feedback waits on the phone", async ({ page }) => {
   expect(q).toHaveLength(1);
   expect(q[0].label).toBe("safe");
 });
+
+test("an AI explanation is shown with a clear label when the server gives one", async ({ page }) => {
+  const errors = watchErrors(page);
+  const asks = [];
+  await page.route("**/explain", async route => {
+    asks.push(route.request().postDataJSON());
+    await route.fulfill({ json: { text: "<b>সাবধান</b> থাকুন, কাজের আগে টাকা চাওয়া হচ্ছে।", source: "gemini" } });
+  });
+  await page.goto("/scan-offer");
+  await page.locator("#txt").fill("জরুরি! আজই ৫০ হাজার টাকা আমার ব্যক্তিগত নম্বরে বিকাশে পাঠান, ভিসা গ্যারান্টি।");
+  await page.locator("#f button[type=submit]").click();
+  const box = page.locator("#ai");
+  await expect(box).toBeVisible();
+  await expect(box.locator(".ai-label")).toContainText("এআই");
+  await expect(box.locator(".ai-text")).toHaveText("<b>সাবধান</b> থাকুন, কাজের আগে টাকা চাওয়া হচ্ছে।");
+  expect(asks[0].text).toBeUndefined();
+  expect(asks[0].level).toBe("high");
+  expect(errors).toEqual([]);
+});
+
+test("without an AI answer only the written template shows", async ({ page }) => {
+  await page.route("**/explain", route => route.fulfill({ status: 503, json: {} }));
+  await page.goto("/scan-offer");
+  await page.locator("#txt").fill("জরুরি! আজই ৫০ হাজার টাকা আমার ব্যক্তিগত নম্বরে বিকাশে পাঠান, ভিসা গ্যারান্টি।");
+  await page.locator("#f button[type=submit]").click();
+  await expect(page.locator("#out .notice.bad")).toBeVisible();
+  await expect(page.locator("#ai")).toBeHidden();
+});
