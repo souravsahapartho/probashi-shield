@@ -1,7 +1,7 @@
 import io
 import random
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, features
 
 FONTS = {
     "ben": "/usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf",
@@ -11,6 +11,8 @@ FONTS = {
 
 
 def page(text, lang, size=34):
+    if lang != "eng" and not features.check("raqm"):
+        raise RuntimeError("Pillow needs libraqm to draw Bangla and Hindi correctly")
     font = ImageFont.truetype(FONTS[lang], size, layout_engine=ImageFont.Layout.RAQM)
     lines = text.split("\n")
     pad, gap = 60, int(size * 0.9)
