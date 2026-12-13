@@ -1,7 +1,7 @@
-const PAGES = "ps-pages-v2";
-const ASSETS = "ps-assets-v2";
+const PAGES = "ps-pages-v3";
+const ASSETS = "ps-assets-v3";
 const CORE = ["/", "/learn", "/tracker", "/cost-check", "/scan-offer", "/check-agent", "/vault", "/report", "/about"];
-const DATA = ["/fonts/noto-sans-bengali.woff2", "/fonts/source-sans-3.woff2", "/data/risk-rules.json", "/manifest.webmanifest", "/favicon.svg", "/logo.svg", "/icon-192.png"];
+const DATA = ["/fonts/noto-sans-bengali.woff2", "/fonts/source-sans-3.woff2", "/data/risk-rules.json", "/data/risk-model.json", "/manifest.webmanifest", "/favicon.svg", "/logo.svg", "/icon-192.png"];
 
 async function precache() {
   const pages = await caches.open(PAGES);

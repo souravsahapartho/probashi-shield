@@ -11,6 +11,7 @@ from .routers import (
     costs,
     feedback,
     health,
+    impact,
     ngo,
     partner,
     receipts,
@@ -59,3 +60,4 @@ app.include_router(feedback.router, prefix="/api")
 app.include_router(agency.router, prefix="/api")
 app.include_router(ngo.router, prefix="/api")
 app.include_router(partner.router, prefix="/api")
+app.include_router(impact.router, prefix="/api")
