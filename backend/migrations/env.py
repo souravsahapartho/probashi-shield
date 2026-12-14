@@ -1,10 +1,11 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import create_engine, pool
 
 from app import models
 from app.config import get_settings
+from app.db import connect_args
 
 config = context.config
 if config.config_file_name:
@@ -25,9 +26,8 @@ def run_offline():
 
 
 def run_online():
-    engine = engine_from_config(
-        config.get_section(config.config_ini_section, {}), prefix="sqlalchemy.", poolclass=pool.NullPool
-    )
+    url = config.get_main_option("sqlalchemy.url")
+    engine = create_engine(url, connect_args=connect_args(url), poolclass=pool.NullPool)
     with engine.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata, render_as_batch=True)
         with context.begin_transaction():
