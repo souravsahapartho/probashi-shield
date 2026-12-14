@@ -38,6 +38,12 @@ def test_unknown_licence_is_kept_as_text_only(client, agencies):
     assert body["agencyRl"] is None and body["agency"] == "RL9999 Fake Travels"
 
 
+def test_exact_agency_name_links_the_licence(client, agencies):
+    assert report(client, agency="1 Plus Overseas Limited").json()["agencyRl"] == "RL1857"
+    assert report(client, agency="  1 plus overseas limited ").json()["agencyRl"] == "RL1857"
+    assert report(client, agency="Overseas").json()["agencyRl"] is None
+
+
 def test_logged_in_worker_sees_own_reports(client, as_role, agencies):
     me, other = as_role(), as_role()
     report(client, me)
