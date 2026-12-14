@@ -7,7 +7,7 @@ from ..deps import CurrentUser, OptionalUser
 from ..images import ImageError, decode_photo
 from ..models import Agency, Report, ReportPhoto
 from ..security import as_utc, utcnow
-from ..text import parse_rl
+from ..text import normalize_name, parse_rl
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
@@ -47,6 +47,17 @@ def shape(report: Report, photos: int = 0) -> dict:
     }
 
 
+def match_agency(db, text: str) -> str | None:
+    parsed = parse_rl(text)
+    if parsed:
+        return parsed[1] if db.get(Agency, parsed[1]) else None
+    name = normalize_name(text)
+    if len(name) < 2:
+        return None
+    hits = db.scalars(select(Agency.rl_no).where(Agency.name_search == name).limit(2)).all()
+    return hits[0] if len(hits) == 1 else None
+
+
 @router.post("", status_code=status.HTTP_201_CREATED)
 def create_report(body: NewReport, db: DbSession, user: OptionalUser):
     if not body.consent:
@@ -57,8 +68,7 @@ def create_report(body: NewReport, db: DbSession, user: OptionalUser):
         photos = [decode_photo(p) for p in body.photos]
     except ImageError as e:
         raise HTTPException(422, detail={"code": "bad_photo", "message": str(e)}) from e
-    parsed = parse_rl(body.agency)
-    rl = parsed[1] if parsed and db.get(Agency, parsed[1]) else None
+    rl = match_agency(db, body.agency)
     report = Report(
         user_id=user.id if user else None,
         agency_text=body.agency,

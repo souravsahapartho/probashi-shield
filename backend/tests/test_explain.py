@@ -65,6 +65,7 @@ def test_bad_ids_are_refused(client, keyed):
     [
         "This is English text only and not Bangla at all.",
         "এজেন্টকে ৫০০০০ টাকা দিন।",
+        "এই অফারের ঝুঁকির score অনেক বেশি, টাকা পাঠাবেন না।",
         "আরও জানতে https://example.com দেখুন।",
         "",
         "ক" * 800,
@@ -80,6 +81,12 @@ def test_score_digits_are_allowed(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
     monkeypatch.setattr(explainer, "call_gemini", lambda t: "ঝুঁকির স্কোর ৮২, তাই সাবধান থাকুন।")
     assert client.post("/api/explain", json=ASK).json()["source"] == "gemini"
+
+
+def test_bangla_prompt_asks_for_no_english():
+    text = explainer.prompt(82, "high", ["advance_fee"], [], "bn")
+    assert "স্কোর" in text and "No English" not in text
+    assert "স্কোর" not in explainer.prompt(82, "high", ["advance_fee"], [], "en")
 
 
 def test_a_failing_api_falls_back(client, monkeypatch):
