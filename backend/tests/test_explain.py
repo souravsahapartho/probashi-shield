@@ -34,7 +34,7 @@ def test_with_a_key_the_model_text_comes_back(client, keyed):
     assert body["source"] == "gemini"
     assert "টাকা" in body["text"]
     assert "কাজ পাওয়ার আগেই টাকা চাওয়া হচ্ছে" in keyed[0]
-    assert "score: 82 out of 100" in keyed[0]
+    assert "82" not in keyed[0]
 
 
 def test_the_offer_text_never_reaches_the_model(client, keyed):
@@ -77,16 +77,16 @@ def test_answers_that_break_the_rules_fall_back(client, monkeypatch, out):
     assert client.post("/api/explain", json=ASK).json()["source"] == "template"
 
 
-def test_score_digits_are_allowed(client, monkeypatch):
+def test_any_number_in_the_answer_falls_back(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
     monkeypatch.setattr(explainer, "call_gemini", lambda t: "ঝুঁকির স্কোর ৮২, তাই সাবধান থাকুন।")
-    assert client.post("/api/explain", json=ASK).json()["source"] == "gemini"
+    assert client.post("/api/explain", json=ASK).json()["source"] == "template"
 
 
 def test_bangla_prompt_asks_for_no_english():
     text = explainer.prompt(82, "high", ["advance_fee"], [], "bn")
-    assert "স্কোর" in text and "No English" not in text
-    assert "স্কোর" not in explainer.prompt(82, "high", ["advance_fee"], [], "en")
+    assert "Use no English words" in text and "82" not in text
+    assert "Use no English words" not in explainer.prompt(82, "high", ["advance_fee"], [], "en")
 
 
 def test_a_failing_api_falls_back(client, monkeypatch):
