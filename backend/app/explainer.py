@@ -52,7 +52,6 @@ def facts(score: int, level: str, bad: list[str], good: list[str], lang: str) ->
         return [rules[r]["bn" if lang == "bn" else "en"] for r in ids if r in rules]
 
     lines = [
-        f"score: {score} out of 100",
         f"level: {LEVEL[level][i]}",
         "warning signs: " + ("; ".join(pick(bad)) or "none"),
         "good signs: " + ("; ".join(pick(good)) or "none"),
@@ -63,11 +62,12 @@ def facts(score: int, level: str, bad: list[str], good: list[str], lang: str) ->
 
 def prompt(score: int, level: str, bad: list[str], good: list[str], lang: str) -> str:
     tongue = "Bangla, written only in Bangla script" if lang == "bn" else "plain, simple English"
-    words = "Use no English words at all. Say স্কোর, never score.\n" if lang == "bn" else ""
+    words = "Use no English words at all.\n" if lang == "bn" else ""
     rules = (
         "Use only the facts below. Do not add any new fact, number, name, place, law, phone number or link. "
         "Never say that an agency or person is a fraud or a criminal. "
-        "Do not repeat the score number unless you have to.\n"
+        "A warning sign is never a reason the risk is low. "
+        "Do not mention the score and do not write any number. The screen already shows the score.\n"
     )
     return (
         "You explain a job-offer scam check to a person from Bangladesh who wants to work abroad. "
@@ -85,9 +85,8 @@ def clean(text: str, score: int, lang: str) -> str | None:
         return None
     if lang == "bn" and (LATIN.search(text) or len(BANGLA.findall(text)) < len(text) * 0.5):
         return None
-    for n in DIGITS.findall(text):
-        if n.translate(BN_DIGITS) not in {str(score), "100"}:
-            return None
+    if DIGITS.search(text):
+        return None
     return text
 
 
