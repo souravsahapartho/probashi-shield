@@ -100,8 +100,9 @@ Tests and lint: `pytest` and `ruff check .`
 2. Build the URL as `mysql://USER:PASSWORD@HOST:4000/probashi`. The backend turns on TLS and utf8mb4 by itself for a TiDB Cloud host, so no certificate file is needed. Keep this URL out of git.
 3. In Render, choose **New > Blueprint**, pick this repository and let it read `render.yaml`. When it asks for `DATABASE_URL`, paste the URL from step 2.
 4. On the first deploy Render runs the migrations and loads the 40 sample rows. Check `https://<your-service>.onrender.com/api/health`.
+5. To get the first admin login, add `ADMIN_EMAIL` and `ADMIN_PASSWORD` (8 or more characters) under the service's **Environment** and save. The next start creates that admin once; later starts leave it alone, so you can remove the password from Render afterwards.
 
-The free Render plan sleeps after a quiet spell, so the first call after a pause can take up to a minute. Open the health URL a few minutes before a demo.
+The free Render plan sleeps after a quiet spell, so the first call after a pause can take up to a minute. A free UptimeRobot check on the health URL every 5 minutes keeps it awake and emails us if it goes down.
 
 ## Measured speed
 

@@ -42,6 +42,21 @@ def create_user(db: Session, *, name: str, password: str, role: str, phone=None,
     return user
 
 
+def ensure_admin(db: Session, *, email: str | None, password: str | None, name: str | None = None) -> str:
+    if not email or not password:
+        return "No ADMIN_EMAIL and ADMIN_PASSWORD set, so no admin was added"
+    if len(password) < 8:
+        return "ADMIN_PASSWORD needs 8 or more characters, so no admin was added"
+    email_n = normalize_email(email)
+    if not email_n:
+        return "ADMIN_EMAIL is not a valid address, so no admin was added"
+    found = db.scalar(select(User).where(User.email == email_n))
+    if found:
+        return f"{email_n} already has an account ({found.role}), nothing changed"
+    user = create_user(db, name=name or "Admin", password=password, role="admin", email=email_n)
+    return f"Created admin account {user.id} for {user.email}"
+
+
 def find_by_login(db: Session, login: str) -> User | None:
     phone, email = normalize_phone(login), normalize_email(login)
     if phone:

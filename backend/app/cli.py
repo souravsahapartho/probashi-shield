@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .db import SessionLocal
 from .importer import OEP_SOURCE, OEP_URL, import_agencies, read_csv, seed_costs, seed_sample
-from .users import UserError, create_user
+from .users import UserError, create_user, ensure_admin
 
 
 def main(argv=None):
@@ -22,6 +22,7 @@ def main(argv=None):
 
     sub.add_parser("seed-costs", help="load reference costs from data/cost-references.json")
     sub.add_parser("seed-sample", help="load the labelled sample rows into an empty database")
+    sub.add_parser("ensure-admin", help="add the first admin from ADMIN_EMAIL and ADMIN_PASSWORD if missing")
 
     cu = sub.add_parser("create-user", help="add an admin, NGO viewer, agency or worker account")
     cu.add_argument("--name", required=True)
@@ -59,6 +60,15 @@ def main(argv=None):
             except UserError as e:
                 raise SystemExit(e.message) from e
             print(f"Created {user.role} account {user.id} for {user.name}")
+        elif args.command == "ensure-admin":
+            print(
+                ensure_admin(
+                    db,
+                    email=os.environ.get("ADMIN_EMAIL"),
+                    password=os.environ.get("ADMIN_PASSWORD"),
+                    name=os.environ.get("ADMIN_NAME"),
+                )
+            )
         elif args.command == "seed-costs":
             print(f"Saved {seed_costs(db)} reference costs")
         else:
