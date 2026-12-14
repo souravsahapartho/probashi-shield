@@ -27,7 +27,8 @@ document.addEventListener("psready", function(){
   function calcLoan(){
     var p = Number(loan.value) || 0, r = Number(rate.value) || 0, m = Number(months.value) || 0;
     if(!(p > 0) || !(m >= 1)){ lres.innerHTML = '<div class="notice info">' + PS.L("ঋণের পরিমাণ ও মাস লিখুন।", "Enter the loan amount and the number of months.") + '</div>'; return; }
-    if(r < 0) r = 0;
+    r = Math.min(Math.max(r, 0), 20);
+    m = Math.min(Math.round(m), 60);
     var interest = p * (r / 100) * m, total = p + interest;
     lres.innerHTML = '<dl class="kv" style="margin:0"><dt>' + PS.L("মোট সুদ", "Total interest") + '</dt><dd><b>' + PS.taka(Math.round(interest)) + '</b></dd>' +
       '<dt>' + PS.L("মোট ফেরত", "Total to repay") + '</dt><dd><b>' + PS.taka(Math.round(total)) + '</b></dd>' +
