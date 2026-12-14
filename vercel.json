@@ -14,6 +14,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/py/:path*",
+      "destination": "https://probashi-shield-api-x7gv.onrender.com/api/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
