@@ -5,6 +5,7 @@ import pytest
 from app.cli import main as cli
 from app.models import AuthSession
 from app.security import hash_password, normalize_phone, verify_password
+from app.users import ensure_admin
 
 
 def signup(client, **over):
@@ -125,3 +126,27 @@ def test_cli_creates_admin(session, monkeypatch, capsys):
     monkeypatch.setenv("PS_NEW_PASSWORD", "admin-pass-1")
     cli(["create-user", "--name", "Admin", "--role", "admin", "--email", "admin@example.com"])
     assert "Created admin account" in capsys.readouterr().out
+
+
+def test_first_admin_comes_from_env_once(session, monkeypatch, capsys):
+    monkeypatch.setattr("app.cli.SessionLocal", lambda: session)
+    cli(["ensure-admin"])
+    assert "no admin was added" in capsys.readouterr().out
+
+    monkeypatch.setenv("ADMIN_EMAIL", "Boss@Example.com")
+    monkeypatch.setenv("ADMIN_PASSWORD", "short")
+    cli(["ensure-admin"])
+    assert "8 or more" in capsys.readouterr().out
+
+    monkeypatch.setenv("ADMIN_PASSWORD", "admin-pass-1")
+    cli(["ensure-admin"])
+    assert "Created admin account" in capsys.readouterr().out
+    cli(["ensure-admin"])
+    assert "already has an account (admin)" in capsys.readouterr().out
+
+
+def test_first_admin_can_log_in(client, session):
+    ensure_admin(session, email="boss@example.com", password="admin-pass-1")
+    res = client.post("/api/auth/login", json={"login": "boss@example.com", "password": "admin-pass-1"})
+    assert res.status_code == 200
+    assert res.json()["user"]["role"] == "admin"
