@@ -32,6 +32,7 @@ ADVICE = {
 
 BANGLA = re.compile(r"[ঀ-৿]")
 DIGITS = re.compile(r"[0-9০-৯]+")
+LATIN = re.compile(r"[A-Za-z]")
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
@@ -62,13 +63,16 @@ def facts(score: int, level: str, bad: list[str], good: list[str], lang: str) ->
 
 def prompt(score: int, level: str, bad: list[str], good: list[str], lang: str) -> str:
     tongue = "Bangla, written only in Bangla script" if lang == "bn" else "plain, simple English"
+    words = "Use no English words at all. Say স্কোর, never score.\n" if lang == "bn" else ""
+    rules = (
+        "Use only the facts below. Do not add any new fact, number, name, place, law, phone number or link. "
+        "Never say that an agency or person is a fraud or a criminal. "
+        "Do not repeat the score number unless you have to.\n"
+    )
     return (
         "You explain a job-offer scam check to a person from Bangladesh who wants to work abroad. "
         "Many readers have little schooling, so use short, warm, everyday words.\n"
-        f"Write 2 or 3 short sentences in {tongue}.\n"
-        "Use only the facts below. Do not add any new fact, number, name, place, law, phone number or link. "
-        "Never say that an agency or person is a fraud or a criminal. "
-        "Do not repeat the score number unless you have to.\n\n"
+        f"Write 2 or 3 short sentences in {tongue}.\n{words}{rules}\n"
         "FACTS\n" + facts(score, level, bad, good, lang)
     )
 
@@ -79,7 +83,7 @@ def clean(text: str, score: int, lang: str) -> str | None:
         return None
     if "http" in text.lower() or "www." in text.lower() or "@" in text:
         return None
-    if lang == "bn" and len(BANGLA.findall(text)) < len(text) * 0.5:
+    if lang == "bn" and (LATIN.search(text) or len(BANGLA.findall(text)) < len(text) * 0.5):
         return None
     for n in DIGITS.findall(text):
         if n.translate(BN_DIGITS) not in {str(score), "100"}:
