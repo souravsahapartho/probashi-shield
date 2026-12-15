@@ -19,10 +19,16 @@
   var state;
   try{ state = JSON.parse(get(KEY, "null")); }catch(e){ state = null; }
   if(!state || state.version !== window.PS_SEED.version){
+    var keep = state || {};
     state = JSON.parse(JSON.stringify(window.PS_SEED));
-    state.vault = []; state.tracker = []; state.mine = [];
+    state.vault = Array.isArray(keep.vault) ? keep.vault : [];
+    state.tracker = Array.isArray(keep.tracker) ? keep.tracker : [];
+    state.scans = Array.isArray(keep.scans) ? keep.scans : [];
+    state.mine = Array.isArray(keep.mine) ? keep.mine : [];
+    if(Array.isArray(keep.reports)) state.reports = keep.reports.filter(function(r){ return r.by === "U-demo"; }).concat(state.reports);
     put(KEY, JSON.stringify(state));
   }
+  if(!Array.isArray(state.scans)) state.scans = [];
   PS.state = state;
   PS.save = function(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }catch(e){ PS.toast(PS.L("সংরক্ষণের জায়গা ভরে গেছে। কিছু ছবি মুছে আবার চেষ্টা করুন।", "Storage is full. Delete some photos and try again.")); return false; } };
   PS.reset = function(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); };
@@ -31,11 +37,17 @@
   PS.token = get("ps_token", "");
   try{ PS.user = JSON.parse(get("ps_user", "null")); }catch(e){ PS.user = null; }
   if(!PS.token) PS.user = null;
+  PS.HOUR = 60 * 60 * 1000;
+  PS.since = Number(get("ps_since", "0")) || 0;
+  if(PS.token && !PS.since){ PS.since = Date.now(); put("ps_since", String(PS.since)); }
   PS.setSession = function(token, user){
+    var fresh = token && token !== PS.token;
     PS.token = token || ""; PS.user = token ? user : null;
+    if(fresh) PS.since = Date.now();
+    if(!token) PS.since = 0;
     try{
-      if(token){ localStorage.setItem("ps_token", token); localStorage.setItem("ps_user", JSON.stringify(user)); }
-      else { localStorage.removeItem("ps_token"); localStorage.removeItem("ps_user"); }
+      if(token){ localStorage.setItem("ps_token", token); localStorage.setItem("ps_user", JSON.stringify(user)); if(fresh) localStorage.setItem("ps_since", String(PS.since)); }
+      else { localStorage.removeItem("ps_token"); localStorage.removeItem("ps_user"); localStorage.removeItem("ps_since"); }
     }catch(e){}
   };
   var ERR = {
@@ -90,7 +102,7 @@
           if(r.ok) return j;
           var d = j && j.detail, err = {status:r.status, code:d && d.code, message:d && d.message};
           if(Array.isArray(d)){ err.code = "invalid"; err.fields = d.map(function(x){ return x.loc && x.loc[x.loc.length - 1]; }); }
-          if(r.status === 401 && PS.token){ PS.setSession(""); renderAccount(); document.dispatchEvent(new Event("pssession")); }
+          if(r.status === 401 && PS.token){ PS.setSession(""); renderAccount(); document.dispatchEvent(new Event("pssession")); if(err.code === "session_expired") timedOut(); }
           throw err;
         });
       });
@@ -129,8 +141,49 @@
       a.textContent = PS.L("নতুন অ্যাকাউন্ট", "Sign up");
       a.href = "/login?join=1" + (here ? "&" + here : "");
     });
+    document.querySelectorAll(".js-out").forEach(function(b){
+      b.hidden = !PS.user;
+      var t = PS.L("লগ আউট", "Log out");
+      b.setAttribute("aria-label", t); b.title = t;
+      var s = b.querySelector("span"); if(s) s.textContent = t;
+    });
   }
   PS.renderAccount = renderAccount;
+
+  PS.logout = function(why){
+    var had = PS.token;
+    if(had) PS.api("POST", "/auth/logout").catch(function(){});
+    PS.setSession(""); renderAccount();
+    document.dispatchEvent(new Event("pssession"));
+    if(why === "timeout") timedOut();
+    else if(had) PS.toast(PS.L("লগ আউট হয়েছে। আপনার তথ্য এই ফোনেই আছে।", "You are logged out. Your data is still on this phone."));
+  };
+  function timedOut(){
+    var go = function(){ location.href = "/login" + (location.pathname.indexOf("/login") === 0 ? "" : "?next=" + encodeURIComponent(location.pathname + location.search)); };
+    PS.confirm(PS.L("নিরাপত্তার জন্য লগ আউট করা হয়েছে", "Logged out for your safety"), PS.L("লগইনের ১ ঘণ্টা পার হয়েছে, তাই নিরাপত্তার জন্য আপনাকে নিজে থেকে লগ আউট করা হয়েছে। অন্য কেউ যেন আপনার অ্যাকাউন্ট খুলতে না পারে, সেজন্য এই নিয়ম। আপনার রসিদ, ধাপ আর অন্য তথ্য এই ফোনেই আছে। চাইলে আবার লগইন করুন।", "An hour has passed since you logged in, so you were logged out for your safety. This keeps anyone else from using your account. Your receipts, steps and other data are still on this phone. Log in again if you like."), PS.L("আবার লগইন", "Log in again"), go);
+  }
+  var warned = false;
+  function watchSession(){
+    if(!PS.token){ warned = false; return; }
+    var left = PS.since + PS.HOUR - Date.now();
+    if(left <= 0){ PS.logout("timeout"); return; }
+    if(left <= 5 * 60 * 1000 && !warned){
+      warned = true;
+      PS.toast(PS.L("নিরাপত্তার জন্য ৫ মিনিটের মধ্যে আপনি নিজে থেকে লগ আউট হবেন।", "For your safety, you will be logged out within 5 minutes."));
+    }
+  }
+  PS.watchSession = watchSession;
+  setInterval(watchSession, 15000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) watchSession(); });
+  window.addEventListener("storage", function(e){
+    if(e.key !== "ps_token" && e.key !== "ps_since") return;
+    var tok = get("ps_token", "");
+    PS.since = Number(get("ps_since", "0")) || 0;
+    if(tok === PS.token) return;
+    PS.token = tok;
+    try{ PS.user = tok ? JSON.parse(get("ps_user", "null")) : null; }catch(x){ PS.user = null; }
+    renderAccount(); document.dispatchEvent(new Event("pssession"));
+  });
 
   PS.statusMap = {
     verified:{c:"ok",bn:"যাচাইকৃত",en:"Verified"},
@@ -354,13 +407,30 @@
 
   function wire(){
     var root = document.documentElement;
+    var door = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>';
+    function outBtn(cls, label){
+      var o = document.createElement("button"); o.type = "button"; o.className = cls; o.hidden = true;
+      o.innerHTML = door + (label ? "<span></span>" : "");
+      o.onclick = function(){ PS.logout(); };
+      return o;
+    }
     document.querySelectorAll(".tools").forEach(function(t){
       var a = document.createElement("a"); a.className = "tbtn js-acct acct"; a.href = "/login";
       var j = document.createElement("a"); j.className = "tbtn js-join acct"; j.href = "/login?join=1";
+      var o = outBtn("tbtn js-out out", false);
       t.insertBefore(a, t.querySelector(".js-lang"));
       t.insertBefore(j, t.querySelector(".js-lang"));
+      t.insertBefore(o, t.querySelector(".js-lang"));
+    });
+    document.querySelectorAll(".drawer-tools").forEach(function(t){
+      var box = document.createElement("div"); box.className = "drawer-acct";
+      var a = document.createElement("a"); a.className = "btn line js-acct"; a.href = "/login";
+      var j = document.createElement("a"); j.className = "btn soft js-join"; j.href = "/login?join=1";
+      box.appendChild(a); box.appendChild(j); box.appendChild(outBtn("btn line js-out", true));
+      t.insertBefore(box, t.firstChild);
     });
     renderAccount();
+    watchSession();
     var moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
     var sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
     function paintTheme(){

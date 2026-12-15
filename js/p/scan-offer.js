@@ -100,6 +100,10 @@ document.addEventListener("psready", function(){
   }
 
   function keep(r, text){
+    var flat = text.replace(/\s+/g, " ").trim();
+    var ex = flat.length > 160 ? flat.slice(0, 158) + "…" : flat;
+    PS.state.scans = [{at:new Date().toISOString(), excerpt:ex, level:r.level, score:r.score}].concat((PS.state.scans || []).filter(function(x){ return x.excerpt !== ex; })).slice(0, 30);
+    PS.save();
     if(!online || !PS.user) return;
     PS.api("POST", "/scans", {text:text, source:pp.value ? "photo" : "text", risk_score:r.score, level:r.level, reasons:r.reasons.map(function(x){ return x.id; })})
       .then(function(){ PS.toast(PS.L("এই যাচাই আপনার অ্যাকাউন্টে রাখা হলো", "This check is saved to your account")); }, function(){});

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from .models import AuthSession, User
 from .security import hash_password, new_token, normalize_email, normalize_phone, token_hash, utcnow
 
-SESSION_DAYS = 30
+SESSION_HOURS = 1
 
 
 class UserError(ValueError):
@@ -74,7 +74,7 @@ def start_session(db: Session, user: User) -> str:
             token_hash=token_hash(token),
             user_id=user.id,
             created_at=now,
-            expires_at=now + timedelta(days=SESSION_DAYS),
+            expires_at=now + timedelta(hours=SESSION_HOURS),
         )
     )
     user.last_login_at = now

@@ -110,6 +110,12 @@ def test_expired_session_is_refused_and_removed(client, session):
     assert session.query(AuthSession).count() == 0
 
 
+def test_session_lasts_one_hour(client, session):
+    signup(client)
+    row = session.query(AuthSession).one()
+    assert row.expires_at - row.created_at == timedelta(hours=1)
+
+
 def test_logout_ends_the_session(client):
     token = signup(client).json()["token"]
     assert client.post("/api/auth/logout", headers=auth(token)).status_code == 204

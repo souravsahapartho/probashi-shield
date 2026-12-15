@@ -1,12 +1,16 @@
 document.addEventListener("psready", function(){
   var M = {bank:["ব্যাংক","Bank"],bkash:["বিকাশ","bKash"],nagad:["নগদ (অ্যাপ)","Nagad"],rocket:["রকেট","Rocket"],cash:["হাতে নগদ","Cash"]};
   var W = {agent:["এজেন্টের ফি","Agent fee"],visa:["ভিসা","Visa"],medical:["মেডিকেল","Medical"],training:["প্রশিক্ষণ","Training"],ticket:["টিকিট","Ticket"],other:["অন্য","Other"]};
-  var f = document.getElementById("f"), photo = "", cloud = false, rows = PS.state.vault || [], busy = false;
-  function list(){ return cloud ? rows : (PS.state.vault || []); }
+  var f = document.getElementById("f"), photo = "", cloud = false, busy = false, shown = [];
+  if(!Array.isArray(PS.state.vault)) PS.state.vault = [];
+  function list(){ return PS.state.vault.slice().sort(function(a, b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }); }
   function fromApi(r){ return {id:r.id, date:r.paidOn, to:r.payee, amt:r.amountBdt, why:r.purpose, method:r.method, bank:r.bank || "", ref:r.reference || "", note:r.note || "", rec:r.hasReceipt, photo:r.hasPhoto ? "remote" : ""}; }
   function load(){
     $("tbl").innerHTML = '<tbody><tr><td colspan="6"><div class="skel"></div></td></tr></tbody>';
-    return PS.api("GET", "/receipts").then(function(r){ rows = r.results.map(fromApi); paint(); }, function(err){ PS.toast(PS.errText(err)); paint(); });
+    return PS.api("GET", "/receipts").then(function(r){
+      var local = PS.state.vault.filter(function(x){ return !x.id; });
+      PS.state.vault = r.results.map(fromApi).concat(local); PS.save(); paint();
+    }, function(err){ PS.toast(PS.errText(err)); paint(); });
   }
   function $(id){ return document.getElementById(id); }
   function method(){ return f.querySelector("input[name=method]:checked").value; }
@@ -21,7 +25,7 @@ document.addEventListener("psready", function(){
   function risky(p){ return p.method === "cash" || !p.rec; }
   document.body.appendChild($("printArea"));
   function paint(){
-    var v = list(), total = 0, bad = 0, norec = 0;
+    var v = shown = list(), total = 0, bad = 0, norec = 0;
     v.forEach(function(p){ total += p.amt; if(risky(p)) bad++; if(!p.rec) norec++; });
     $("sum").innerHTML =
       '<div><span>' + PS.L("মোট দিয়েছেন", "Total paid") + '</span><b>' + PS.taka(total) + '</b></div>' +
@@ -45,7 +49,7 @@ document.addEventListener("psready", function(){
       var btn = f.querySelector("button[type=submit]");
       busy = true; btn.disabled = true;
       PS.api("POST", "/receipts", {paid_on:$("date").value, payee:$("to").value.trim(), amount_bdt:Math.round(Number($("amt").value)), purpose:$("why").value, method:m, bank:m === "bank" ? $("bank").value.trim() || null : null, reference:m === "cash" ? null : $("ref").value.trim() || null, note:$("note").value.trim() || null, has_receipt:$("rec").checked, photo:photo || null})
-        .then(function(r){ rows.unshift(fromApi(r)); rows.sort(function(a, b){ return a.date < b.date ? 1 : -1; }); f.reset(); pp.set(""); photo = ""; setToday(); mode(); paint(); PS.toast(PS.L("আপনার অ্যাকাউন্টে সংরক্ষণ হয়েছে", "Saved to your account")); }, function(err){ PS.toast(PS.errText(err)); })
+        .then(function(r){ PS.state.vault.unshift(fromApi(r)); PS.save(); f.reset(); pp.set(""); photo = ""; setToday(); mode(); paint(); PS.toast(PS.L("আপনার অ্যাকাউন্টে সংরক্ষণ হয়েছে", "Saved to your account")); }, function(err){ PS.toast(PS.errText(err)); })
         .then(function(){ busy = false; btn.disabled = false; });
       return;
     }
@@ -55,8 +59,9 @@ document.addEventListener("psready", function(){
   $("tbl").addEventListener("click", function(e){
     var d = e.target.closest("[data-del]"), w = e.target.closest("[data-view]");
     if(w){
-      var item = list()[Number(w.dataset.view)];
+      var item = shown[Number(w.dataset.view)];
       if(item.photo !== "remote"){ PS.lightbox(item.photo); return; }
+      if(!PS.token){ PS.toast(PS.L("এই ছবিটি আপনার অ্যাকাউন্টে আছে। দেখতে আগে লগইন করুন।", "This photo is in your account. Log in to see it.")); return; }
       fetch(PS.API + "/receipts/" + item.id + "/photo", {headers:{Authorization:"Bearer " + PS.token}}).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
         var fr = new FileReader(); fr.onload = function(){ PS.lightbox(fr.result); }; fr.readAsDataURL(b);
       }).catch(function(){ PS.toast(PS.L("ছবিটি আনা গেল না", "Could not load the photo")); });
@@ -65,12 +70,15 @@ document.addEventListener("psready", function(){
     if(!d) return;
     var at = Number(d.dataset.del);
     PS.confirm(PS.L("পেমেন্ট মুছবেন?", "Delete this payment?"), PS.L("এটি তালিকা থেকে সরে যাবে।", "It will be removed from your list."), PS.L("মুছুন", "Delete"), function(){
-      if(!cloud){ PS.state.vault.splice(at, 1); PS.save(); paint(); return; }
-      var gone = rows[at];
-      PS.api("DELETE", "/receipts/" + gone.id).then(function(){ rows = rows.filter(function(x){ return x.id !== gone.id; }); paint(); }, function(err){ PS.toast(PS.errText(err)); });
+      var gone = shown[at];
+      function drop(){ PS.state.vault = PS.state.vault.filter(function(x){ return x !== gone; }); PS.save(); paint(); }
+      if(!gone.id){ drop(); return; }
+      if(!cloud){ PS.toast(PS.L("এটি আপনার অ্যাকাউন্টে রাখা। মুছতে আগে লগইন করুন।", "This one is kept in your account. Log in to delete it.")); return; }
+      PS.api("DELETE", "/receipts/" + gone.id).then(drop, function(err){ PS.toast(PS.errText(err)); });
     }, true);
   });
   $("sample").onclick = function(){
+    if(PS.state.vault.length){ PS.toast(PS.L("নমুনা শুধু খালি খাতায় দেখানো যায়।", "Samples can only be shown in an empty book.")); return; }
     PS.state.vault = [
       {date:"2026-10-12", to:"আব্দুল করিম (দালাল)", amt:20000, why:"agent", method:"cash", bank:"", ref:"", note:"গ্রামের বাড়িতে", rec:false, photo:""},
       {date:"2026-10-28", to:"পদ্মা ওভারসিজ এজেন্সি", amt:150000, why:"agent", method:"bank", bank:"সোনালী ব্যাংক", ref:"স্লিপ 48213", note:"", rec:true, photo:""},
@@ -104,6 +112,7 @@ document.addEventListener("psready", function(){
   document.addEventListener("langchange", function(){ mode(); paint(); });
   function setToday(){ var d = new Date(); $("date").value = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); $("date").max = $("date").value; }
   setToday(); mode(); paint();
+  document.addEventListener("pssession", function(){ if(!PS.user && cloud){ cloud = false; $("sample").hidden = false; paint(); } });
   PS.online().then(function(ok){
     PS.modeNote($("mode"), ok, true);
     if(!ok || !PS.user) return;

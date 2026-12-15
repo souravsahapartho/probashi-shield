@@ -61,13 +61,99 @@ document.addEventListener("psready", function(){
     PS.api("POST", "/auth/signup", body).then(done, function(err){ $("jErr").textContent = PS.errText(err); }).then(function(){ lock(f, false); });
   });
 
-  $("logout").onclick = function(){
-    var b = this; b.disabled = true;
-    PS.api("POST", "/auth/logout").catch(function(){}).then(function(){
-      PS.setSession(""); PS.renderAccount(); b.disabled = false; show(); tab(false);
-      PS.toast(PS.L("লগ আউট হয়েছে।", "You are logged out."));
-    });
+  $("logout").onclick = function(){ PS.logout(); tab(false, true); };
+
+  function left(){
+    if(!PS.user){ $("sessLeft").textContent = ""; return; }
+    var m = Math.max(1, Math.ceil((PS.since + PS.HOUR - Date.now()) / 60000));
+    $("sessLeft").textContent = PS.L("নিরাপত্তার জন্য লগইনের ১ ঘণ্টা পর নিজে থেকে লগ আউট হবে। আর প্রায় " + PS.n(m) + " মিনিট বাকি।", "For your safety you are logged out 1 hour after logging in. About " + m + " min left.");
+  }
+  setInterval(left, 30000);
+
+  var BACKUP = "probashi-shield", MAXB = 15 * 1024 * 1024;
+  var WHY = ["agent", "visa", "medical", "training", "ticket", "other"], HOW = ["bank", "bkash", "nagad", "rocket", "cash"];
+  function chatLog(v){
+    try{
+      if(v) localStorage.setItem("ps_chat_v1", JSON.stringify(v.slice(-40)));
+      var c = JSON.parse(localStorage.getItem("ps_chat_v1") || sessionStorage.getItem("ps_chat_v1") || "[]");
+      return Array.isArray(c) ? c : [];
+    }catch(e){ return v || []; }
+  }
+  function myReports(){ return (PS.state.reports || []).filter(function(r){ return r.by === "U-demo"; }); }
+  function counts(){
+    var c = [[PS.state.vault.length, "পেমেন্ট", "Payments"], [(PS.state.tracker || []).length, "শেষ হওয়া ধাপ", "Steps done"], [(PS.state.scans || []).length, "অফার যাচাই", "Offer checks"], [chatLog().length, "চ্যাটের বার্তা", "Chat messages"]];
+    $("counts").innerHTML = c.map(function(x){ return '<div><b>' + PS.n(x[0]) + '</b><span>' + PS.L(x[1], x[2]) + '</span></div>'; }).join("");
+  }
+  function stamp(){ var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+
+  $("exp").onclick = function(){
+    var data = {app:BACKUP, kind:"backup", version:1, exportedAt:new Date().toISOString(), data:{vault:PS.state.vault, tracker:PS.state.tracker || [], scans:PS.state.scans || [], reports:myReports(), chat:chatLog()}};
+    var blob = new Blob([JSON.stringify(data, null, 1)], {type:"application/json"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "probashi-shield-backup-" + stamp() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    PS.toast(PS.L("ব্যাকআপ ফাইল নামানো হয়েছে। নিরাপদ জায়গায় রাখুন।", "Backup downloaded. Keep it somewhere safe."));
   };
+
+  function str(v, n){ return typeof v === "string" ? v.slice(0, n) : ""; }
+  function cleanPay(p){
+    if(!p || typeof p !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(p.date) || typeof p.to !== "string" || !p.to.trim()) return null;
+    var amt = Number(p.amt);
+    if(!isFinite(amt) || amt < 0 || amt > 1e9) return null;
+    var ph = typeof p.photo === "string" && (/^data:image\/(png|jpe?g|webp);base64,/.test(p.photo) || (p.photo === "remote" && p.id)) ? p.photo : "";
+    var x = {date:p.date, to:str(p.to, 200), amt:Math.round(amt), why:WHY.indexOf(p.why) > -1 ? p.why : "other", method:HOW.indexOf(p.method) > -1 ? p.method : "cash", bank:str(p.bank, 120), ref:str(p.ref, 120), note:str(p.note, 500), rec:!!p.rec, photo:ph};
+    if(p.id != null && /^[\w-]{1,64}$/.test(String(p.id))) x.id = p.id;
+    return x;
+  }
+  function key(p){ return p.id != null ? "id:" + p.id : [p.date, p.to, p.amt, p.ref].join("|"); }
+  function plan(b){
+    var d = b.data || {}, out = {vault:[], tracker:[], scans:[], reports:[], chat:[]};
+    var have = {}; PS.state.vault.forEach(function(p){ have[key(p)] = 1; });
+    (Array.isArray(d.vault) ? d.vault : []).forEach(function(p){ var x = cleanPay(p); if(x && !have[key(x)]){ have[key(x)] = 1; out.vault.push(x); } });
+    var t = PS.state.tracker || [];
+    (Array.isArray(d.tracker) ? d.tracker : []).forEach(function(i){ i = Number(i); if(Number.isInteger(i) && i >= 0 && i < 100 && t.indexOf(i) < 0 && out.tracker.indexOf(i) < 0) out.tracker.push(i); });
+    var sx = {}; (PS.state.scans || []).forEach(function(x){ sx[x.excerpt] = 1; });
+    (Array.isArray(d.scans) ? d.scans : []).forEach(function(x){ if(x && typeof x.excerpt === "string" && !sx[x.excerpt] && ["high", "medium", "low"].indexOf(x.level) > -1){ sx[x.excerpt] = 1; out.scans.push({at:str(x.at, 40), excerpt:str(x.excerpt, 200), level:x.level, score:Math.max(0, Math.min(100, Number(x.score) || 0))}); } });
+    var rx = {}; (PS.state.reports || []).forEach(function(r){ rx[r.id] = 1; });
+    (Array.isArray(d.reports) ? d.reports : []).forEach(function(r){ if(r && typeof r.id === "string" && !rx[r.id] && r.by === "U-demo"){ rx[r.id] = 1; out.reports.push({id:str(r.id, 20), agentRl:str(r.agentRl, 40), agent:str(r.agent, 200), agentEn:str(r.agentEn, 200), amount:Number(r.amount) || 0, date:str(r.date, 20), by:"U-demo", status:"new", text:str(r.text, 4000), textEn:str(r.textEn, 4000), photo:r.photo ? 1 : 0}); } });
+    var cx = {}; chatLog().forEach(function(m){ cx[m.role + m.text] = 1; });
+    (Array.isArray(d.chat) ? d.chat : []).forEach(function(m){ if(m && (m.role === "user" || m.role === "bot") && typeof m.text === "string" && !cx[m.role + m.text]){ cx[m.role + m.text] = 1; out.chat.push({role:m.role, text:str(m.text, 6000), lang:m.lang === "en" ? "en" : "bn", sources:Array.isArray(m.sources) ? m.sources.slice(0, 6) : []}); } });
+    return out;
+  }
+  function fail(msg){ $("impErr").textContent = msg; }
+  $("impBtn").onclick = function(){ fail(""); $("imp").value = ""; $("imp").click(); };
+  $("imp").addEventListener("change", function(){
+    var file = this.files && this.files[0];
+    if(!file) return;
+    if(file.size > MAXB){ fail(PS.L("ফাইলটি অনেক বড়। প্রবাসী শিল্ড থেকে নামানো ব্যাকআপ ফাইলটি দিন।", "The file is too large. Choose a backup downloaded from Probashi Shield.")); return; }
+    var fr = new FileReader();
+    fr.onerror = function(){ fail(PS.L("ফাইলটি পড়া গেল না।", "Could not read the file.")); };
+    fr.onload = function(){
+      var b;
+      try{ b = JSON.parse(fr.result); }catch(e){ b = null; }
+      if(!b || b.app !== BACKUP || b.kind !== "backup" || !b.data){ fail(PS.L("এটি প্রবাসী শিল্ডের ব্যাকআপ ফাইল নয়। ‘ব্যাকআপ নামান’ দিয়ে পাওয়া ফাইলটি দিন।", "This is not a Probashi Shield backup. Choose the file you got from ‘Download backup’.")); return; }
+      var p = plan(b), n = p.vault.length + p.tracker.length + p.scans.length + p.reports.length + p.chat.length;
+      if(!n){ PS.toast(PS.L("এই ব্যাকআপের সব তথ্য আগে থেকেই এই ফোনে আছে।", "Everything in this backup is already on this phone.")); return; }
+      var parts = [];
+      if(p.vault.length) parts.push(PS.L(PS.n(p.vault.length) + "টি পেমেন্ট", p.vault.length + " payments"));
+      if(p.tracker.length) parts.push(PS.L(PS.n(p.tracker.length) + "টি ধাপ", p.tracker.length + " steps"));
+      if(p.scans.length) parts.push(PS.L(PS.n(p.scans.length) + "টি অফার যাচাই", p.scans.length + " offer checks"));
+      if(p.reports.length) parts.push(PS.L(PS.n(p.reports.length) + "টি অভিযোগ", p.reports.length + " reports"));
+      if(p.chat.length) parts.push(PS.L(PS.n(p.chat.length) + "টি চ্যাটের বার্তা", p.chat.length + " chat messages"));
+      PS.confirm(PS.L("ব্যাকআপ থেকে ফেরত আনবেন?", "Restore from this backup?"), PS.L(parts.join(", ") + " যোগ হবে। এখন যা আছে তা মুছবে না।", parts.join(", ") + " will be added. Nothing you have now is deleted."), PS.L("ফেরত আনুন", "Restore"), function(){
+        var old = JSON.stringify(PS.state);
+        PS.state.vault = PS.state.vault.concat(p.vault);
+        PS.state.tracker = (PS.state.tracker || []).concat(p.tracker).sort(function(a, c){ return a - c; });
+        PS.state.scans = (PS.state.scans || []).concat(p.scans).sort(function(a, c){ return a.at < c.at ? 1 : -1; }).slice(0, 30);
+        PS.state.reports = p.reports.concat(PS.state.reports || []);
+        if(!PS.save()){ var o = JSON.parse(old); for(var k in o) PS.state[k] = o[k]; return; }
+        if(p.chat.length){ chatLog(chatLog().concat(p.chat)); document.dispatchEvent(new Event("pschat")); }
+        counts();
+        PS.toast(PS.L("ফেরত আনা হয়েছে: ", "Restored: ") + parts.join(", "));
+      });
+    };
+    fr.readAsText(file);
+  });
 
   function reports(){
     var box = $("mine");
@@ -105,6 +191,7 @@ document.addEventListener("psready", function(){
 
   function show(){
     var on = !!PS.user;
+    counts(); left();
     $("out").hidden = on; $("in").hidden = !on;
     if(on){
       $("who").textContent = PS.user.name;
