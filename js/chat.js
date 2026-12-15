@@ -17,7 +17,7 @@
   };
 
   function T(bn, en){ return PS.L(bn, en); }
-  document.addEventListener("pschat", function(){ try{ log = JSON.parse(localStorage.getItem(KEY) || "[]") || []; }catch(e){} draw(); });
+  document.addEventListener("pschat", function(){ try{ log = JSON.parse(localStorage.getItem(KEY) || "[]") || []; }catch(e){} draw(); sugg(); });
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(log.slice(-40).map(function(m){ var c = {}; for(var k in m) if(k !== "fresh") c[k] = m[k]; return c; }))); sessionStorage.removeItem(KEY); }catch(e){} }
 
   var fab = document.createElement("button");
@@ -31,11 +31,11 @@
     '<header class="chat-h"><span class="chat-av" aria-hidden="true">' + ICON.chat + '</span><div><h2 id="chatTitle"></h2><p class="chat-sub"></p></div>' +
     '<button type="button" class="chat-ib" data-a="fresh">' + ICON.fresh + '</button><button type="button" class="chat-ib" data-a="close">' + ICON.close + '</button></header>' +
     '<div class="chat-log" role="log" aria-live="polite" tabindex="0"></div>' +
-    '<form class="chat-f"><p class="chat-note"></p><div class="chat-in"><label class="sr" for="chatText"></label><textarea id="chatText" rows="1" maxlength="1200" autocomplete="off"></textarea>' +
+    '<form class="chat-f"><p class="chat-note"></p><div class="chat-sug" role="group"></div><div class="chat-in"><label class="sr" for="chatText"></label><textarea id="chatText" rows="1" maxlength="1200" autocomplete="off"></textarea>' +
     '<button type="button" class="chat-ib chat-mic" data-a="mic" hidden>' + ICON.mic + '</button><button type="submit" class="chat-send">' + ICON.send + '</button></div></form>';
 
   var logEl = box.querySelector(".chat-log"), form = box.querySelector("form"), ta = box.querySelector("textarea");
-  var micBtn = box.querySelector(".chat-mic"), sendBtn = box.querySelector(".chat-send");
+  var micBtn = box.querySelector(".chat-mic"), sendBtn = box.querySelector(".chat-send"), sugEl = box.querySelector(".chat-sug");
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(SR) micBtn.hidden = false;
 
@@ -51,15 +51,90 @@
     ta.placeholder = T("যেমন: সৌদি যেতে কত টাকা লাগে?", "e.g. How much does it cost to go to Saudi Arabia?");
     micBtn.setAttribute("aria-label", T("বলে লিখুন", "Speak your question"));
     sendBtn.setAttribute("aria-label", T("পাঠান", "Send"));
-    draw();
+    sugEl.setAttribute("aria-label", T("যা জিজ্ঞেস করতে পারেন", "Things you can ask"));
+    draw(); sugg();
   }
 
-  var CHIPS = [
-    ["এজেন্ট আসল কিনা কীভাবে বুঝব?", "How do I know if an agent is real?"],
-    ["সৌদি আরব যেতে সরকারি খরচ কত?", "What is the official cost to go to Saudi Arabia?"],
-    ["বিএমইটি স্মার্ট কার্ড কী?", "What is the BMET smart card?"],
-    ["বিদেশে বিপদে পড়লে কোথায় ফোন করব?", "Who do I call if I'm in trouble abroad?"]
+  var POOL = [
+    ["এজেন্ট আসল কিনা কীভাবে বুঝব?", "How do I know if an agent is real?", "agent scam"],
+    ["আরএল নম্বর দিয়ে এজেন্সি কীভাবে যাচাই করব?", "How do I check an agency by its RL number?", "agent"],
+    ["দালাল বেশি টাকা চাইলে কী করব?", "What should I do if a middleman asks for too much?", "agent cost scam"],
+    ["{c} যেতে সরকারি খরচ কত?", "What is the official cost to go to {c}?", "cost country"],
+    ["{l} কাজের ভিসা পেতে কী কী কাগজ লাগে?", "What papers do I need for a work visa to {c}?", "visa country"],
+    ["{l} বাংলাদেশ দূতাবাসের ফোন নম্বর কী?", "What is the Bangladesh embassy number in {c}?", "safety country"],
+    ["{l} কাজের বেতন সাধারণত কত হয়?", "What is the usual pay for work in {c}?", "work country"],
+    ["অফারের চিঠি ভুয়া কিনা কীভাবে বুঝব?", "How can I tell if an offer letter is fake?", "scam visa"],
+    ["ভিসা আসল কিনা অনলাইনে কীভাবে দেখব?", "How do I check online if a visa is real?", "visa scam"],
+    ["বিএমইটি স্মার্ট কার্ড কী, কীভাবে পাব?", "What is the BMET smart card and how do I get it?", "bmet"],
+    ["আমি প্রবাসী অ্যাপে কীভাবে নিবন্ধন করব?", "How do I register on the Ami Probashi app?", "bmet"],
+    ["বিদেশ যাওয়ার আগে কোন প্রশিক্ষণ লাগে?", "What training do I need before going abroad?", "train bmet"],
+    ["মেডিকেল টেস্ট কোথায় করাতে হয়?", "Where do I do the medical test?", "train visa"],
+    ["এজেন্টকে টাকা দিলে কোন রসিদ নেব?", "What receipt should I get when I pay an agent?", "pay agent"],
+    ["নগদ টাকা দেওয়া কেন ঝুঁকির?", "Why is paying in cash risky?", "pay scam"],
+    ["বিকাশে টাকা দিলে কী প্রমাণ রাখব?", "What proof should I keep when I pay by bKash?", "pay"],
+    ["চুক্তিপত্রে কী কী দেখে সই করব?", "What should I check before signing the contract?", "visa work"],
+    ["বিদেশে বিপদে পড়লে কোথায় ফোন করব?", "Who do I call if I'm in trouble abroad?", "safety"],
+    ["মালিক পাসপোর্ট রেখে দিলে কী করব?", "What do I do if the employer keeps my passport?", "safety work"],
+    ["বেতন না দিলে কোথায় অভিযোগ করব?", "Where do I complain if I'm not paid?", "work safety scam"],
+    ["প্রতারিত হলে কোথায় অভিযোগ জানাব?", "Where do I report if I was cheated?", "scam"],
+    ["প্রবাসী কল্যাণ বোর্ডে কী সুবিধা পাওয়া যায়?", "What help does the Wage Earners' Welfare Board give?", "money safety"],
+    ["দেশে টাকা পাঠানোর নিরাপদ উপায় কী?", "What is the safe way to send money home?", "money"],
+    ["হুন্ডিতে টাকা পাঠালে কী সমস্যা?", "What is the problem with sending money by hundi?", "money scam"],
+    ["ধাপ ট্র্যাকারে কীভাবে অগ্রগতি রাখব?", "How do I keep my progress in the step tracker?", "bmet site"],
+    ["রসিদ খাতা কীভাবে ব্যবহার করব?", "How do I use the receipt book?", "pay site"],
+    ["অফার স্ক্যান কীভাবে কাজ করে?", "How does the offer scan work?", "scam site"],
+    ["ফ্রি ভিসা বলে কিছু আছে কি?", "Is there really such a thing as a free visa?", "visa scam cost"],
+    ["ভিসার জন্য অগ্রিম টাকা চাইলে দেব কি?", "Should I pay in advance for a visa?", "visa pay scam cost"]
   ];
+  var TOPIC = {
+    cost:/খরচ|টাকা|কত|দাম|ফি|cost|fee|price|taka|khoroch|koto|dam/i,
+    agent:/এজেন্ট|এজেন্সি|দালাল|লাইসেন্স|আরএল|agent|agency|dalal|licen|\brl\b/i,
+    scam:/প্রতারণা|প্রতারিত|ঠক|ভুয়া|ভুয়া|নকল|অভিযোগ|scam|fake|cheat|fraud|protar|thok|vuya|bhuya|nokol|ovijog/i,
+    visa:/ভিসা|পাসপোর্ট|কাগজ|চুক্তি|অফার|visa|passport|paper|kagoj|contract|chukti|offer/i,
+    bmet:/বিএমইটি|স্মার্ট কার্ড|নিবন্ধন|রেজিস্ট্রেশন|আমি প্রবাসী|ধাপ|bmet|smart ?card|regist|ami probashi|dhap/i,
+    safety:/বিপদ|জরুরি|দূতাবাস|পুলিশ|আটক|মারধর|সাহায্য|embassy|emergency|danger|police|dutabas|bipod|help|shahajjo/i,
+    pay:/রসিদ|বিকাশ|নগদ|ব্যাংক|পেমেন্ট|জমা|receipt|bkash|nagad|bank|payment|cash|rosid|joma/i,
+    work:/বেতন|কাজ|চাকরি|মালিক|ছুটি|ওভারটাইম|salary|job|work|employer|beton|kaj|chakri|malik/i,
+    train:/প্রশিক্ষণ|ট্রেনিং|ভাষা|মেডিকেল|ফিট|training|language|medical|proshikkhon/i,
+    money:/রেমিট|পাঠা|হুন্ডি|কল্যাণ|বীমা|remit|send money|hundi|welfare|insurance|pathabo|pathano/i
+  };
+  var LANDS = [
+    ["সৌদি আরব", "সৌদি আরবে", "Saudi Arabia", /সৌদি|saudi|soudi/i], ["মালয়েশিয়া", "মালয়েশিয়ায়", "Malaysia", /মালয়েশিয়া|মালয়েশিয়া|malay/i],
+    ["কাতার", "কাতারে", "Qatar", /কাতার|qatar|katar/i], ["সংযুক্ত আরব আমিরাত", "আমিরাতে", "the UAE", /আমিরাত|দুবাই|uae|dubai|emirat/i],
+    ["কুয়েত", "কুয়েতে", "Kuwait", /কুয়েত|কুয়েত|kuwait|kuwet/i], ["ওমান", "ওমানে", "Oman", /ওমান|oman/i],
+    ["সিঙ্গাপুর", "সিঙ্গাপুরে", "Singapore", /সিঙ্গাপুর|singapo|singapur/i], ["বাহরাইন", "বাহরাইনে", "Bahrain", /বাহরাইন|bahrain|bahrin/i]
+  ];
+  var PAGE = {agent:"agent", agents:"agent", agency:"agent", cost:"cost", scan:"scam", report:"scam", tracker:"bmet visa", vault:"pay", embassies:"safety", learn:"bmet train", pricing:"agent", impact:"scam"};
+  var shown = [], sugT = 0;
+  function topics(text){ var t = {}; for(var k in TOPIC) if(TOPIC[k].test(text)) t[k] = 1; return t; }
+  function land(text){ for(var i = 0; i < LANDS.length; i++) if(LANDS[i][3].test(text)) return LANDS[i]; return null; }
+  function fill(q, c){ return {bn:q[0].replace("{c}", c[0]).replace("{l}", c[1]), en:q[1].replace(/\{[cl]\}/g, c[2])}; }
+  function pick(typed){
+    var mine = log.filter(function(m){ return m.role === "user"; }).slice(-3).map(function(m){ return m.text; });
+    var now = typed || "", recent = now || mine.join(" ");
+    var want = topics(now), past = topics(mine.join(" ")), page = (PAGE[document.body.getAttribute("data-page")] || "").split(" ");
+    var c = land(recent) || land(mine.join(" ")) || LANDS[Math.floor(Math.random() * LANDS.length)];
+    var asked = {}; log.forEach(function(m){ if(m.role === "user") asked[m.text.trim()] = 1; });
+    var any = Object.keys(want).length > 0;
+    var list = POOL.map(function(q){
+      var f = q[2].split(" "), score = Math.random() * 1.5;
+      f.forEach(function(t){ if(want[t]) score += 5; if(past[t]) score += 2; if(page.indexOf(t) > -1) score += 1.5; if(t === "country" && land(recent)) score += 3; });
+      return {q:fill(q, c), score:score, hit:f.some(function(t){ return want[t]; }), first:f[0]};
+    }).filter(function(x){ return !asked[x.q.bn] && !asked[x.q.en] && (!any || x.hit); });
+    list.sort(function(a, b){ return b.score - a.score; });
+    var out = [], seen = {};
+    list.forEach(function(x){ if(out.length < 4 && !seen[x.first]){ seen[x.first] = 1; out.push(x.q); } });
+    list.forEach(function(x){ if(out.length < 4 && out.indexOf(x.q) < 0) out.push(x.q); });
+    return out;
+  }
+  function sugg(typed){
+    shown = pick(typed);
+    var bn = /[ঀ-৿]/.test(typed || "") || PS.lang === "bn";
+    shown.forEach(function(q){ q.say = bn ? q.bn : q.en; });
+    sugEl.innerHTML = shown.map(function(q, i){ return '<button type="button" class="chip" data-q="' + i + '"' + (busy ? " disabled" : "") + ">" + PS.esc(q.say) + "</button>"; }).join("");
+    sugEl.hidden = !shown.length;
+    sugEl.scrollLeft = 0;
+  }
 
   function inline(s){
     s = PS.esc(s);
@@ -102,8 +177,7 @@
   function draw(){
     if(typing){ clearTimeout(typing.t); typing = null; logEl.removeAttribute("aria-busy"); }
     var hello = '<div class="msg bot"><div class="bub"><p>' + T("আসসালামু আলাইকুম! আমি বিদেশে কাজে যাওয়ার খরচ, এজেন্ট যাচাই, কাগজপত্র, দূতাবাস আর বিপদের সময় কী করবেন, এসব নিয়ে সহজ ভাষায় সাহায্য করি।", "Hello! I help in simple words with costs of working abroad, checking agents, papers, embassies and what to do in trouble.") + "</p></div></div>";
-    var chips = log.length ? "" : '<div class="chat-chips">' + CHIPS.map(function(c, i){ return '<button type="button" class="chip" data-c="' + i + '">' + PS.esc(T(c[0], c[1])) + "</button>"; }).join("") + "</div>";
-    logEl.innerHTML = hello + chips + log.map(bubble).join("") + (busy ? '<div class="msg bot"><div class="bub dots" aria-label="' + T("উত্তর লেখা হচ্ছে", "Writing an answer") + '"><i></i><i></i><i></i></div></div>' : "");
+    logEl.innerHTML = hello + log.map(bubble).join("") + (busy ? '<div class="msg bot"><div class="bub dots" aria-label="' + T("উত্তর লেখা হচ্ছে", "Writing an answer") + '"><i></i><i></i><i></i></div></div>' : "");
     logEl.scrollTop = logEl.scrollHeight;
   }
 
@@ -234,7 +308,7 @@
     if(!text || busy) return;
     stopVoice();
     var lost = !box.contains(document.activeElement) || document.activeElement.classList.contains("chip");
-    log.push({role:"user", text:text}); busy = true; save(); draw();
+    log.push({role:"user", text:text}); busy = true; save(); draw(); sugg();
     if(lost) (window.matchMedia("(min-width:761px)").matches ? ta : logEl).focus({preventScroll:true});
     ta.value = ""; grow(); sendBtn.disabled = true;
     var history = log.slice(-10).map(function(m){ return {role:m.role, text:String(m.text).slice(0, 1500)}; });
@@ -251,7 +325,7 @@
       log = log.filter(function(m, i){ return !m.err || i === log.length - 1; });
       var last = log.length - 1, fresh = log[last] && log[last].fresh;
       if(fresh) delete log[last].fresh;
-      save(); draw();
+      save(); draw(); sugg();
       if(fresh) type(last);
     });
   }
@@ -293,13 +367,13 @@
     var b = e.target.closest("button"); if(!b) return;
     var a = b.getAttribute("data-a");
     if(a === "close") close();
-    else if(a === "fresh"){ stopVoice(); log = []; save(); draw(); ta.focus(); }
+    else if(a === "fresh"){ stopVoice(); log = []; save(); draw(); sugg(); ta.focus(); }
     else if(a === "mic") listen();
-    else if(b.hasAttribute("data-c")) ask(T(CHIPS[+b.getAttribute("data-c")][0], CHIPS[+b.getAttribute("data-c")][1]));
+    else if(b.hasAttribute("data-q")){ var q = shown[+b.getAttribute("data-q")]; if(q) ask(q.say); }
     else if(b.classList.contains("chat-say")) say(+b.getAttribute("data-i"), b);
   });
   form.addEventListener("submit", function(e){ e.preventDefault(); ask(ta.value); });
-  ta.addEventListener("input", grow);
+  ta.addEventListener("input", function(){ grow(); clearTimeout(sugT); sugT = setTimeout(function(){ sugg(ta.value.trim().length > 1 ? ta.value : ""); }, 120); });
   ta.addEventListener("keydown", function(e){
     if(e.key === "Enter" && !e.shiftKey && !e.isComposing && window.matchMedia("(hover:hover) and (pointer:fine)").matches){ e.preventDefault(); ask(ta.value); }
   });

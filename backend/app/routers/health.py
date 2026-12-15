@@ -1,6 +1,6 @@
 from datetime import UTC
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 from sqlalchemy import func, select
 
 from ..db import DbSession
@@ -10,7 +10,8 @@ router = APIRouter()
 
 
 @router.get("/health")
-def health(db: DbSession):
+def health(db: DbSession, response: Response):
+    response.headers["Cache-Control"] = "public, max-age=30, s-maxage=60"
     total = db.scalar(select(func.count()).select_from(Agency)) or 0
     active = db.scalar(select(func.count()).select_from(Agency).where(Agency.licence_status == "active")) or 0
     last = db.scalars(select(ImportRun).order_by(ImportRun.read_at.desc()).limit(1)).first()

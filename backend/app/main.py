@@ -1,6 +1,10 @@
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import DBAPIError, OperationalError
 
 from .config import get_settings
 from .routers import (
@@ -23,9 +27,36 @@ from .routers import (
 )
 
 settings = get_settings()
+log = logging.getLogger("probashi")
 
 app = FastAPI(title="Probashi Shield API", version="0.3.0")
 MAX_BODY = 6 * 1024 * 1024
+
+
+@app.exception_handler(OperationalError)
+@app.exception_handler(DBAPIError)
+async def database_down(request: Request, exc: Exception):
+    log.warning("database error on %s: %s", request.url.path, type(exc).__name__)
+    return JSONResponse(
+        {"detail": {"code": "busy", "message": "The server is busy. Please try again in a moment."}},
+        status_code=503,
+        headers={"Retry-After": "5", "Cache-Control": "no-store"},
+    )
+
+
+@app.exception_handler(Exception)
+async def server_error(request: Request, exc: Exception):
+    log.exception("unhandled error on %s", request.url.path)
+    return JSONResponse(
+        {
+            "detail": {
+                "code": "server_error",
+                "message": "Something went wrong on our side. Please try again.",
+            }
+        },
+        status_code=500,
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @app.middleware("http")
@@ -42,6 +73,7 @@ async def guard(request: Request, call_next):
     return response
 
 
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origins,

@@ -10,7 +10,7 @@ test("the helper answers a question and closes cleanly", async ({ page }) => {
   const box = page.locator("#chatBox");
   await expect(box).toBeVisible();
   await noSideScroll(page);
-  await box.locator(".chat-chips .chip").first().click();
+  await box.locator(".chat-sug .chip").first().click();
   await expect(box.locator(".msg.me")).toHaveCount(1);
   await expect(box.locator(".msg.bot .chat-say")).toHaveCount(1, { timeout: 30000 });
   await page.keyboard.press("Escape");
@@ -75,4 +75,25 @@ test("the listen button plays the voice the server sends", async ({ page }) => {
   await expect(say).toHaveClass(/\bon\b/);
   await expect(page.locator(".toast")).toHaveCount(0);
   expect(errors.filter(e => /Content Security Policy|media/i.test(e))).toEqual([]);
+});
+
+test("suggestions above the input follow the page and what is typed", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/cost-check");
+  await page.locator("#chatFab").click();
+  const box = page.locator("#chatBox");
+  const chips = box.locator(".chat-sug .chip");
+  await expect(chips).toHaveCount(4);
+  await box.locator("textarea").fill("dalal");
+  await expect(chips.first()).toContainText(/এজেন্ট|দালাল|আরএল/);
+  await box.locator("textarea").fill("malaysia khoroch");
+  await expect(box.locator(".chat-sug")).toContainText("মালয়েশিয়া");
+  await box.locator("textarea").fill("");
+  const first = (await chips.first().textContent()).trim();
+  await chips.first().click();
+  await expect(box.locator(".msg.me")).toHaveText(first);
+  await expect(box.locator(".msg.bot .chat-say")).toHaveCount(1, { timeout: 30000 });
+  await expect(chips).not.toHaveCount(0);
+  for (const t of await chips.allTextContents()) expect(t.trim()).not.toBe(first);
+  expect(errors).toEqual([]);
 });
