@@ -16,7 +16,8 @@ document.addEventListener("psready", function(){
     sos: '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'
   };
-  var dn = {};
+  var dn = {}, FIX = {BH: "বাহরাইন", GR: "গ্রিস", JO: "জর্ডান", MM: "মিয়ানমার"};
+  function of(n){ return n + (/[\u0985-\u0994\u09be-\u09cc]$/.test(n) ? "র" : "ের"); }
   function cname(iso, lang){
     var k = lang + iso;
     if(names[k]) return names[k];
@@ -31,6 +32,8 @@ document.addEventListener("psready", function(){
     if(iso === "PS") v = lang === "bn" ? "ফিলিস্তিন" : "Palestine";
     if(iso === "VA") v = lang === "bn" ? "ভ্যাটিকান সিটি" : "Vatican City";
     if(iso === "TR" && lang === "en") v = "Türkiye";
+    if(lang === "bn" && FIX[iso]) v = FIX[iso];
+    if(iso === "MM" && lang === "en") v = "Myanmar";
     names[k] = v;
     return v;
   }
@@ -175,9 +178,9 @@ document.addEventListener("psready", function(){
   function home(iso, any){
     var os = bd[iso] || [], c = cname(iso, PS.lang), f = D.inbdFrom && D.inbdFrom[iso], h, b;
     if(!os.length && !f && !any) return "";
-    h = '<h3 class="ebdh">' + PS.L("বাংলাদেশে " + c + "-এর দূতাবাস ও অফিস", c + " offices in Bangladesh") + "</h3>";
+    h = '<h3 class="ebdh">' + PS.L("বাংলাদেশে " + of(c) + " দূতাবাস ও অফিস", "Offices of " + c + " in Bangladesh") + "</h3>";
     if(os.length) b = '<div class="egrid">' + os.map(card).join("") + "</div>";
-    else if(f) b = '<p class="enomission">' + PS.L("বাংলাদেশে এই দেশের কোনো দূতাবাস নেই। প্রকাশ্য তালিকা অনুযায়ী " + f.cityBn + "-এর দূতাবাস বাংলাদেশের দায়িত্বে, তবে আমরা নিশ্চিত হতে পারিনি।", "This country has no embassy in Bangladesh. A public list says its embassy in " + f.city + " covers Bangladesh, but we could not confirm it.") + "</p>";
+    else if(f) b = '<p class="enomission">' + PS.L("বাংলাদেশে এই দেশের কোনো দূতাবাস নেই। প্রকাশ্য তালিকা অনুযায়ী " + of(f.cityBn) + " দূতাবাস বাংলাদেশের দায়িত্বে, তবে আমরা নিশ্চিত হতে পারিনি।", "This country has no embassy in Bangladesh. A public list says its embassy in " + f.city + " covers Bangladesh, but we could not confirm it.") + "</p>";
     else b = '<p class="enomission">' + PS.L("বাংলাদেশে এই দেশের কোনো দূতাবাস বা অফিসের তথ্য আমরা খুঁজে পাইনি।", "We found no embassy or office of this country in Bangladesh.") + "</p>";
     return '<div class="ebd">' + h + b + "</div>";
   }
