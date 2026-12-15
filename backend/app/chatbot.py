@@ -244,7 +244,7 @@ def context_text(chunks: list[Chunk], lang: str, agency: list[dict]) -> str:
     return "\n\n".join(lines)
 
 
-def call(contents: list[dict], system: str, search: bool) -> dict:
+def call(contents: list[dict], system: str, search: bool, wait: int = 15) -> dict:
     s = get_settings()
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
@@ -259,7 +259,7 @@ def call(contents: list[dict], system: str, search: bool) -> dict:
         headers={"Content-Type": "application/json", "x-goog-api-key": s.gemini_api_key},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(req, timeout=wait) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -318,7 +318,7 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
     text, found = "", []
     for search in (True, False):
         try:
-            text, found = read(call(contents, system, search))
+            text, found = read(call(contents, system, search, 18 if search else 12))
         except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError, ValueError):
             continue
         if text:

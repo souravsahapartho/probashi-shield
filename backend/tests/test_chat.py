@@ -17,7 +17,7 @@ def keyed(monkeypatch):
     monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
     sent = []
 
-    def fake(contents, system, search):
+    def fake(contents, system, search, wait):
         sent.append({"contents": contents, "system": system, "search": search})
         return {
             "candidates": [
