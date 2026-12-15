@@ -11,7 +11,7 @@ test("a worker signs up, logs out and logs back in", async ({ page }) => {
   await page.locator("#jPw").fill("rahim-pass-9");
   await page.locator("#fJoin button[type=submit]").click();
   await expect(page.locator("#who")).toHaveText("রহিম উদ্দিন");
-  await expect(page.locator(".js-acct").first()).toHaveText("রহিম");
+  await expect(page.locator(".js-acct").first()).toHaveText("আমার অ্যাকাউন্ট");
   await expect(page.locator("#mine .empty")).toBeVisible();
 
   await page.locator("#logout").click();

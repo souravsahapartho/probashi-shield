@@ -119,10 +119,15 @@
     el.hidden = false; el.innerHTML = '<div class="' + cls + '" role="status">' + msg + '</div>';
   };
   function renderAccount(){
+    var here = location.pathname.indexOf("/login") === 0 ? "" : "next=" + encodeURIComponent(location.pathname + location.search);
     document.querySelectorAll(".js-acct").forEach(function(a){
-      a.textContent = PS.user ? PS.user.name.split(" ")[0] : PS.L("লগইন", "Log in");
-      a.setAttribute("aria-label", PS.user ? PS.L("আমার অ্যাকাউন্ট", "My account") : PS.L("লগইন", "Log in"));
-      a.href = PS.user ? "/login" : "/login?next=" + encodeURIComponent(location.pathname + location.search);
+      a.textContent = PS.user ? PS.L("আমার অ্যাকাউন্ট", "My account") : PS.L("লগইন", "Log in");
+      a.href = PS.user ? "/login" : "/login" + (here ? "?" + here : "");
+    });
+    document.querySelectorAll(".js-join").forEach(function(a){
+      a.hidden = !!PS.user;
+      a.textContent = PS.L("নতুন অ্যাকাউন্ট", "Sign up");
+      a.href = "/login?join=1" + (here ? "&" + here : "");
     });
   }
   PS.renderAccount = renderAccount;
@@ -351,7 +356,9 @@
     var root = document.documentElement;
     document.querySelectorAll(".tools").forEach(function(t){
       var a = document.createElement("a"); a.className = "tbtn js-acct acct"; a.href = "/login";
+      var j = document.createElement("a"); j.className = "tbtn js-join acct"; j.href = "/login?join=1";
       t.insertBefore(a, t.querySelector(".js-lang"));
+      t.insertBefore(j, t.querySelector(".js-lang"));
     });
     renderAccount();
     var moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
