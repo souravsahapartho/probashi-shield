@@ -129,6 +129,7 @@ The p50 and p95 times include waiting in the queue behind 19 other requests. Lig
 | `/vault` | Receipt book |
 | `/report` | Report a scam |
 | `/agents` | Verified agent directory |
+| `/embassies` | Bangladesh embassies and missions abroad, searchable by country or city |
 | `/learn` | Tutorials, glossary, FAQ with listen buttons |
 | `/about` | Problem, business model, roadmap and sources |
 | `/login` | Sign up and log in (worker, agency, admin, NGO viewer) |
@@ -155,6 +156,7 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 - Fonts: Source and Noto families under the SIL Open Font License, self-hosted woff2 subsets taken from Google Fonts.
 - Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests). Python: FastAPI, Uvicorn, SQLAlchemy, Alembic, pydantic-settings, psycopg, PyMySQL, and for tests and lint pytest, HTTPX and Ruff. OCR test: NumPy and Pillow. Browser tests: Playwright (a dev dependency of about 14 MB, not shipped to users).
 - Data: licensed recruiting agency list from BMET's Overseas Employment Platform (oep.gov.bd), with the import date stored on every row.
+- Embassy directory (`data/embassies.json`): the list of 80 Bangladesh missions is from the Ministry of Foreign Affairs (mofa.portal.gov.bd). Contacts come from each mission's page there, the mission's own website, the Wage Earners' Welfare Board labour wing list (October 2025) and an older public list from about 2018, which the page marks so people call first. Each entry records its source and the file records the date it was checked. Claude helped gather and type it up. Country names in Bangla come from the browser's built-in `Intl.DisplayNames`. The Probashi Bondhu call centre numbers are from a Daily Star report (September 2022).
 - Reference figures come from public news reports and official bodies listed on the About page. Reference cost caps are dated and must be confirmed with BMET.
 
 ## Still to come in the build phase
