@@ -5,8 +5,12 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const d = JSON.parse(await readFile(root + "data/embassies.json", "utf8"));
 const page = root + "embassies.html";
 const html = await readFile(page, "utf8");
-const bn = new Intl.DisplayNames(["bn"], { type: "region" });
-const en = new Intl.DisplayNames(["en"], { type: "region" });
+const FIX = { BH: "বাহরাইন", GR: "গ্রিস", JO: "জর্ডান", MM: "মিয়ানমার" };
+const ibn = new Intl.DisplayNames(["bn"], { type: "region" });
+const ien = new Intl.DisplayNames(["en"], { type: "region" });
+const bn = { of: iso => FIX[iso] || ibn.of(iso) };
+const en = { of: iso => (iso === "MM" ? "Myanmar" : ien.of(iso)) };
+const of = n => n + (/[\u0985-\u0994\u09be-\u09cc]$/.test(n) ? "র" : "ের");
 const TYPE = { emb: "দূতাবাস", hc: "হাইকমিশন", dhc: "ডেপুটি হাইকমিশন", ahc: "সহকারী হাইকমিশন", cg: "কনস্যুলেট জেনারেল", con: "কনস্যুলেট", pm: "স্থায়ী মিশন", visa: "ভিসা আবেদন কেন্দ্র" };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tel = p => p.replace(/[^\d+]/g, "");
@@ -35,7 +39,7 @@ const body = isos.map(iso => {
     return `<article class="card emb"><div class="etop"><span class="etype">${TYPE[m.type]}</span><span class="ecity">${esc(m.cityBn)}</span></div><h3>${esc(m.nameBn)}</h3><p class="een" lang="en">${esc(m.name)}</p><ul class="elines">${rows.join("")}</ul></article>`;
   };
   const cards = groups[iso].map(card).join("");
-  const home = bd[iso] ? `<div class="ebd"><h3 class="ebdh">বাংলাদেশে ${esc(bn.of(iso))}-এর দূতাবাস ও অফিস</h3><div class="egrid">${bd[iso].map(card).join("")}</div></div>` : "";
+  const home = bd[iso] ? `<div class="ebd"><h3 class="ebdh">বাংলাদেশে ${esc(of(bn.of(iso)))} দূতাবাস ও অফিস</h3><div class="egrid">${bd[iso].map(card).join("")}</div></div>` : "";
   return `<section class="ec" id="c-${iso}"><h2><span>${esc(bn.of(iso))}</span><small lang="en">${esc(en.of(iso))}</small></h2><div class="egrid">${cards}</div>${home}</section>`;
 }).join("\n");
 
