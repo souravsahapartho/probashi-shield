@@ -103,8 +103,8 @@ def test_stray_hindi_letters_in_a_bangla_answer_become_bangla(client, monkeypatc
         chatbot,
         "call",
         lambda contents, system, search, wait: {
-            "candidates": [{"content": {"parts": [{"text": "খরচ যাচাই টूল দেখুন"}]}}]
+            "candidates": [{"content": {"parts": [{"text": "খরচ যাচাই টूল দেখুন।"}]}}]
         },
     )
     body = ask(client, "খরচ কত?").json()
-    assert body["text"] == "খরচ যাচাই টূল দেখুন"
+    assert body["text"] == "খরচ যাচাই টূল দেখুন।"
