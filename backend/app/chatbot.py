@@ -31,6 +31,7 @@ PAGES = [
 ]
 
 OFFICIAL = json.loads((DATA_DIR / "official-sources.json").read_text(encoding="utf-8"))["sources"]
+COUNTRIES = json.loads((DATA_DIR / "countries.json").read_text(encoding="utf-8"))["countries"]
 
 STOP = set(
     "the a an is are was to of in on for and or how what who where when why do does can i my me you your it this that "
@@ -78,9 +79,9 @@ BANGLISH = {
     "obhijog": "report complaint অভিযোগ",
     "ovijog": "report complaint অভিযোগ",
     "ovijoog": "report complaint অভিযোগ",
-    "dutabas": "embassy দূতাবাস mission",
-    "dutavas": "embassy দূতাবাস mission",
-    "dutabash": "embassy দূতাবাস mission",
+    "dutabas": "embassy দূতাবাস mission হাইকমিশন",
+    "dutavas": "embassy দূতাবাস mission হাইকমিশন",
+    "dutabash": "embassy দূতাবাস mission হাইকমিশন",
     "ivac": "indian visa application centre ভারতীয় ভিসা আবেদন কেন্দ্র",
     "bipod": "trouble emergency helpline বিপদ",
     "bipode": "trouble emergency helpline বিপদ",
@@ -131,7 +132,25 @@ BANGLISH = {
     "bahrain": "bahrain বাহরাইন",
     "lebanon": "lebanon লেবানন",
     "maldiv": "maldives মালদ্বীপ",
+    "dilli": "delhi নয়াদিল্লি",
+    "delhi": "delhi নয়াদিল্লি",
+    "দিল্লি": "delhi নয়াদিল্লি",
+    "kolkata": "kolkata কলকাতা",
+    "kolkatta": "kolkata কলকাতা",
+    "calcutta": "kolkata কলকাতা",
+    "ভিসা": "visa",
+    "visa": "visa ভিসা",
+    "hai": "high",
+    "haikomison": "high commission হাইকমিশন",
+    "hicommission": "high commission হাইকমিশন",
+    "হাইকমিশন": "high commission দূতাবাস embassy",
+    "দূতাবাস": "embassy হাইকমিশন",
+    "embassy": "দূতাবাস হাইকমিশন",
 }
+SUFFIX_BN = ("গুলোর", "গুলো", "দের", "\u09dfের", "ের", "েরা", "তে", "কে", "রা", "টি", "টা", "\u09df", "ে")
+SUFFIX_EN = ("er", "te", "e", "r", "y")
+GENERIC = set("united arab republic of the and south north states kingdom islands new".split())
+GENERIC_BN = set("দক্ষিণ সংযুক্ত আরব যুক্ত".split())
 BANGLISH_WORDS = set(
     "ami amar amra apni apnar tumi tomar kivabe kibhabe kemne kemon ki kii koto kotha kothay keno ke kar kake "
     "jabo jete jaite jacchi jai jay jaben hobe hoy hoibo hoyeche korbo korte koro koren korben korbe lagbe lage "
@@ -150,15 +169,81 @@ class Chunk:
     bn: str
     en: str
     words: set = field(default_factory=set)
+    iso: str = ""
+
+
+def stems(w: str) -> list:
+    if not BANGLA.search(w):
+        return []
+    out = [w[: -len(x)] for x in SUFFIX_BN if w.endswith(x) and len(w) - len(x) >= 2]
+    if w.endswith("র") and len(w) > 3 and "\u09be" <= w[-2] <= "\u09cc":
+        out.append(w[:-1])
+    return out
+
+
+def tokens(text: str) -> list:
+    out = []
+    for w in WORD.findall(text.lower().translate(BN_DIGITS).replace("\u09af\u09bc", "\u09df")):
+        out.append(w)
+        out.extend(stems(w))
+    return out
 
 
 def words(text: str) -> set:
-    return {w for w in WORD.findall(text.lower().translate(BN_DIGITS)) if w not in STOP and len(w) > 1}
+    return {w for w in tokens(text) if w not in STOP and len(w) > 1}
+
+
+def name_words(name: str) -> list:
+    return [
+        w
+        for w in WORD.findall(name.lower().replace("\u09af\u09bc", "\u09df"))
+        if w not in GENERIC and w not in GENERIC_BN and len(w) > 2
+    ]
+
+
+@lru_cache
+def country_words() -> dict:
+    out = {}
+    for iso, c in COUNTRIES.items():
+        for a in c["aliases"]:
+            for w in WORD.findall(a.lower().replace("\u09af\u09bc", "\u09df")):
+                out.setdefault(w, iso)
+        for w in name_words(c["en"]) + name_words(c["bn"]):
+            out.setdefault(w, iso)
+    emb = json.loads((DATA_DIR / "embassies.json").read_text(encoding="utf-8"))
+    for m in emb.get("missions", []):
+        for w in name_words(m["city"]) + name_words(m.get("cityBn") or ""):
+            out.setdefault(w, m["iso"])
+    out.setdefault("দিল্লি", "IN")
+    return out
+
+
+def countries_in(text: str) -> list:
+    known = country_words()
+    found = []
+    for w in WORD.findall(text.lower().replace("\u09af\u09bc", "\u09df")):
+        iso = known.get(w)
+        if not iso:
+            for s in stems(w) if BANGLA.search(w) else [w[: -len(x)] for x in SUFFIX_EN if w.endswith(x)]:
+                if known.get(s):
+                    iso = known[s]
+                    break
+        if iso and iso not in found:
+            found.append(iso)
+    return found
 
 
 def expand(text: str) -> str:
-    extra = [BANGLISH[w] for w in WORD.findall(text.lower()) if w in BANGLISH]
+    extra = [BANGLISH[w] for w in tokens(text) if w in BANGLISH]
+    for iso in countries_in(text):
+        c = COUNTRIES[iso]
+        extra.extend(name_words(c["en"]) + name_words(c["bn"]))
     return text + (" " + " ".join(extra) if extra else "")
+
+
+def country(iso: str) -> tuple[str, str]:
+    c = COUNTRIES.get(iso) or {}
+    return c.get("bn", iso), c.get("en", iso)
 
 
 def page_pairs(raw: str) -> tuple[str, str, list[tuple[str, str]]]:
@@ -208,12 +293,14 @@ def data_chunks() -> list[Chunk]:
     costs = json.loads((DATA_DIR / "cost-references.json").read_text(encoding="utf-8"))
     rows = costs if isinstance(costs, list) else costs.get("rows", [])
     for r in rows:
+        year = f", {r['source_year']}" if r.get("source_year") else ""
         out.append(
             Chunk(
                 "খরচ যাচাই / Cost check",
                 SITE + "/cost-check",
-                f"{r['country_bn']} যেতে সরকারি নির্ধারিত সর্বোচ্চ খরচ {r['max_cost_bdt']} টাকা (সূত্র: {r['source']}, {r['source_year']})।",
-                f"The government maximum cost to go to {r['country_en']} is {r['max_cost_bdt']} BDT (source: {r['source']}, {r['source_year']}).",
+                f"{r['country_bn']} যেতে সরকারি নির্ধারিত সর্বোচ্চ খরচ {r['max_cost_bdt']:,} টাকা (সূত্র: {r['source']}{year})।",
+                f"The government maximum cost to go to {r['country_en']} is {r['max_cost_bdt']:,} BDT (source: {r['source']}{year}).",
+                iso=r["country_key"].upper(),
             )
         )
     emb = json.loads((DATA_DIR / "embassies.json").read_text(encoding="utf-8"))
@@ -227,28 +314,71 @@ def data_chunks() -> list[Chunk]:
                 f"Government helpline for migrants: {hot.get('local')} from Bangladesh, {hot.get('abroad')} from abroad.",
             )
         )
+    abroad: dict[str, list] = {}
+    home: dict[str, list] = {}
     for m in emb.get("missions", []):
+        cbn, cen = country(m["iso"])
+        abroad.setdefault(m["iso"], []).append(m)
         phones = ", ".join(m.get("phones") or [])
         mails = ", ".join(m.get("emails") or [])
         extra_bn = f" জরুরি নম্বর {m['emergency']}।" if m.get("emergency") else ""
         extra_en = f" Emergency number {m['emergency']}." if m.get("emergency") else ""
+        web = m.get("web") or ""
         out.append(
             Chunk(
-                f"{m.get('nameBn') or m['name']}",
-                m.get("web") or SITE + "/embassies",
-                f"{m.get('nameBn') or m['name']} ({m.get('cityBn') or m['city']}, {m['iso']})। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or m.get('hours') or '-'}।{extra_bn}",
-                f"{m['name']} ({m['city']}, {m['iso']}). Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}.{extra_en}",
+                f"{m.get('nameBn') or m['name']} ({cbn})",
+                web or SITE + "/embassies",
+                f"{cbn}-তে বাংলাদেশের মিশন (বিপদে পড়লে, পাসপোর্ট বা কাজের সমস্যায় এখানে যোগাযোগ): {m.get('nameBn') or m['name']}, {m.get('cityBn') or m['city']}, {cbn}। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or m.get('hours') or '-'}।{extra_bn} ওয়েবসাইট: {web or '-'}।",
+                f"Bangladesh mission in {cen} (for help, passports and work problems there): {m['name']}, {m['city']}, {cen}. Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}.{extra_en} Website: {web or '-'}.",
+                iso=m["iso"],
             )
         )
     for m in emb.get("inbd", []):
+        cbn, cen = country(m["iso"])
+        home.setdefault(m["iso"], []).append(m)
         phones = ", ".join(m.get("phones") or [])
         mails = ", ".join(m.get("emails") or [])
         out.append(
             Chunk(
                 f"{m['nameBn']} (বাংলাদেশে)",
                 m.get("web") or SITE + "/embassies",
-                f"বাংলাদেশে বিদেশি দূতাবাস/অফিস: {m['nameBn']} ({m['cityBn']}, বাংলাদেশ)। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or '-'}। ওয়েবসাইট: {m.get('web') or '-'}।",
-                f"Foreign office in Bangladesh: {m['name']} ({m['city']}, Bangladesh). Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}. Website: {m.get('web') or '-'}.",
+                f"বাংলাদেশে {cbn}-এর অফিস (ভিসা ও {cbn}-এর কাগজপত্রের জন্য): {m['nameBn']}, {m['cityBn']}, বাংলাদেশ। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or '-'}। ওয়েবসাইট: {m.get('web') or '-'}।",
+                f"{cen}'s office in Bangladesh (for {cen} visas and papers): {m['name']}, {m['city']}, Bangladesh. Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}. Website: {m.get('web') or '-'}.",
+                iso=m["iso"],
+            )
+        )
+    cost_of = {r["country_key"].upper(): r for r in rows}
+    far = emb.get("inbdFrom") or {}
+    for iso in sorted(set(abroad) | set(home) | set(far)):
+        cbn, cen = country(iso)
+        a_bn = "; ".join(f"{m.get('nameBn') or m['name']}" for m in abroad.get(iso, [])) or "আমাদের তালিকায় নেই"
+        a_en = "; ".join(m["name"] for m in abroad.get(iso, [])) or "not in our list"
+        if home.get(iso):
+            h_bn = "; ".join(m["nameBn"] for m in home[iso])
+            h_en = "; ".join(m["name"] for m in home[iso])
+        elif iso in far:
+            h_bn = f"বাংলাদেশে অফিস নেই, {far[iso]['cityBn']}-এর দূতাবাস বাংলাদেশের কাজ দেখে"
+            h_en = f"no office in Bangladesh; the embassy in {far[iso]['city']} covers Bangladesh"
+        else:
+            h_bn, h_en = "আমাদের তালিকায় নেই", "not in our list"
+        r = cost_of.get(iso)
+        c_bn = (
+            f"সরকারি সর্বোচ্চ খরচ {r['max_cost_bdt']:,} টাকা।"
+            if r
+            else "এই দেশে কাজে যাওয়ার সরকারি খরচের সীমা আমাদের তালিকায় নেই, বিএমইটিতে জেনে নিন।"
+        )
+        c_en = (
+            f"Government maximum cost {r['max_cost_bdt']:,} BDT."
+            if r
+            else "We have no government cost limit for this country; ask BMET."
+        )
+        out.append(
+            Chunk(
+                f"{cbn} / {cen}",
+                SITE + "/embassies?q=" + cen.replace(" ", "+"),
+                f"{cbn} ({cen})। {cbn}-তে বাংলাদেশের মিশন: {a_bn}। বাংলাদেশে {cbn}-এর দূতাবাস/অফিস: {h_bn}। {c_bn} সব ঠিকানা ও ফোন দূতাবাস পাতায়।",
+                f"{cen}. Bangladesh missions in {cen}: {a_en}. {cen}'s offices in Bangladesh: {h_en}. {c_en} All addresses and phones are on the embassy page.",
+                iso=iso,
             )
         )
     rules = json.loads((DATA_DIR / "risk-rules.json").read_text(encoding="utf-8"))
@@ -287,11 +417,19 @@ def find(question: str, limit: int = 8) -> list[Chunk]:
     want = words(expand(question))
     if not want:
         return []
+    places = countries_in(question)
+    if places:
+        limit = max(limit, 18)
     scored = []
     for c in chunks:
+        if places and c.iso and c.iso not in places:
+            continue
         hit = want & c.words
         if hit:
-            scored.append((sum(idf.get(w, 0) for w in hit), c))
+            score = sum(idf.get(w, 0) for w in hit)
+            if c.iso and c.iso in places:
+                score += 40
+            scored.append((score, c))
     scored.sort(key=lambda x: -x[0])
     return [c for _, c in scored[:limit]]
 
@@ -331,7 +469,7 @@ def instructions(lang: str, page: str) -> str:
         f"{tongue}\n"
         f"{banglish}"
         "Many readers have little schooling. Use short sentences and everyday words. Explain step by step when it helps. "
-        "Be warm and respectful. Keep most answers under 120 words. Use '- ' at the start of a line for a list. "
+        "Be warm and respectful. Keep most answers under 120 words, but a list of offices may be longer. Use '- ' at the start of a line for a list. "
         "You may use **bold** for one or two key words.\n"
         "Facts: use the CONTEXT below and, when you have search, official Bangladesh government websites "
         "(gov.bd, BMET, Ami Probashi, the Ministry, Wage Earners' Welfare Board, Probashi Kallyan Bank, Bangladesh missions). "
@@ -344,6 +482,12 @@ def instructions(lang: str, page: str) -> str:
         "Stay on migration, overseas work, this website and closely related money and safety questions. For anything else, "
         "say politely that you can only help with going abroad for work.\n"
         "When a tool on this website would help, name it and give its link from the CONTEXT.\n"
+        "Embassies: the CONTEXT has two kinds of office. A country's own embassy, high commission or visa centre inside "
+        "Bangladesh handles that country's visas. Bangladesh's embassy or high commission in that country helps people "
+        "who are already there. When someone asks about a country's embassy without saying which, give both kinds, "
+        "the main office of each first with its phone, and list every other office in the CONTEXT for that country by name "
+        "and city. Copy phone numbers, addresses and links exactly as written in the CONTEXT. If no country is named, ask which country.\n"
+        "If the CONTEXT has no government cost limit for a country, say so plainly and point to BMET; never guess a cost.\n"
         f"The person is on this page: {page or '/'}\n"
     )
 
@@ -368,7 +512,7 @@ def call(contents: list[dict], system: str, search: bool, wait: int = 15) -> dic
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": contents,
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 700},
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 1400},
     }
     if search:
         body["tools"] = [{"google_search": {}}]
@@ -414,7 +558,7 @@ def fallback(chunks: list[Chunk], lang: str) -> str:
             else "Sorry, I can't answer that right now. Please see BMET at https://bmet.gov.bd or call the migrant helpline."
         )
     head = "এই তথ্যগুলো পেলাম:" if lang == "bn" else "Here is what I found:"
-    rows = [f"- {(c.bn if lang == 'bn' else c.en)[:280]} {c.url}" for c in chunks[:3]]
+    rows = [f"- {(c.bn if lang == 'bn' else c.en)[:280]} {c.url}" for c in chunks[:5]]
     return head + "\n" + "\n".join(rows)
 
 
@@ -451,4 +595,4 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
         lang = "bn"
     if lang == "bn":
         text = re.sub(r"[\u0900-\u0963\u0966-\u097f]", lambda m: chr(ord(m.group()) + 0x80), text)
-    return {"text": tidy(text, allowed)[:3000], "lang": lang, "sources": sources[:6], "mode": "ai"}
+    return {"text": tidy(text, allowed)[:4500], "lang": lang, "sources": sources[:6], "mode": "ai"}
