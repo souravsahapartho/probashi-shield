@@ -104,7 +104,7 @@
     logEl.scrollTop = logEl.scrollHeight;
   }
 
-  function grow(){ ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 132) + "px"; }
+  function grow(){ ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 132) + "px"; ta.style.overflowY = ta.scrollHeight > 132 ? "auto" : "hidden"; }
 
   function stopVoice(){
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
