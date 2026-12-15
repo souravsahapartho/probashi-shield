@@ -64,11 +64,13 @@ document.addEventListener("psready", function(){
     PS.modeNote(document.getElementById("mode"), ok, true);
     if(!ok || !PS.user) return;
     PS.api("GET", "/tracker").then(function(r){
-      var mine = PS.state.tracker || [];
+      var all = (PS.state.tracker || []).slice();
+      r.done.forEach(function(i){ if(all.indexOf(i) < 0) all.push(i); });
+      all.sort(function(a, b){ return a - b; });
       synced = true;
-      if(r.done.length === 0 && mine.length){ last = ""; push(); return; }
       last = r.done.join();
-      PS.state.tracker = r.done.slice(); PS.save(); paint();
+      PS.state.tracker = all; PS.save(); paint();
+      if(all.join() !== last) push();
     }, function(){});
   });
 });

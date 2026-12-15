@@ -3,7 +3,7 @@
   if(!PS || document.getElementById("chatFab")) return;
   var KEY = "ps_chat_v1";
   var log = [];
-  try{ log = JSON.parse(sessionStorage.getItem(KEY) || "[]") || []; }catch(e){ log = []; }
+  try{ log = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || "[]") || []; }catch(e){ log = []; }
   var busy = false, opener = null, rec = null, typing = null, player = null, clips = {}, speakId = 0;
   var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 
@@ -17,7 +17,8 @@
   };
 
   function T(bn, en){ return PS.L(bn, en); }
-  function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify(log.slice(-20))); }catch(e){} }
+  document.addEventListener("pschat", function(){ try{ log = JSON.parse(localStorage.getItem(KEY) || "[]") || []; }catch(e){} draw(); });
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(log.slice(-40).map(function(m){ var c = {}; for(var k in m) if(k !== "fresh") c[k] = m[k]; return c; }))); sessionStorage.removeItem(KEY); }catch(e){} }
 
   var fab = document.createElement("button");
   fab.type = "button"; fab.id = "chatFab"; fab.className = "chatfab";

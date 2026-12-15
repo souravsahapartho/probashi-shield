@@ -28,6 +28,7 @@ Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents
 - **Report a scam:** describe what happened and attach proof for the admin review queue.
 - **Learn:** short guides, a glossary and FAQ, with Bangla voice listen buttons for people who find reading hard.
 - **Helper chat:** ask in Bangla, English or Bangla written in English letters and get a short, simple answer drawn from this site's pages, our data and official sources, with the sources listed. It has voice typing and a listen button.
+- **Account and your data:** log in or sign up from the header, the phone menu or the profile, and log out from any page. For safety a login lasts one hour, on the server and in the browser, and the site says why when it logs you out. Receipts, steps, offer checks and chat stay on the phone whether you log in or not, and the profile can download a backup file and restore it later (it only adds what is missing).
 - **Admin panel:** review reports and manage agent entries. It is not linked from the public pages; `/admin` asks for an admin login first.
 
 ## How it makes money
