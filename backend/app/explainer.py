@@ -32,7 +32,7 @@ ADVICE = {
 
 BANGLA = re.compile(r"[ঀ-৿]")
 DIGITS = re.compile(r"[0-9০-৯]+")
-LATIN = re.compile(r"[A-Za-z]")
+FOREIGN = re.compile(r"[^\W\d_ঀ-৿]")
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 
 
@@ -67,6 +67,7 @@ def prompt(score: int, level: str, bad: list[str], good: list[str], lang: str) -
         "Use only the facts below. Do not add any new fact, number, name, place, law, phone number or link. "
         "Never say that an agency or person is a fraud or a criminal. "
         "A warning sign is never a reason the risk is low. "
+        "Talk about this job offer as a whole, in the present tense. "
         "Do not mention the score and do not write any number. The screen already shows the score.\n"
     )
     return (
@@ -83,7 +84,7 @@ def clean(text: str, score: int, lang: str) -> str | None:
         return None
     if "http" in text.lower() or "www." in text.lower() or "@" in text:
         return None
-    if lang == "bn" and (LATIN.search(text) or len(BANGLA.findall(text)) < len(text) * 0.5):
+    if lang == "bn" and (FOREIGN.search(text) or len(BANGLA.findall(text)) < len(text) * 0.5):
         return None
     if DIGITS.search(text):
         return None

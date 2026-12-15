@@ -66,6 +66,7 @@ def test_bad_ids_are_refused(client, keyed):
         "This is English text only and not Bangla at all.",
         "এজেন্টকে ৫০০০০ টাকা দিন।",
         "এই অফারের ঝুঁকির score অনেক বেশি, টাকা পাঠাবেন না।",
+        "টাকা পাঠাবেন না। এই চাকри পাওয়ার অনেক ঝুঁকি আছে।",
         "আরও জানতে https://example.com দেখুন।",
         "",
         "ক" * 800,
@@ -87,6 +88,18 @@ def test_bangla_prompt_asks_for_no_english():
     text = explainer.prompt(82, "high", ["advance_fee"], [], "bn")
     assert "Use no English words" in text and "82" not in text
     assert "Use no English words" not in explainer.prompt(82, "high", ["advance_fee"], [], "en")
+
+
+def test_plain_bangla_with_punctuation_is_kept(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
+    said = "সাবধান! কাজ পাওয়ার আগেই টাকা চাওয়া হচ্ছে, তাই আগে লাইসেন্স দেখুন।"
+    monkeypatch.setattr(explainer, "call_gemini", lambda t: said)
+    body = client.post("/api/explain", json=ASK).json()
+    assert body["source"] == "gemini" and body["text"] == said
+
+
+def test_prompt_keeps_the_talk_on_the_offer():
+    assert "present tense" in explainer.prompt(10, "low", [], ["bank_payment"], "bn")
 
 
 def test_a_failing_api_falls_back(client, monkeypatch):
