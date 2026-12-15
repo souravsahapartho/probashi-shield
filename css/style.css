@@ -403,7 +403,9 @@ body.menu-open{overflow:hidden}
 @media (max-width:980px){
   :root{--hh:60px}
   .hbar{gap:10px;min-height:60px;flex-wrap:nowrap}
-  .brand{margin-right:auto}
+  .brand{margin-right:auto;flex:0 1 auto}
+  .brand>div{min-width:0}
+  .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand span{display:none}
   .tools .gold-o,.tools .js-big{display:none}
   .menubtn{display:inline-grid}
