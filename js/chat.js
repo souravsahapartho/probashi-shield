@@ -145,7 +145,7 @@
     s = PS.esc(s);
     s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
     s = s.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[a-z0-9\-\/?=&;#]*)\)/g, function(_, t, u){ return link(u, t); });
-    s = s.replace(/(^|[\s(])(https:\/\/[^\s<)]+[^\s<).,;!?:])/g, function(_, p, u){ return p + link(u, short(u)); });
+    s = s.replace(/(^|[\s(])(https:\/\/[^\s<)\u0964]+[^\s<).,;!?:\u0964])/g, function(_, p, u){ return p + link(u, short(u)); });
     s = s.replace(/(^|[\s(])(\/(?:check-agent|cost-check|scan-offer|tracker|vault|embassies|learn|report|agents|about)\b[a-z0-9\-]*)/g, function(_, p, u){ return p + link(u, u); });
     return s;
   }
