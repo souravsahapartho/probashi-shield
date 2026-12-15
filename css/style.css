@@ -799,6 +799,7 @@ html.dark .js-theme svg{fill:none}
 .ehot>div:first-child{display:flex;flex-direction:column;line-height:1.45}
 .ehot b{color:var(--head)}
 .ehotnums{display:flex;gap:10px;flex-wrap:wrap}
+.ehotnums .btn{white-space:nowrap}
 .ehotnums .btn b{color:inherit;font-weight:700;margin-left:4px}
 .efilter{margin-bottom:22px}
 .efilter label{display:block;font-weight:600;margin-bottom:6px}
@@ -845,7 +846,7 @@ html.dark .js-theme svg{fill:none}
 @media (max-width:760px){
   .ehot{padding:12px 14px}
   .ehotnums{width:100%}
-  .ehotnums .btn{flex:1 1 140px;justify-content:center}
+  .ehotnums .btn{flex:1 1 220px;justify-content:center}
   .card.emb{padding:16px}
   .ec h2 .ecount{margin-left:0}
 }
