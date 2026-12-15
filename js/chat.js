@@ -105,7 +105,9 @@
     ["সিঙ্গাপুর", "সিঙ্গাপুরে", "Singapore", /সিঙ্গাপুর|singapo|singapur/i], ["বাহরাইন", "বাহরাইনে", "Bahrain", /বাহরাইন|bahrain|bahrin/i]
   ];
   var PAGE = {agent:"agent", agents:"agent", agency:"agent", cost:"cost", scan:"scam", report:"scam", tracker:"bmet visa", vault:"pay", embassies:"safety", learn:"bmet train", pricing:"agent", impact:"scam"};
-  var shown = [], sugT = 0;
+  var shown = [], sugT = 0, luck = [], spot = 0, drawn = "";
+  function roll(){ luck = POOL.map(function(){ return Math.random() * 1.5; }); spot = Math.floor(Math.random() * LANDS.length); }
+  roll();
   function topics(text){ var t = {}; for(var k in TOPIC) if(TOPIC[k].test(text)) t[k] = 1; return t; }
   function land(text){ for(var i = 0; i < LANDS.length; i++) if(LANDS[i][3].test(text)) return LANDS[i]; return null; }
   function fill(q, c){ return {bn:q[0].replace("{c}", c[0]).replace("{l}", c[1]), en:q[1].replace(/\{[cl]\}/g, c[2])}; }
@@ -113,11 +115,11 @@
     var mine = log.filter(function(m){ return m.role === "user"; }).slice(-3).map(function(m){ return m.text; });
     var now = typed || "", recent = now || mine.join(" ");
     var want = topics(now), past = topics(mine.join(" ")), page = (PAGE[document.body.getAttribute("data-page")] || "").split(" ");
-    var c = land(recent) || land(mine.join(" ")) || LANDS[Math.floor(Math.random() * LANDS.length)];
+    var c = land(recent) || land(mine.join(" ")) || LANDS[spot];
     var asked = {}; log.forEach(function(m){ if(m.role === "user") asked[m.text.trim()] = 1; });
     var any = Object.keys(want).length > 0;
-    var list = POOL.map(function(q){
-      var f = q[2].split(" "), score = Math.random() * 1.5;
+    var list = POOL.map(function(q, i){
+      var f = q[2].split(" "), score = luck[i];
       f.forEach(function(t){ if(want[t]) score += 5; if(past[t]) score += 2; if(page.indexOf(t) > -1) score += 1.5; if(t === "country" && land(recent)) score += 3; });
       return {q:fill(q, c), score:score, hit:f.some(function(t){ return want[t]; }), first:f[0]};
     }).filter(function(x){ return !asked[x.q.bn] && !asked[x.q.en] && (!any || x.hit); });
@@ -131,7 +133,10 @@
     shown = pick(typed);
     var bn = /[ঀ-৿]/.test(typed || "") || PS.lang === "bn";
     shown.forEach(function(q){ q.say = bn ? q.bn : q.en; });
-    sugEl.innerHTML = shown.map(function(q, i){ return '<button type="button" class="chip" data-q="' + i + '"' + (busy ? " disabled" : "") + ">" + PS.esc(q.say) + "</button>"; }).join("");
+    var html = shown.map(function(q, i){ return '<button type="button" class="chip" data-q="' + i + '"' + (busy ? " disabled" : "") + ">" + PS.esc(q.say) + "</button>"; }).join("");
+    if(html === drawn) return;
+    drawn = html;
+    sugEl.innerHTML = html;
     sugEl.hidden = !shown.length;
     sugEl.scrollLeft = 0;
   }
@@ -308,7 +313,7 @@
     if(!text || busy) return;
     stopVoice();
     var lost = !box.contains(document.activeElement) || document.activeElement.classList.contains("chip");
-    log.push({role:"user", text:text}); busy = true; save(); draw(); sugg();
+    roll(); log.push({role:"user", text:text}); busy = true; save(); draw(); sugg();
     if(lost) (window.matchMedia("(min-width:761px)").matches ? ta : logEl).focus({preventScroll:true});
     ta.value = ""; grow(); sendBtn.disabled = true;
     var history = log.slice(-10).map(function(m){ return {role:m.role, text:String(m.text).slice(0, 1500)}; });
@@ -367,7 +372,7 @@
     var b = e.target.closest("button"); if(!b) return;
     var a = b.getAttribute("data-a");
     if(a === "close") close();
-    else if(a === "fresh"){ stopVoice(); log = []; save(); draw(); sugg(); ta.focus(); }
+    else if(a === "fresh"){ stopVoice(); log = []; roll(); save(); draw(); sugg(); ta.focus(); }
     else if(a === "mic") listen();
     else if(b.hasAttribute("data-q")){ var q = shown[+b.getAttribute("data-q")]; if(q) ask(q.say); }
     else if(b.classList.contains("chat-say")) say(+b.getAttribute("data-i"), b);

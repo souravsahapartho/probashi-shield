@@ -84,12 +84,14 @@ test("suggestions above the input follow the page and what is typed", async ({ p
   const box = page.locator("#chatBox");
   const chips = box.locator(".chat-sug .chip");
   await expect(chips).toHaveCount(4);
+  const start = (await chips.first().textContent()).trim();
   await box.locator("textarea").fill("dalal");
   await expect(chips.first()).toContainText(/এজেন্ট|দালাল|আরএল/);
   await box.locator("textarea").fill("malaysia khoroch");
   await expect(box.locator(".chat-sug")).toContainText("মালয়েশিয়া");
   await box.locator("textarea").fill("");
-  const first = (await chips.first().textContent()).trim();
+  await expect(chips.first()).toHaveText(start);
+  const first = start;
   await chips.first().click();
   await expect(box.locator(".msg.me")).toHaveText(first);
   await expect(box.locator(".msg.bot .chat-say")).toHaveCount(1, { timeout: 30000 });
