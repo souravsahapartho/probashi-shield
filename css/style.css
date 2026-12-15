@@ -824,6 +824,7 @@ html.dark .js-theme svg{fill:none}
 .elines{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem;line-height:1.5}
 .elines li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
 .elines a{color:var(--link);overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:2px}
+.elines a[href^="tel:"]{white-space:nowrap;overflow-wrap:normal}
 .elines li>span:last-child{overflow-wrap:anywhere}
 .elines .sep{margin:0 6px;color:var(--muted)}
 .ei{display:inline-flex;padding-top:2px}
