@@ -202,3 +202,53 @@ def test_finds_foreign_offices_in_bangladesh():
     hits = chatbot.find("saudi dutabas dhaka phone")
     assert any("বাংলাদেশে" in c.title and "Gulshan" in c.en for c in hits)
     assert any("IVAC" in c.title for c in chatbot.find("ivac dhaka"))
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "ভারতের দূতাবাস কোথায়? ফোন নম্বর দিন",
+        "india dutabas kothay",
+        "indiar visa kivabe pabo",
+        "ভারতীয় হাইকমিশনের ফোন",
+        "India high commission phone number",
+    ],
+)
+def test_india_questions_find_both_kinds_of_office(question):
+    hits = chatbot.find(question)
+    titles = " ".join(c.title for c in hits)
+    assert "ভারতীয় হাইকমিশন, ঢাকা" in titles
+    assert "নয়াদিল্লি" in titles
+    assert all(c.iso in ("", "IN") for c in hits)
+
+
+@pytest.mark.parametrize(
+    "question, iso",
+    [
+        ("দুবাইতে বিপদে পড়লে কোথায় যাব", "AE"),
+        ("UK embassy dhaka", "GB"),
+        ("korea jete chai", "KR"),
+        ("malaysiay jabo koto khoroch", "MY"),
+        ("দিল্লিতে বাংলাদেশ হাইকমিশন", "IN"),
+        ("সৌদি আরবে যেতে কত টাকা", "SA"),
+    ],
+)
+def test_country_is_understood_in_any_spelling(question, iso):
+    assert chatbot.countries_in(question) == [iso]
+    hits = chatbot.find(question)
+    assert hits and hits[0].iso in ("", iso)
+    assert all(c.iso in ("", iso) for c in hits)
+
+
+def test_bangla_word_endings_still_match():
+    assert "ভারত" in chatbot.words("ভারতে")
+    assert "ভারত" in chatbot.words("ভারতের")
+    assert "দূতাবাস" in chatbot.words("দূতাবাসের")
+    assert "ভিসা" in chatbot.words("ভিসার")
+
+
+def test_country_summary_says_when_no_cost_limit():
+    india = [c for c in chatbot.library()[0] if c.title == "ভারত / India"][0]
+    assert "সরকারি খরচের সীমা আমাদের তালিকায় নেই" in india.bn
+    kuwait = [c for c in chatbot.find("kuwait cost") if "Cost check" in c.title][0]
+    assert "None" not in kuwait.bn and "None" not in kuwait.en

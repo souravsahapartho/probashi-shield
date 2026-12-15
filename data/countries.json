@@ -1,0 +1,504 @@
+{
+ "note": "Country names in Bangla and English, with common spellings people type. Names from the Unicode CLDR list, a few Bangla spellings adjusted.",
+ "countries": {
+  "AE": {
+   "en": "United Arab Emirates",
+   "bn": "সংযুক্ত আরব আমিরাত",
+   "aliases": [
+    "uae",
+    "emirates",
+    "amirat",
+    "dubai",
+    "dubay",
+    "abu",
+    "dhabi",
+    "sharjah",
+    "আমিরাত",
+    "দুবাই",
+    "আবুধাবি"
+   ]
+  },
+  "AT": {
+   "en": "Austria",
+   "bn": "অস্ট্রিয়া",
+   "aliases": [
+    "austria"
+   ]
+  },
+  "AU": {
+   "en": "Australia",
+   "bn": "অস্ট্রেলিয়া",
+   "aliases": [
+    "australia",
+    "ostrelia"
+   ]
+  },
+  "BE": {
+   "en": "Belgium",
+   "bn": "বেলজিয়াম",
+   "aliases": [
+    "belgium"
+   ]
+  },
+  "BH": {
+   "en": "Bahrain",
+   "bn": "বাহরাইন",
+   "aliases": [
+    "bahrain",
+    "bahren",
+    "বাহারাইন"
+   ]
+  },
+  "BN": {
+   "en": "Brunei",
+   "bn": "ব্রুনেই",
+   "aliases": [
+    "brunei"
+   ]
+  },
+  "BR": {
+   "en": "Brazil",
+   "bn": "ব্রাজিল",
+   "aliases": [
+    "brazil"
+   ]
+  },
+  "BT": {
+   "en": "Bhutan",
+   "bn": "ভুটান",
+   "aliases": [
+    "bhutan"
+   ]
+  },
+  "CA": {
+   "en": "Canada",
+   "bn": "কানাডা",
+   "aliases": [
+    "canada",
+    "kanada"
+   ]
+  },
+  "CH": {
+   "en": "Switzerland",
+   "bn": "সুইজারল্যান্ড",
+   "aliases": [
+    "switzerland"
+   ]
+  },
+  "CN": {
+   "en": "China",
+   "bn": "চীন",
+   "aliases": [
+    "china",
+    "chin"
+   ]
+  },
+  "DE": {
+   "en": "Germany",
+   "bn": "জার্মানি",
+   "aliases": [
+    "germany",
+    "jarmani"
+   ]
+  },
+  "DK": {
+   "en": "Denmark",
+   "bn": "ডেনমার্ক",
+   "aliases": [
+    "denmark"
+   ]
+  },
+  "DZ": {
+   "en": "Algeria",
+   "bn": "আলজেরিয়া",
+   "aliases": [
+    "algeria"
+   ]
+  },
+  "EG": {
+   "en": "Egypt",
+   "bn": "মিশর",
+   "aliases": [
+    "egypt",
+    "mishor",
+    "misor",
+    "মিসর"
+   ]
+  },
+  "ES": {
+   "en": "Spain",
+   "bn": "স্পেন",
+   "aliases": [
+    "spain"
+   ]
+  },
+  "ET": {
+   "en": "Ethiopia",
+   "bn": "ইথিওপিয়া",
+   "aliases": [
+    "ethiopia"
+   ]
+  },
+  "FR": {
+   "en": "France",
+   "bn": "ফ্রান্স",
+   "aliases": [
+    "france",
+    "paris"
+   ]
+  },
+  "GB": {
+   "en": "United Kingdom",
+   "bn": "যুক্তরাজ্য",
+   "aliases": [
+    "uk",
+    "england",
+    "britain",
+    "london",
+    "bilat",
+    "bilet",
+    "ইংল্যান্ড",
+    "ব্রিটেন",
+    "বিলেত",
+    "লন্ডন"
+   ]
+  },
+  "GR": {
+   "en": "Greece",
+   "bn": "গ্রিস",
+   "aliases": [
+    "greece",
+    "gris",
+    "গ্রীস"
+   ]
+  },
+  "ID": {
+   "en": "Indonesia",
+   "bn": "ইন্দোনেশিয়া",
+   "aliases": [
+    "indonesia"
+   ]
+  },
+  "IN": {
+   "en": "India",
+   "bn": "ভারত",
+   "aliases": [
+    "india",
+    "indian",
+    "indiya",
+    "bharat",
+    "bharot",
+    "hindustan",
+    "ভারতীয়",
+    "ইন্ডিয়া",
+    "হিন্দুস্তান"
+   ]
+  },
+  "IQ": {
+   "en": "Iraq",
+   "bn": "ইরাক",
+   "aliases": [
+    "iraq",
+    "irak"
+   ]
+  },
+  "IR": {
+   "en": "Iran",
+   "bn": "ইরান",
+   "aliases": [
+    "iran"
+   ]
+  },
+  "IT": {
+   "en": "Italy",
+   "bn": "ইতালি",
+   "aliases": [
+    "italy",
+    "itali"
+   ]
+  },
+  "JO": {
+   "en": "Jordan",
+   "bn": "জর্ডান",
+   "aliases": [
+    "jordan",
+    "jordon",
+    "amman",
+    "জর্ডন"
+   ]
+  },
+  "JP": {
+   "en": "Japan",
+   "bn": "জাপান",
+   "aliases": [
+    "japan",
+    "japon",
+    "জাপান"
+   ]
+  },
+  "KE": {
+   "en": "Kenya",
+   "bn": "কেনিয়া",
+   "aliases": [
+    "kenya"
+   ]
+  },
+  "KR": {
+   "en": "South Korea",
+   "bn": "দক্ষিণ কোরিয়া",
+   "aliases": [
+    "korea",
+    "koria",
+    "কোরিয়া"
+   ]
+  },
+  "KW": {
+   "en": "Kuwait",
+   "bn": "কুয়েত",
+   "aliases": [
+    "kuwait",
+    "kuwet",
+    "kuyet",
+    "koweet"
+   ]
+  },
+  "LB": {
+   "en": "Lebanon",
+   "bn": "লেবানন",
+   "aliases": [
+    "lebanon",
+    "beirut"
+   ]
+  },
+  "LK": {
+   "en": "Sri Lanka",
+   "bn": "শ্রীলঙ্কা",
+   "aliases": [
+    "srilanka",
+    "lanka"
+   ]
+  },
+  "LY": {
+   "en": "Libya",
+   "bn": "লিবিয়া",
+   "aliases": [
+    "libya",
+    "libia"
+   ]
+  },
+  "MA": {
+   "en": "Morocco",
+   "bn": "মরক্কো",
+   "aliases": [
+    "morocco"
+   ]
+  },
+  "MM": {
+   "en": "Myanmar",
+   "bn": "মিয়ানমার",
+   "aliases": [
+    "myanmar",
+    "burma",
+    "মায়ানমার",
+    "বার্মা"
+   ]
+  },
+  "MU": {
+   "en": "Mauritius",
+   "bn": "মরিশাস",
+   "aliases": [
+    "mauritius"
+   ]
+  },
+  "MV": {
+   "en": "Maldives",
+   "bn": "মালদ্বীপ",
+   "aliases": [
+    "maldives",
+    "maldip",
+    "maldiv"
+   ]
+  },
+  "MX": {
+   "en": "Mexico",
+   "bn": "মেক্সিকো",
+   "aliases": [
+    "mexico"
+   ]
+  },
+  "MY": {
+   "en": "Malaysia",
+   "bn": "মালয়েশিয়া",
+   "aliases": [
+    "malaysia",
+    "malayasia",
+    "maloyshia",
+    "malaysia",
+    "malay",
+    "kuala",
+    "lumpur",
+    "মালয়েশিয়া",
+    "মালয়"
+   ]
+  },
+  "NG": {
+   "en": "Nigeria",
+   "bn": "নাইজেরিয়া",
+   "aliases": [
+    "nigeria"
+   ]
+  },
+  "NL": {
+   "en": "Netherlands",
+   "bn": "নেদারল্যান্ডস",
+   "aliases": [
+    "netherlands",
+    "holland"
+   ]
+  },
+  "NP": {
+   "en": "Nepal",
+   "bn": "নেপাল",
+   "aliases": [
+    "nepal"
+   ]
+  },
+  "OM": {
+   "en": "Oman",
+   "bn": "ওমান",
+   "aliases": [
+    "oman",
+    "muscat"
+   ]
+  },
+  "PH": {
+   "en": "Philippines",
+   "bn": "ফিলিপাইন",
+   "aliases": [
+    "philippines",
+    "manila"
+   ]
+  },
+  "PK": {
+   "en": "Pakistan",
+   "bn": "পাকিস্তান",
+   "aliases": [
+    "pakistan"
+   ]
+  },
+  "PL": {
+   "en": "Poland",
+   "bn": "পোল্যান্ড",
+   "aliases": [
+    "poland"
+   ]
+  },
+  "PT": {
+   "en": "Portugal",
+   "bn": "পর্তুগাল",
+   "aliases": [
+    "portugal"
+   ]
+  },
+  "QA": {
+   "en": "Qatar",
+   "bn": "কাতার",
+   "aliases": [
+    "qatar",
+    "katar",
+    "kator"
+   ]
+  },
+  "RO": {
+   "en": "Romania",
+   "bn": "রোমানিয়া",
+   "aliases": [
+    "romania"
+   ]
+  },
+  "RU": {
+   "en": "Russia",
+   "bn": "রাশিয়া",
+   "aliases": [
+    "russia",
+    "rashia"
+   ]
+  },
+  "SA": {
+   "en": "Saudi Arabia",
+   "bn": "সৌদি আরব",
+   "aliases": [
+    "saudi",
+    "soudi",
+    "sowdi",
+    "ksa",
+    "সৌদি"
+   ]
+  },
+  "SE": {
+   "en": "Sweden",
+   "bn": "সুইডেন",
+   "aliases": [
+    "sweden"
+   ]
+  },
+  "SG": {
+   "en": "Singapore",
+   "bn": "সিঙ্গাপুর",
+   "aliases": [
+    "singapore",
+    "singapur",
+    "singgapur"
+   ]
+  },
+  "TH": {
+   "en": "Thailand",
+   "bn": "থাইল্যান্ড",
+   "aliases": [
+    "thailand",
+    "bangkok"
+   ]
+  },
+  "TR": {
+   "en": "Türkiye",
+   "bn": "তুরস্ক",
+   "aliases": [
+    "turkey",
+    "turkiye",
+    "turoshko"
+   ]
+  },
+  "US": {
+   "en": "United States",
+   "bn": "যুক্তরাষ্ট্র",
+   "aliases": [
+    "usa",
+    "america",
+    "amerika",
+    "আমেরিকা",
+    "মার্কিন"
+   ]
+  },
+  "UZ": {
+   "en": "Uzbekistan",
+   "bn": "উজবেকিস্তান",
+   "aliases": [
+    "uzbekistan"
+   ]
+  },
+  "VN": {
+   "en": "Vietnam",
+   "bn": "ভিয়েতনাম",
+   "aliases": [
+    "vietnam"
+   ]
+  },
+  "ZA": {
+   "en": "South Africa",
+   "bn": "দক্ষিণ আফ্রিকা",
+   "aliases": [
+    "africa"
+   ]
+  }
+ }
+}
