@@ -8,6 +8,7 @@ from .routers import (
     agencies,
     agency,
     auth,
+    chat,
     costs,
     explain,
     feedback,
@@ -63,3 +64,4 @@ app.include_router(ngo.router, prefix="/api")
 app.include_router(partner.router, prefix="/api")
 app.include_router(impact.router, prefix="/api")
 app.include_router(explain.router, prefix="/api")
+app.include_router(chat.router, prefix="/api")

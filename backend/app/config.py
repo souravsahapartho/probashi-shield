@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
     explain_per_minute: int = 12
+    chat_per_minute: int = 10
 
     @property
     def origins(self) -> list[str]:

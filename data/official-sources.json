@@ -1,0 +1,47 @@
+{
+ "note": "Short plain summaries of official Bangladesh migration services, written for Probashi Shield's helper.",
+ "sources": [
+  {
+   "title": "BMET",
+   "url": "https://bmet.gov.bd",
+   "bn": "জনশক্তি, কর্মসংস্থান ও প্রশিক্ষণ ব্যুরো (বিএমইটি) সরকারি সংস্থা। বিদেশে কাজে যাওয়ার নিবন্ধন, প্রশিক্ষণ আর বহির্গমন ছাড়পত্র (স্মার্ট কার্ড) বিএমইটি দেখে। লাইসেন্সধারী রিক্রুটিং এজেন্সির তালিকাও বিএমইটির ওয়েবসাইটে থাকে।",
+   "en": "The Bureau of Manpower, Employment and Training (BMET) is the government agency for overseas jobs. It handles registration, training and emigration clearance (the smart card). Its website also lists licensed recruiting agencies."
+  },
+  {
+   "title": "Ami Probashi",
+   "url": "https://www.amiprobashi.com",
+   "bn": "আমি প্রবাসী হলো বিএমইটির নিবন্ধন ও বহির্গমন ছাড়পত্রের অনলাইন সেবা। ঘরে বসে নিবন্ধন আর আবেদন করা যায়।",
+   "en": "Ami Probashi is the online service for BMET registration and emigration clearance, so a worker can register and apply from home."
+  },
+  {
+   "title": "Ministry of Expatriates' Welfare and Overseas Employment",
+   "url": "https://probashi.gov.bd",
+   "bn": "প্রবাসী কল্যাণ ও বৈদেশিক কর্মসংস্থান মন্ত্রণালয় বিদেশে কর্মসংস্থান ও প্রবাসীদের কল্যাণের দায়িত্বে থাকা মন্ত্রণালয়। রিক্রুটিং এজেন্সির লাইসেন্সও এই মন্ত্রণালয় দেয়।",
+   "en": "The Ministry of Expatriates' Welfare and Overseas Employment is in charge of overseas jobs and migrant welfare, and it licenses recruiting agencies."
+  },
+  {
+   "title": "Wage Earners' Welfare Board",
+   "url": "https://wewb.gov.bd",
+   "bn": "ওয়েজ আর্নার্স কল্যাণ বোর্ড বিদেশে থাকা কর্মী ও তাদের পরিবারকে কল্যাণ সেবা দেয়। বিদেশে বিপদে পড়লে বা পরিবারের সাহায্য দরকার হলে এখানে যোগাযোগ করা যায়।",
+   "en": "The Wage Earners' Welfare Board gives welfare services to workers abroad and their families, and is a place to contact when a worker or family needs help."
+  },
+  {
+   "title": "Probashi Kallyan Bank",
+   "url": "https://www.pkb.gov.bd",
+   "bn": "প্রবাসী কল্যাণ ব্যাংক সরকারি ব্যাংক। বিদেশে যাওয়ার খরচের জন্য অভিবাসন ঋণ দেয়, তাই চড়া সুদে মহাজনের কাছে ঋণ নেওয়ার আগে এখানে খোঁজ নেওয়া ভালো।",
+   "en": "Probashi Kallyan Bank is a government bank that gives migration loans for the cost of going abroad, so it is worth asking there before borrowing from a moneylender at high interest."
+  },
+  {
+   "title": "BAIRA",
+   "url": "https://baira.org.bd",
+   "bn": "বায়রা লাইসেন্সধারী রিক্রুটিং এজেন্সিগুলোর সংগঠন। কোনো এজেন্সির সদস্যপদ দ্বিতীয়বার যাচাই করতে বায়রার ওয়েবসাইট দেখা যায়।",
+   "en": "BAIRA is the association of licensed recruiting agencies. Its website is a second place to check an agency's membership."
+  },
+  {
+   "title": "DEMO",
+   "url": "https://bmet.gov.bd",
+   "bn": "জেলা কর্মসংস্থান ও জনশক্তি অফিস (ডিইএমও) প্রতিটি জেলায় বিএমইটির অফিস। নিবন্ধন, তথ্য আর অভিযোগের জন্য কাছের ডিইএমও অফিসে যাওয়া যায়।",
+   "en": "The District Employment and Manpower Office (DEMO) is BMET's office in each district, for registration, information and complaints."
+  }
+ ]
+}
