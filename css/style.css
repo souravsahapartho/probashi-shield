@@ -632,6 +632,7 @@ a.card:active,.card.link:active,.card[role=button]:active{transform:translateY(-
 .ritem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .empty{text-align:center;padding:26px 16px;border:1px dashed var(--line-s);border-radius:var(--r);color:var(--muted)}
 .empty b{display:block;color:var(--ink);margin-bottom:4px}
+.empty .cta{justify-content:center;margin-top:16px}
 .skel{height:64px;border-radius:var(--r-s);background:linear-gradient(90deg,var(--line) 25%,#f1f4f9 50%,var(--line) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.skel{animation:none}}
