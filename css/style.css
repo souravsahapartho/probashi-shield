@@ -60,9 +60,6 @@ p{margin:0 0 1em}
 .sr:focus{left:8px;top:8px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
 
-.topstrip{background:var(--brand-x);color:#c9d7ea;font-size:.8rem;padding:6px 0}
-.topstrip .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.topstrip b{color:var(--gold);font-weight:600}
 .site-header{position:sticky;top:0;z-index:60;background:var(--glass);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:20px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--head);flex:none;min-width:0}
@@ -277,7 +274,6 @@ table.t tr:hover td{background:var(--tint)}
 .site-footer li{margin-bottom:8px}
 .site-footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:.8rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#8da2c2}
 .site-footer .legal p{margin:0;max-width:90ch}
-.site-footer .adminlink{color:#8da2c2;font-size:.8rem}
 
 .login{max-width:430px;margin:56px auto}
 .adm{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:28px var(--pad);max-width:1760px;margin:0 auto}
@@ -327,7 +323,6 @@ body[data-page=about] .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,
   body[data-page=cost] .g2,body[data-page=vault] .g2{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .topstrip span:last-child{display:none}
   .g2,.g3{grid-template-columns:1fr}
   .bento .b2,.bento .b3,.bento .b4,.bento .b5{grid-column:span 12}
   .bento .b6{flex-direction:column;align-items:flex-start}
@@ -354,7 +349,7 @@ body[data-page=about] .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,
   .tracker{grid-template-columns:1fr}
 }
 @media (min-width:1900px){html{font-size:106%}}
-@media print{.topstrip,.site-header,.site-footer{display:none}}
+@media print{.site-header,.site-footer{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover,.panel:hover,.btn:hover,.btn:active,.card:active{transform:none!important}}
 body[data-page=agent] #out:empty,body[data-page=scan] #out:empty{min-height:220px;border:2px dashed var(--line-s);border-radius:var(--r);display:grid;place-items:center;color:var(--muted);background:rgba(255,255,255,.5)}
 html[lang=bn] body[data-page=agent] #out:empty::before,html[lang=bn] body[data-page=scan] #out:empty::before{content:"ফলাফল এখানে দেখা যাবে"}
@@ -427,8 +422,7 @@ body.menu-open{overflow:hidden}
 @media (max-width:760px){
   :root{--pad:16px}
   body{padding-bottom:68px}
-  .topstrip{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:58;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:58;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:.68rem;font-weight:500;color:var(--muted);background:none;border:0;padding:4px 0;border-radius:10px;cursor:pointer}
   .tabbar i{display:block;width:44px;height:28px;border-radius:99px;display:grid;place-items:center;transition:background .15s}
   .tabbar svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -518,8 +512,7 @@ body{font-size:1.02rem;line-height:1.75}
 .hero::after{display:none}
 .hero::before{background:radial-gradient(800px 380px at 90% -10%,rgba(35,110,200,.35),transparent 70%)}
 .site-footer li{margin-bottom:2px}
-.site-footer li a,.site-footer .adminlink,.crumbs a,main li>a{display:inline-block;padding:7px 0}
-.site-footer .legal .adminlink{padding:7px 4px}
+.site-footer li a,.crumbs a,main li>a{display:inline-block;padding:7px 0}
 @media (max-width:760px){.site-footer li a{padding:9px 0}}
 @media (max-width:480px){.badge{white-space:normal;border-radius:14px;line-height:1.4;padding:4px 11px}}
 select,option{color:var(--ink);background:var(--card)}select{color-scheme:light;appearance:auto}
