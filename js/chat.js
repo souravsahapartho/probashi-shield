@@ -159,7 +159,9 @@
     text = String(text || "").trim().slice(0, 1200);
     if(!text || busy) return;
     stopVoice();
+    var lost = !box.contains(document.activeElement) || document.activeElement.classList.contains("chip");
     log.push({role:"user", text:text}); busy = true; save(); draw();
+    if(lost) ta.focus();
     ta.value = ""; grow(); sendBtn.disabled = true;
     var history = log.slice(-10).map(function(m){ return {role:m.role, text:String(m.text).slice(0, 1500)}; });
     post(history).then(function(r){
@@ -178,7 +180,6 @@
   }
 
   function trap(e){
-    if(e.key === "Escape"){ e.preventDefault(); close(); return; }
     if(e.key !== "Tab") return;
     var f = Array.prototype.filter.call(box.querySelectorAll("button,textarea,a[href],summary,[tabindex='0']"), function(x){ return !x.hidden && !x.disabled && x.offsetParent !== null; });
     if(!f.length) return;
@@ -210,6 +211,7 @@
 
   fab.addEventListener("click", function(){ box.hidden ? open() : close(); });
   box.addEventListener("keydown", trap);
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !box.hidden){ e.preventDefault(); close(); } });
   box.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     var a = b.getAttribute("data-a");
