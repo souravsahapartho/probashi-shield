@@ -12,6 +12,8 @@ document.addEventListener("psready", function(){
     pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     tel: '<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.5 20 4 13.5 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    sos: '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
     web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'
   };
   var dn = {};
@@ -46,9 +48,18 @@ document.addEventListener("psready", function(){
   function line(k, html, label){
     return '<li><span class="ei" title="' + label + '">' + ico(k) + '<span class="sr">' + label + "</span></span><span>" + html + "</span></li>";
   }
+  function day(s){
+    try{ return new Date(s + "T00:00:00").toLocaleDateString(PS.lang === "bn" ? "bn-BD" : "en-GB", {day: "numeric", month: "long", year: "numeric"}); }catch(e){ return s; }
+  }
   function src(m){
+    if(m.src === "site"){
+      var old = m.updated && m.updated < "2025-01-01";
+      return '<span class="esrc ' + (old ? "warn" : "ok") + '">' + PS.L("মিশনের নিজস্ব ওয়েবসাইট থেকে নেওয়া", "From the mission's own website") +
+        (m.updated ? PS.L(", পাতাটি শেষ হালনাগাদ " + day(m.updated), ", page last updated " + day(m.updated)) : "") +
+        (old ? PS.L("। তথ্য পুরোনো হতে পারে, যাওয়ার আগে ফোন করে নিশ্চিত হোন", ". It may be out of date, call to confirm before you go") : "") + "</span>";
+    }
+    if(m.src === "mixed") return '<span class="esrc warn">' + PS.L("ফোন ও অফিসের সময় মিশনের ওয়েবসাইট থেকে, ঠিকানা পুরোনো তালিকা থেকে। যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Phone and hours from the mission's website, address from an older list. Call to confirm before you go") + "</span>";
     if(m.src === "mofa") return '<span class="esrc ok">' + PS.L("পররাষ্ট্র মন্ত্রণালয়ের মিশন পাতা", "Ministry of Foreign Affairs mission page") + "</span>";
-    if(m.src === "site") return '<span class="esrc ok">' + PS.L("মিশনের নিজস্ব ওয়েবসাইট", "The mission's own website") + "</span>";
     if(m.src === "old") return '<span class="esrc warn">' + PS.L("পুরোনো তালিকা (প্রায় ২০১৮), যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Older list (about 2018), call to confirm before you go") + "</span>";
     if(m.src === "labour") return '<span class="esrc">' + PS.L("শুধু শ্রম উইংয়ের তথ্য পাওয়া গেছে", "Only labour wing details were found") + "</span>";
     return '<span class="esrc">' + PS.L("যোগাযোগের তথ্য এখনো পাওয়া যায়নি", "Contact details not found yet") + "</span>";
@@ -57,8 +68,10 @@ document.addEventListener("psready", function(){
     var t = TYPE[m.type], title = PS.lang === "bn" ? m.nameBn : m.name, rows = "";
     if(m.address) rows += line("pin", PS.esc(m.address), PS.L("ঠিকানা", "Address"));
     if(m.phones) rows += line("tel", links(m.phones, "tel"), PS.L("ফোন", "Phone"));
+    if(m.emergency) rows += line("sos", '<b class="eurg">' + PS.L("জরুরি", "Emergency") + "</b> " + links([m.emergency], "tel"), PS.L("জরুরি নম্বর", "Emergency number"));
     if(m.emails) rows += line("mail", links(m.emails, "mail"), PS.L("ইমেইল", "Email"));
-    if(m.web) rows += line("web", '<a href="' + PS.esc(m.web) + '" target="_blank" rel="noopener noreferrer">' + PS.esc(m.web.replace(/^https?:\/\//, "")) + "</a>", PS.L("ওয়েবসাইট", "Website"));
+    if(m.hours) rows += line("clock", PS.esc(PS.lang === "bn" ? m.hoursBn : m.hours), PS.L("অফিসের সময়", "Office hours"));
+    if(m.web) rows += line("web", '<a href="' + PS.esc(m.web) + '" target="_blank" rel="noopener noreferrer">' + PS.esc(m.web.replace(/^https?:\/\//, "")) + '<span class="sr">' + PS.L(" (নতুন ট্যাবে খুলবে)", " (opens in a new tab)") + "</span></a>", PS.L("ওয়েবসাইট", "Website"));
     if(!rows) rows = '<li class="enone">' + PS.L("এই মিশনের ঠিকানা ও ফোন আমরা এখনো যাচাই করতে পারিনি। পররাষ্ট্র মন্ত্রণালয়ের ওয়েবসাইটে দেখুন বা প্রবাসবন্ধু কল সেন্টারে ফোন করুন।", "We could not verify this mission's address and phone yet. Check the Ministry of Foreign Affairs website or call the Probashi Bondhu call centre.") + "</li>";
     var lab = "";
     if(m.labour){
@@ -77,7 +90,9 @@ document.addEventListener("psready", function(){
     var out = [m.name];
     if(m.address) out.push(m.address);
     if(m.phones) out.push("Phone: " + m.phones.join(", "));
+    if(m.emergency) out.push("Emergency: " + m.emergency);
     if(m.emails) out.push("Email: " + m.emails.join(", "));
+    if(m.hours) out.push("Hours: " + m.hours);
     if(m.web) out.push(m.web);
     if(m.labour){
       if(m.labour.phones.length) out.push("Labour wing phone: " + m.labour.phones.join(", "));
