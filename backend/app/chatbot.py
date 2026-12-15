@@ -81,6 +81,7 @@ BANGLISH = {
     "dutabas": "embassy দূতাবাস mission",
     "dutavas": "embassy দূতাবাস mission",
     "dutabash": "embassy দূতাবাস mission",
+    "ivac": "indian visa application centre ভারতীয় ভিসা আবেদন কেন্দ্র",
     "bipod": "trouble emergency helpline বিপদ",
     "bipode": "trouble emergency helpline বিপদ",
     "bipde": "trouble emergency helpline বিপদ",
@@ -237,6 +238,17 @@ def data_chunks() -> list[Chunk]:
                 m.get("web") or SITE + "/embassies",
                 f"{m.get('nameBn') or m['name']} ({m.get('cityBn') or m['city']}, {m['iso']})। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or m.get('hours') or '-'}।{extra_bn}",
                 f"{m['name']} ({m['city']}, {m['iso']}). Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}.{extra_en}",
+            )
+        )
+    for m in emb.get("inbd", []):
+        phones = ", ".join(m.get("phones") or [])
+        mails = ", ".join(m.get("emails") or [])
+        out.append(
+            Chunk(
+                f"{m['nameBn']} (বাংলাদেশে)",
+                m.get("web") or SITE + "/embassies",
+                f"বাংলাদেশে বিদেশি দূতাবাস/অফিস: {m['nameBn']} ({m['cityBn']}, বাংলাদেশ)। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or '-'}। ওয়েবসাইট: {m.get('web') or '-'}।",
+                f"Foreign office in Bangladesh: {m['name']} ({m['city']}, Bangladesh). Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}. Website: {m.get('web') or '-'}.",
             )
         )
     rules = json.loads((DATA_DIR / "risk-rules.json").read_text(encoding="utf-8"))

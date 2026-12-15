@@ -62,3 +62,21 @@ for (const scheme of ["light", "dark"]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("shows each country's offices in Bangladesh", async ({ page }) => {
+  await page.goto("/embassies?q=India");
+  const home = page.locator("#c-IN .ebd");
+  await expect(home).toContainText("বাংলাদেশে");
+  await expect(home.locator(".card.emb")).toHaveCount(10);
+  await expect(home).toContainText("Jamuna Future Park");
+  await expect(home.locator('a[href="https://www.ivacbd.com"]').first()).toBeVisible();
+  await page.fill("#eq", "Saudi");
+  await expect(page.locator("#c-SA .ebd a[href^=\"tel:+880\"]").first()).toBeVisible();
+  await page.fill("#eq", "Poland");
+  await expect(page.locator("#c-PL .ebd .enomission")).toContainText("নয়াদিল্লি");
+  await page.fill("#eq", "IVAC");
+  await expect(page.locator(".ec")).toHaveCount(1);
+  const copy = page.locator("#c-IN .ebd .js-copy").first();
+  await copy.click();
+  await expect(copy).not.toHaveText("কপি করুন");
+});
