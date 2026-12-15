@@ -22,7 +22,10 @@ const body = isos.map(iso => {
     const rows = [];
     if (m.address) rows.push(`<li>ঠিকানা: ${esc(m.address)}</li>`);
     if (m.phones) rows.push(`<li>ফোন: ${phones(m.phones)}</li>`);
+    if (m.emergency) rows.push(`<li>জরুরি নম্বর: ${phones([m.emergency])}</li>`);
     if (m.emails) rows.push(`<li>ইমেইল: ${mails(m.emails)}</li>`);
+    if (m.hoursBn) rows.push(`<li>অফিসের সময়: ${esc(m.hoursBn)}</li>`);
+    if (m.web) rows.push(`<li>ওয়েবসাইট: <a href="${esc(m.web)}" target="_blank" rel="noopener noreferrer">${esc(m.web.replace(/^https?:\/\//, ""))}</a></li>`);
     if (m.labour) {
       if (m.labour.phones.length) rows.push(`<li>শ্রম উইং ফোন: ${phones(m.labour.phones)}</li>`);
       if (m.labour.emails.length) rows.push(`<li>শ্রম উইং ইমেইল: ${mails(m.labour.emails)}</li>`);
