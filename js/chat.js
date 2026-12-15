@@ -161,7 +161,7 @@
     stopVoice();
     var lost = !box.contains(document.activeElement) || document.activeElement.classList.contains("chip");
     log.push({role:"user", text:text}); busy = true; save(); draw();
-    if(lost) ta.focus();
+    if(lost) (window.matchMedia("(min-width:761px)").matches ? ta : logEl).focus({preventScroll:true});
     ta.value = ""; grow(); sendBtn.disabled = true;
     var history = log.slice(-10).map(function(m){ return {role:m.role, text:String(m.text).slice(0, 1500)}; });
     post(history).then(function(r){
