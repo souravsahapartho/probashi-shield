@@ -22,6 +22,20 @@
   },
   "mixed": {
    "name": "Phone and hours from the mission's own website; address from the older list"
+  },
+  "erd": {
+   "name": "Economic Relations Division, Government of Bangladesh, list of heads of mission in Dhaka (updated 23 April 2025)",
+   "url": "https://erd.portal.gov.bd/site/page/4dc72d74-8e0c-4a8e-95c7-948fcb1fff47/undefined"
+  },
+  "own": {
+   "name": "Each foreign office's own website (read 15 December 2026)"
+  },
+  "ownerd": {
+   "name": "Phone and email from the office's own website (15 December 2026); address from the ERD list (April 2025)"
+  },
+  "from": {
+   "name": "Wikipedia, List of diplomatic missions in Bangladesh (non-resident embassies, not confirmed)",
+   "url": "https://en.wikipedia.org/wiki/List_of_diplomatic_missions_in_Bangladesh"
   }
  },
  "hotline": {
@@ -2253,5 +2267,914 @@
    "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
    "web": "https://hanoi.mofa.gov.bd"
   }
- ]
+ ],
+ "inbd": [
+  {
+   "id": 1001,
+   "iso": "IN",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of India, Dhaka",
+   "nameBn": "ভারতীয় হাইকমিশন, ঢাকা",
+   "src": "ownerd",
+   "address": "House No. 1-3, Park Road, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 5506 7301",
+    "+880 2 5506 7345",
+    "+880 2 5506 7363"
+   ],
+   "emails": [
+    "visahelp.dhaka@mea.gov.in",
+    "cons.dhaka@mea.gov.in",
+    "hc.dhaka@mea.gov.in"
+   ],
+   "hours": "Working days 9:00–17:30 (visa and consular help lines)",
+   "hoursBn": "কর্মদিবস ৯:০০–১৭:৩০ (ভিসা ও কনস্যুলার হেল্পলাইন)",
+   "web": "https://www.hcidhaka.gov.in"
+  },
+  {
+   "id": 1002,
+   "iso": "IN",
+   "city": "Rajshahi",
+   "cityBn": "রাজশাহী",
+   "type": "ahc",
+   "name": "Assistant High Commission of India, Rajshahi",
+   "nameBn": "ভারতের সহকারী হাইকমিশন, রাজশাহী",
+   "src": "own",
+   "address": "House No. 316, Road No. 01, Padma Housing Estate, Rajshahi",
+   "phones": [
+    "+880 2 4786 1212",
+    "+880 2 4786 1213"
+   ],
+   "emails": [
+    "visa.rajshahi@mea.gov.in",
+    "pd.rajshahi@mea.gov.in"
+   ],
+   "web": "https://www.ahcirajshahi.gov.in"
+  },
+  {
+   "id": 1003,
+   "iso": "IN",
+   "city": "Chattogram",
+   "cityBn": "চট্টগ্রাম",
+   "type": "ahc",
+   "name": "Assistant High Commission of India, Chattogram",
+   "nameBn": "ভারতের সহকারী হাইকমিশন, চট্টগ্রাম",
+   "src": "none",
+   "web": "https://ahcichittagong.gov.in"
+  },
+  {
+   "id": 1004,
+   "iso": "IN",
+   "city": "Sylhet",
+   "cityBn": "সিলেট",
+   "type": "ahc",
+   "name": "Assistant High Commission of India, Sylhet",
+   "nameBn": "ভারতের সহকারী হাইকমিশন, সিলেট",
+   "src": "none",
+   "web": "https://www.ahcisylhet.gov.in"
+  },
+  {
+   "id": 1005,
+   "iso": "IN",
+   "city": "Khulna",
+   "cityBn": "খুলনা",
+   "type": "ahc",
+   "name": "Assistant High Commission of India, Khulna",
+   "nameBn": "ভারতের সহকারী হাইকমিশন, খুলনা",
+   "src": "none"
+  },
+  {
+   "id": 1006,
+   "iso": "IN",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "visa",
+   "name": "Indian Visa Application Centre (IVAC), Dhaka",
+   "nameBn": "ভারতীয় ভিসা আবেদন কেন্দ্র (IVAC), ঢাকা",
+   "src": "own",
+   "address": "Floor G1, South Court, Jamuna Future Park, Progoti Sharani, Baridhara, Dhaka-1229",
+   "phones": [
+    "09612 333 666",
+    "09614 333 666"
+   ],
+   "hours": "Applications 9:00–15:00 (Bangladeshi passports); passport delivery 10:00–16:00",
+   "hoursBn": "আবেদন জমা ৯:০০–১৫:০০ (বাংলাদেশি পাসপোর্ট); পাসপোর্ট ফেরত ১০:০০–১৬:০০",
+   "web": "https://www.ivacbd.com"
+  },
+  {
+   "id": 1007,
+   "iso": "IN",
+   "city": "Chattogram",
+   "cityBn": "চট্টগ্রাম",
+   "type": "visa",
+   "name": "Indian Visa Application Centre (IVAC), Chattogram",
+   "nameBn": "ভারতীয় ভিসা আবেদন কেন্দ্র (IVAC), চট্টগ্রাম",
+   "src": "own",
+   "address": "1872 CDA Avenue, East Nasirabad, City Center, 2nd Floor (2B), Chattogram",
+   "phones": [
+    "09612 333 666",
+    "09614 333 666"
+   ],
+   "hours": "Applications 9:00–13:00; passport delivery 15:00–17:00",
+   "hoursBn": "আবেদন জমা ৯:০০–১৩:০০; পাসপোর্ট ফেরত ১৫:০০–১৭:০০",
+   "web": "https://www.ivacbd.com"
+  },
+  {
+   "id": 1008,
+   "iso": "IN",
+   "city": "Rajshahi",
+   "cityBn": "রাজশাহী",
+   "type": "visa",
+   "name": "Indian Visa Application Centre (IVAC), Rajshahi",
+   "nameBn": "ভারতীয় ভিসা আবেদন কেন্দ্র (IVAC), রাজশাহী",
+   "src": "own",
+   "address": "Morium Ali Tower, Holding 18, Plot 557, 1st Floor, Old Bilsimla, Greater Road, Barnali More, Rajshahi",
+   "phones": [
+    "09612 333 666",
+    "09614 333 666"
+   ],
+   "hours": "Applications 9:00–14:00; passport delivery 15:00–17:00",
+   "hoursBn": "আবেদন জমা ৯:০০–১৪:০০; পাসপোর্ট ফেরত ১৫:০০–১৭:০০",
+   "web": "https://www.ivacbd.com"
+  },
+  {
+   "id": 1009,
+   "iso": "IN",
+   "city": "Khulna",
+   "cityBn": "খুলনা",
+   "type": "visa",
+   "name": "Indian Visa Application Centre (IVAC), Khulna",
+   "nameBn": "ভারতীয় ভিসা আবেদন কেন্দ্র (IVAC), খুলনা",
+   "src": "own",
+   "address": "Rahat Center, 71 (New) Syed Ali Hossain Sarak (former Outer Bypass Road), Choto Boyra, Khulna-9000",
+   "phones": [
+    "09612 333 666",
+    "09614 333 666"
+   ],
+   "hours": "Applications 9:00–13:30; passport delivery 15:00–16:00",
+   "hoursBn": "আবেদন জমা ৯:০০–১৩:৩০; পাসপোর্ট ফেরত ১৫:০০–১৬:০০",
+   "web": "https://www.ivacbd.com"
+  },
+  {
+   "id": 1010,
+   "iso": "IN",
+   "city": "Sylhet",
+   "cityBn": "সিলেট",
+   "type": "visa",
+   "name": "Indian Visa Application Centre (IVAC), Sylhet",
+   "nameBn": "ভারতীয় ভিসা আবেদন কেন্দ্র (IVAC), সিলেট",
+   "src": "own",
+   "address": "Rahim Tower, Subhanighat, Biswa Road, Sylhet 3100",
+   "phones": [
+    "09612 333 666",
+    "09614 333 666"
+   ],
+   "hours": "Passport delivery 14:00–16:00; check application hours on the website",
+   "hoursBn": "পাসপোর্ট ফেরত ১৪:০০–১৬:০০; আবেদনের সময় ওয়েবসাইটে দেখুন",
+   "web": "https://www.ivacbd.com"
+  },
+  {
+   "id": 1011,
+   "iso": "SA",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Royal Embassy of Saudi Arabia, Dhaka",
+   "nameBn": "সৌদি আরব দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "House 5 (NE) L, Road 83, Gulshan-2, Dhaka-1212",
+   "phones": [
+    "+880 2 985 8882",
+    "+880 2 883 4056"
+   ],
+   "emails": [
+    "bdemb@mofa.gov.sa"
+   ],
+   "hours": "Sun–Thu 9:00–16:00",
+   "hoursBn": "রবি–বৃহস্পতি ৯:০০–১৬:০০",
+   "web": "https://bd.saudiembassy.sa"
+  },
+  {
+   "id": 1012,
+   "iso": "AE",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the United Arab Emirates, Dhaka",
+   "nameBn": "সংযুক্ত আরব আমিরাত দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "House No. 191, Road No. 69, Gulshan North Avenue, Gulshan-2, Dhaka 1212",
+   "phones": [
+    "+880 2 2222 84295"
+   ],
+   "emails": [
+    "dhakaemb@mofa.gov.ae"
+   ],
+   "hours": "9:00–16:00, closed Friday and Saturday",
+   "hoursBn": "৯:০০–১৬:০০, শুক্র ও শনিবার বন্ধ",
+   "web": "https://www.mofa.gov.ae/en/missions/dhaka"
+  },
+  {
+   "id": 1013,
+   "iso": "MY",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of Malaysia, Dhaka",
+   "nameBn": "মালয়েশিয়া হাইকমিশন, ঢাকা",
+   "src": "own",
+   "address": "House No. 19, Road No. 6, Baridhara Diplomatic Enclave, Dhaka",
+   "phones": [
+    "+880 2 4108 1892",
+    "+880 2 4108 1918"
+   ],
+   "emails": [
+    "mwdhaka@kln.gov.my",
+    "dhaka@imi.gov.my"
+   ],
+   "hours": "Sun–Thu 8:30–16:30 (lunch 12:30–13:30)",
+   "hoursBn": "রবি–বৃহস্পতি ৮:৩০–১৬:৩০ (বিরতি ১২:৩০–১৩:৩০)",
+   "web": "https://www.kln.gov.my/web/bgd_dhaka"
+  },
+  {
+   "id": 1014,
+   "iso": "SG",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of Singapore, Dhaka",
+   "nameBn": "সিঙ্গাপুর হাইকমিশন, ঢাকা",
+   "src": "none",
+   "web": "https://dhaka.mfa.gov.sg"
+  },
+  {
+   "id": 1015,
+   "iso": "OM",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Sultanate of Oman, Dhaka",
+   "nameBn": "ওমান দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "Plot No. 1, Road No. 68, Gulshan 2, Dhaka",
+   "phones": [
+    "+880 2 984 0398",
+    "+880 2 984 0332",
+    "+880 2 988 8560"
+   ],
+   "emails": [
+    "dhaka@fm.gov.om"
+   ],
+   "web": "https://www.fm.gov.om/en/missions/om-bd-dhaka-em/"
+  },
+  {
+   "id": 1016,
+   "iso": "QA",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the State of Qatar, Dhaka",
+   "nameBn": "কাতার দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House No. 1, Road No. 79/81, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 881 9930"
+   ],
+   "emails": [
+    "dhaka@mofa.gov.qa"
+   ],
+   "web": "https://dhaka.embassy.qa"
+  },
+  {
+   "id": 1017,
+   "iso": "KW",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the State of Kuwait, Dhaka",
+   "nameBn": "কুয়েত দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 5, Road 80, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 882 2700"
+   ],
+   "emergency": "+880 1766 676919"
+  },
+  {
+   "id": 1018,
+   "iso": "GB",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "British High Commission, Dhaka",
+   "nameBn": "ব্রিটিশ হাইকমিশন, ঢাকা",
+   "src": "ownerd",
+   "address": "United Nations Road, Baridhara, Dhaka 1212",
+   "phones": [
+    "+880 2 5566 8700"
+   ],
+   "hours": "Visits by appointment only; questions through the online contact form",
+   "hoursBn": "শুধু অ্যাপয়েন্টমেন্ট নিয়ে যাওয়া যায়; প্রশ্ন অনলাইন ফর্মে",
+   "web": "https://www.gov.uk/world/organisations/british-high-commission-dhaka"
+  },
+  {
+   "id": 1019,
+   "iso": "US",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the United States of America, Dhaka",
+   "nameBn": "মার্কিন দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "Madani Avenue, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 5566 2000"
+   ],
+   "web": "https://bd.usembassy.gov"
+  },
+  {
+   "id": 1020,
+   "iso": "CA",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of Canada, Dhaka",
+   "nameBn": "কানাডা হাইকমিশন, ঢাকা",
+   "src": "erd",
+   "address": "United Nations Road, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 5566 8444"
+   ],
+   "emails": [
+    "dhaka@international.gc.ca"
+   ]
+  },
+  {
+   "id": 1021,
+   "iso": "AU",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "Australian High Commission, Dhaka",
+   "nameBn": "অস্ট্রেলিয়া হাইকমিশন, ঢাকা",
+   "src": "ownerd",
+   "address": "184 Gulshan Avenue, Gulshan 2, Dhaka 1212",
+   "phones": [
+    "+880 9604 260100"
+   ],
+   "emails": [
+    "ahc.dhaka@dfat.gov.au"
+   ],
+   "web": "https://bangladesh.highcommission.gov.au"
+  },
+  {
+   "id": 1022,
+   "iso": "DE",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Federal Republic of Germany, Dhaka",
+   "nameBn": "জার্মানি দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "11 Madani Avenue, Baridhara Diplomatic Enclave, Dhaka-1212",
+   "phones": [
+    "+880 2 5566 8650"
+   ],
+   "emails": [
+    "info@dhaka.diplo.de"
+   ],
+   "web": "https://dhaka.diplo.de"
+  },
+  {
+   "id": 1023,
+   "iso": "JP",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Japan, Dhaka",
+   "nameBn": "জাপান দূতাবাস, ঢাকা",
+   "src": "ownerd",
+   "address": "Plot No. 5 & 7, Dutabash Road, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 2222 60010"
+   ],
+   "emails": [
+    "eojbd@dc.mofa.go.jp"
+   ],
+   "web": "https://www.bd.emb-japan.go.jp"
+  },
+  {
+   "id": 1024,
+   "iso": "KR",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Republic of Korea, Dhaka",
+   "nameBn": "দক্ষিণ কোরিয়া দূতাবাস, ঢাকা",
+   "src": "ownerd",
+   "address": "4 Madani Avenue, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 5881 2088"
+   ],
+   "web": "https://overseas.mofa.go.kr/bd-en"
+  },
+  {
+   "id": 1025,
+   "iso": "CN",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of China, Dhaka",
+   "nameBn": "চীন দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "Plot 2 & 4, Embassy Road, Baridhara, Dhaka",
+   "phones": [
+    "+880 2 2222 60103",
+    "+880 1708 464809"
+   ],
+   "emails": [
+    "dhaka@csm.mfa.gov.cn"
+   ],
+   "hours": "Consular: working days 8:00–12:30 and 14:30–17:30",
+   "hoursBn": "কনস্যুলার: কর্মদিবস ৮:০০–১২:৩০ ও ১৪:৩০–১৭:৩০",
+   "web": "http://bd.china-embassy.gov.cn/eng/"
+  },
+  {
+   "id": 1026,
+   "iso": "FR",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of France, Dhaka",
+   "nameBn": "ফ্রান্স দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 18, Road 108, Gulshan 2, Dhaka",
+   "phones": [
+    "+880 2 5881 3811"
+   ],
+   "web": "https://bd.diplomatie.gouv.fr"
+  },
+  {
+   "id": 1027,
+   "iso": "IT",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Italy, Dhaka",
+   "nameBn": "ইতালি দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "Bay's Edgewater, NE (N) 12 North Avenue, 3rd Floor, Gulshan 2, Dhaka 1212",
+   "phones": [
+    "+880 2 5881 2781"
+   ],
+   "emails": [
+    "ambsec.dhaka@esteri.it"
+   ],
+   "web": "https://ambdhaka.esteri.it"
+  },
+  {
+   "id": 1028,
+   "iso": "ES",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Spain, Dhaka",
+   "nameBn": "স্পেন দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "Navana Pristine Pavilion, 13th Floor, 128 Gulshan Avenue, Gulshan-2, Dhaka 1212",
+   "phones": [
+    "+880 2 5506 9744"
+   ],
+   "emails": [
+    "emb.dhaka@maec.es",
+    "emb.dhaka.vis@maec.es"
+   ],
+   "hours": "Visits by appointment only",
+   "hoursBn": "শুধু অ্যাপয়েন্টমেন্ট নিয়ে যাওয়া যায়",
+   "web": "https://www.exteriores.gob.es/Embajadas/dhaka"
+  },
+  {
+   "id": 1029,
+   "iso": "SE",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Sweden, Dhaka",
+   "nameBn": "সুইডেন দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "Bay's Edgewater, 6th Floor, Plot 12, North Avenue, Gulshan 2, Dhaka 1212",
+   "phones": [
+    "+880 2 5566 8500",
+    "+880 2 5566 8525"
+   ],
+   "emails": [
+    "ambassaden.dhaka@gov.se",
+    "migration.dhaka@gov.se"
+   ],
+   "web": "https://www.swedenabroad.se/en/embassies/bangladesh-dhaka/"
+  },
+  {
+   "id": 1030,
+   "iso": "DK",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Royal Danish Embassy, Dhaka",
+   "nameBn": "ডেনমার্ক দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "Bay's Edgewater, 6th Floor, Plot NE(N) 12, North Avenue, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 5566 8900"
+   ],
+   "emails": [
+    "dacamb@um.dk"
+   ],
+   "web": "https://bangladesh.um.dk"
+  },
+  {
+   "id": 1031,
+   "iso": "CH",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Switzerland, Dhaka",
+   "nameBn": "সুইজারল্যান্ড দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "Bay's Edgewater, 8th Floor, Plot 12, North Avenue, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 5505 1601"
+   ],
+   "emails": [
+    "dhaka@eda.admin.ch"
+   ],
+   "web": "https://www.eda.admin.ch/dhaka"
+  },
+  {
+   "id": 1032,
+   "iso": "NL",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Netherlands, Dhaka",
+   "nameBn": "নেদারল্যান্ডস দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "Bay's Edgewater, 6th Floor, Plot NE(N) 12, North Avenue, Gulshan 2, Dhaka-1212",
+   "emails": [
+    "dha@minbuza.nl"
+   ],
+   "web": "https://www.netherlandsandyou.nl/web/bangladesh"
+  },
+  {
+   "id": 1033,
+   "iso": "RU",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Russian Federation, Dhaka",
+   "nameBn": "রাশিয়া দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "NE (J) 9, Road 79, Gulshan-2, Dhaka-1212",
+   "phones": [
+    "+880 2 2222 80011"
+   ],
+   "emails": [
+    "rusembbd@mail.ru"
+   ]
+  },
+  {
+   "id": 1034,
+   "iso": "TH",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Royal Thai Embassy, Dhaka",
+   "nameBn": "থাইল্যান্ড দূতাবাস, ঢাকা",
+   "src": "ownerd",
+   "address": "18 & 20 Madani Avenue, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 5881 3260",
+    "+880 2 5881 2795"
+   ],
+   "emails": [
+    "thaiembassy.dac@mfa.go.th"
+   ],
+   "hours": "Sun–Thu 9:00–13:00 and 14:00–17:00",
+   "hoursBn": "রবি–বৃহস্পতি ৯:০০–১৩:০০ ও ১৪:০০–১৭:০০",
+   "web": "https://dhaka.thaiembassy.org"
+  },
+  {
+   "id": 1035,
+   "iso": "VN",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Viet Nam, Dhaka",
+   "nameBn": "ভিয়েতনাম দূতাবাস, ঢাকা",
+   "src": "own",
+   "address": "Vintage Building, Plot No. 07, Road No. 104, Gulshan-2, Dhaka 1212",
+   "phones": [
+    "+880 2 885 4052"
+   ],
+   "emails": [
+    "dhaka@mofa.gov.vn"
+   ],
+   "web": "https://vnembassy-dhaka.mofa.gov.vn"
+  },
+  {
+   "id": 1036,
+   "iso": "NP",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Nepal, Dhaka",
+   "nameBn": "নেপাল দূতাবাস, ঢাকা",
+   "src": "ownerd",
+   "address": "United Nations Road, Road No. 2, Baridhara Diplomatic Enclave, Dhaka-1212",
+   "phones": [
+    "+880 2 2222 92568",
+    "+880 2 2222 92490"
+   ],
+   "emails": [
+    "eondhaka@dhaka.net",
+    "consular@eondhaka.net"
+   ],
+   "web": "https://bd.nepalembassy.gov.np"
+  },
+  {
+   "id": 1037,
+   "iso": "ID",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Republic of Indonesia, Dhaka",
+   "nameBn": "ইন্দোনেশিয়া দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "Plot No. 14, Road No. 53, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 5881 2260"
+   ],
+   "emails": [
+    "dhaka.kbri@kemlu.go.id"
+   ],
+   "web": "https://kemlu.go.id/dhaka"
+  },
+  {
+   "id": 1038,
+   "iso": "PH",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Philippines, Dhaka",
+   "nameBn": "ফিলিপাইন দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 17, Road 7, Baridhara, Dhaka",
+   "phones": [
+    "+880 2 988 1590"
+   ],
+   "web": "https://dhakape.dfa.gov.ph"
+  },
+  {
+   "id": 1039,
+   "iso": "LK",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of Sri Lanka, Dhaka",
+   "nameBn": "শ্রীলঙ্কা হাইকমিশন, ঢাকা",
+   "src": "erd",
+   "address": "House No. 10, Road No. 62, Gulshan-2, Dhaka-1212",
+   "phones": [
+    "+880 2 2222 96353"
+   ],
+   "emails": [
+    "slhc.dhaka@mfa.gov.lk"
+   ]
+  },
+  {
+   "id": 1040,
+   "iso": "MV",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of the Maldives, Dhaka",
+   "nameBn": "মালদ্বীপ হাইকমিশন, ঢাকা",
+   "src": "erd",
+   "address": "House 20, Road No. 4, Baridhara, Dhaka-1212",
+   "phones": [
+    "+880 2 988 2199"
+   ],
+   "emails": [
+    "admin@maldivesbd.org"
+   ]
+  },
+  {
+   "id": 1041,
+   "iso": "PK",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of Pakistan, Dhaka",
+   "nameBn": "পাকিস্তান হাইকমিশন, ঢাকা",
+   "src": "erd",
+   "address": "NE (C)-2, Road 71, Gulshan Avenue, Dhaka",
+   "phones": [
+    "+880 2 882 5388"
+   ],
+   "emails": [
+    "pahicdhaka@mofa.gov.pk"
+   ]
+  },
+  {
+   "id": 1042,
+   "iso": "BT",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Royal Bhutanese Embassy, Dhaka",
+   "nameBn": "ভুটান দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House No. CEN 12, Road No. 107, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 882 6863"
+   ]
+  },
+  {
+   "id": 1043,
+   "iso": "BN",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "hc",
+   "name": "High Commission of Brunei Darussalam, Dhaka",
+   "nameBn": "ব্রুনাই হাইকমিশন, ঢাকা",
+   "src": "erd",
+   "address": "House 26, Road 6, Baridhara, Dhaka-1212",
+   "emails": [
+    "dhaka.bangladesh@mfa.gov.bn"
+   ]
+  },
+  {
+   "id": 1044,
+   "iso": "MM",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Myanmar, Dhaka",
+   "nameBn": "মিয়ানমার দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House No. 17, Road No. 9, Baridhara Model Town, Dhaka-1212",
+   "phones": [
+    "+880 2 989 6373"
+   ]
+  },
+  {
+   "id": 1045,
+   "iso": "EG",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Arab Republic of Egypt, Dhaka",
+   "nameBn": "মিশর দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 9, Road 90, Gulshan 2, Dhaka-1212",
+   "emails": [
+    "egypt.emb.dhaka@mfa.gov.eg"
+   ]
+  },
+  {
+   "id": 1046,
+   "iso": "IR",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Islamic Republic of Iran, Dhaka",
+   "nameBn": "ইরান দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 13, Road 75, Gulshan 2, Dhaka-1212",
+   "phones": [
+    "+880 2 882 5896"
+   ],
+   "emails": [
+    "iranemb.dak@mfa.gov.ir"
+   ]
+  },
+  {
+   "id": 1047,
+   "iso": "MA",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Kingdom of Morocco, Dhaka",
+   "nameBn": "মরক্কো দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 44, UN Road, Baridhara, Dhaka",
+   "phones": [
+    "+880 2 882 3176"
+   ]
+  },
+  {
+   "id": 1048,
+   "iso": "LY",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Libya, Dhaka",
+   "nameBn": "লিবিয়া দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 14, Road 1, Baridhara, Dhaka",
+   "phones": [
+    "+880 2 989 5808"
+   ]
+  },
+  {
+   "id": 1049,
+   "iso": "TR",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Türkiye, Dhaka",
+   "nameBn": "তুরস্ক দূতাবাস, ঢাকা",
+   "src": "erd",
+   "address": "House 7, Road 2, Baridhara, Dhaka"
+  },
+  {
+   "id": 1050,
+   "iso": "IQ",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of the Republic of Iraq, Dhaka",
+   "nameBn": "ইরাক দূতাবাস, ঢাকা",
+   "src": "none",
+   "web": "https://mofa.gov.iq/dhaka/"
+  },
+  {
+   "id": 1051,
+   "iso": "DZ",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Algeria, Dhaka",
+   "nameBn": "আলজেরিয়া দূতাবাস, ঢাকা",
+   "src": "none"
+  },
+  {
+   "id": 1052,
+   "iso": "BR",
+   "city": "Dhaka",
+   "cityBn": "ঢাকা",
+   "type": "emb",
+   "name": "Embassy of Brazil, Dhaka",
+   "nameBn": "ব্রাজিল দূতাবাস, ঢাকা",
+   "src": "none",
+   "web": "https://www.gov.br/mre/pt-br/embaixada-daca"
+  }
+ ],
+ "inbdFrom": {
+  "AT": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "BE": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "GR": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "MU": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "MX": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "NG": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "PL": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "PT": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "RO": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "UZ": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  },
+  "ZA": {
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি"
+  }
+ }
 }
