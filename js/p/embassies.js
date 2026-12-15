@@ -111,6 +111,13 @@ document.addEventListener("psready", function(){
     (groups[iso] || []).forEach(function(m){ s.push(m.city, m.cityBn, m.name, m.nameBn); });
     return fold(s.join(" "));
   }
+  function has(h, terms){ return terms.every(function(t){ return h.indexOf(t) > -1; }); }
+  function pick(iso, terms){
+    var ms = groups[iso] || [];
+    if(!terms.length || has(fold([iso, cname(iso, "bn"), cname(iso, "en")].join(" ")), terms)) return ms;
+    var hit = ms.filter(function(m){ return has(fold([cname(iso, "bn"), cname(iso, "en"), m.city, m.cityBn, m.name, m.nameBn].join(" ")), terms); });
+    return hit.length ? hit : ms;
+  }
   var hays = {};
   function paint(){
     if(!D) return;
@@ -119,10 +126,11 @@ document.addEventListener("psready", function(){
       if(region && D.regions[iso] !== region) return false;
       if(!terms.length && !showAll && !groups[iso]) return false;
       var h = hays[iso] || (hays[iso] = hay(iso));
-      return terms.every(function(t){ return h.indexOf(t) > -1; });
+      return has(h, terms);
     }).sort(function(a, b){ return cname(a, PS.lang).localeCompare(cname(b, PS.lang), PS.lang === "bn" ? "bn" : "en"); });
     var nm = 0;
-    isos.forEach(function(iso){ nm += (groups[iso] || []).length; });
+    var shown = {};
+    isos.forEach(function(iso){ shown[iso] = pick(iso, terms); nm += shown[iso].length; });
     count.textContent = isos.length ? PS.L(PS.n(isos.length) + "টি দেশ, " + PS.n(nm) + "টি মিশন", isos.length + (isos.length === 1 ? " country, " : " countries, ") + nm + (nm === 1 ? " mission" : " missions")) : PS.L("কিছু মেলেনি", "Nothing matched");
     if(!isos.length){
       list.innerHTML = '<div class="eempty"><p><b>' + PS.L("এই নামে কোনো দেশ বা শহর পাওয়া যায়নি।", "No country or city matched.") + "</b></p><p class=\"muted\">" +
@@ -132,7 +140,7 @@ document.addEventListener("psready", function(){
       return;
     }
     list.innerHTML = isos.map(function(iso){
-      var ms = groups[iso] || [], body;
+      var ms = shown[iso], body;
       if(ms.length){
         body = '<div class="egrid">' + ms.map(card).join("") + "</div>";
       }else{
