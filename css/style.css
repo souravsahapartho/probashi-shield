@@ -893,7 +893,7 @@ html.dark .js-theme svg{fill:none}
 .chat-note{margin:0 4px 6px;font-size:.76rem;line-height:1.4;color:var(--muted)}
 .chat-in{display:flex;align-items:flex-end;gap:6px;border:1px solid var(--line-s);border-radius:22px;padding:4px 4px 4px 14px;background:var(--bg)}
 .chat-in:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
-.chat-in textarea{flex:1;min-width:0;border:0;background:none;resize:none;font:inherit;font-size:1rem;line-height:1.5;color:var(--ink);padding:9px 0;max-height:132px;outline:none}
+.chat-in textarea{flex:1;min-width:0;width:auto;min-height:0;height:42px;border-radius:0;border:0;background:none;resize:none;font:inherit;font-size:1rem;line-height:1.5;color:var(--ink);padding:9px 0;max-height:132px;outline:none}
 .chat-mic{color:var(--muted)}
 .chat-mic:hover{background:var(--brand-l);color:var(--link)}
 .chat-mic.on{background:var(--bad-l);color:var(--bad-t);animation:pulse 1.2s infinite}
@@ -911,3 +911,4 @@ html.dark .js-theme svg{fill:none}
 }
 @media (min-width:761px) and (max-width:980px){.chatfab{right:18px;bottom:18px}.chat{right:18px;bottom:18px}}
 @media (prefers-reduced-motion:reduce){.chat,.chatfab{transition:none}.dots i,.chat-mic.on{animation:none}}
+.chat-in textarea:focus{box-shadow:none}
