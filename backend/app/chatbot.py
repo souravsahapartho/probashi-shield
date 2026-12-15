@@ -170,6 +170,36 @@ class Chunk:
     en: str
     words: set = field(default_factory=set)
     iso: str = ""
+    kind: str = ""
+    rank: int = 9
+    short_bn: str = ""
+    short_en: str = ""
+    page: bool = False
+
+
+RANK = {"emb": 0, "hc": 0, "visa": 1, "dhc": 1, "cg": 1, "ahc": 2, "con": 2, "pm": 3}
+
+
+def place(name: str, city: str, country_name: str) -> str:
+    bits = [name] + [b for b in (city, country_name) if b and b not in name]
+    return ", ".join(bits)
+
+
+def short(name: str, phones: str, emergency: str, web: str, lang: str) -> str:
+    bits = []
+    if phones:
+        bits.append(("ফোন " if lang == "bn" else "phone ") + phones)
+    if emergency:
+        bits.append(("জরুরি " if lang == "bn" else "emergency ") + emergency)
+    if web:
+        bits.append(web)
+    if not bits:
+        bits.append(
+            "যোগাযোগের তথ্য যাচাই হয়নি, প্রবাসবন্ধু কল সেন্টারে জেনে নিন"
+            if lang == "bn"
+            else "contact details not checked yet"
+        )
+    return f"**{name}**: " + ", ".join(bits)
 
 
 def stems(w: str) -> list:
@@ -281,11 +311,31 @@ def site_chunks() -> list[Chunk]:
             bn.append(b)
             en.append(e)
             if sum(len(x) for x in bn) > 700:
-                out.append(Chunk(f"{title_bn} / {title_en}", url, " ".join(bn), " ".join(en)))
+                out.append(Chunk(f"{title_bn} / {title_en}", url, "\n".join(bn), "\n".join(en), page=True))
                 bn, en = [], []
         if bn:
-            out.append(Chunk(f"{title_bn} / {title_en}", url, " ".join(bn), " ".join(en)))
+            out.append(Chunk(f"{title_bn} / {title_en}", url, "\n".join(bn), "\n".join(en), page=True))
     return out
+
+
+VOWEL = set(
+    "\u0985\u0986\u0987\u0988\u0989\u098a\u098b\u098f\u0990\u0993\u0994\u09be\u09bf\u09c0\u09c1\u09c2\u09c3\u09c7\u09c8\u09cb\u09cc"
+)
+
+
+def of(name: str) -> str:
+    return name + ("র" if name[-1:] in VOWEL else "ের")
+
+
+def at(name: str) -> str:
+    if name.endswith("া"):
+        return name + "য়"
+    return name + ("তে" if name[-1:] in VOWEL else "ে")
+
+
+def info(pairs: list[tuple[str, str]], sep: str, end: str) -> str:
+    out = [f"{k}{v}" for k, v in pairs if v]
+    return (sep.join(out) + end) if out else ""
 
 
 def data_chunks() -> list[Chunk]:
@@ -321,16 +371,42 @@ def data_chunks() -> list[Chunk]:
         abroad.setdefault(m["iso"], []).append(m)
         phones = ", ".join(m.get("phones") or [])
         mails = ", ".join(m.get("emails") or [])
-        extra_bn = f" জরুরি নম্বর {m['emergency']}।" if m.get("emergency") else ""
-        extra_en = f" Emergency number {m['emergency']}." if m.get("emergency") else ""
         web = m.get("web") or ""
         out.append(
             Chunk(
                 f"{m.get('nameBn') or m['name']} ({cbn})",
                 web or SITE + "/embassies",
-                f"{cbn}-তে বাংলাদেশের মিশন (বিপদে পড়লে, পাসপোর্ট বা কাজের সমস্যায় এখানে যোগাযোগ): {m.get('nameBn') or m['name']}, {m.get('cityBn') or m['city']}, {cbn}। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or m.get('hours') or '-'}।{extra_bn} ওয়েবসাইট: {web or '-'}।",
-                f"Bangladesh mission in {cen} (for help, passports and work problems there): {m['name']}, {m['city']}, {cen}. Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}.{extra_en} Website: {web or '-'}.",
+                f"{at(cbn)} বাংলাদেশের মিশন (বিপদে পড়লে, পাসপোর্ট বা কাজের সমস্যায় এখানে যোগাযোগ): {place(m.get('nameBn') or m['name'], m.get('cityBn') or m['city'], cbn)}। "
+                + info(
+                    [
+                        ("ঠিকানা: ", m.get("address")),
+                        ("ফোন: ", phones),
+                        ("জরুরি নম্বর: ", m.get("emergency")),
+                        ("ইমেইল: ", mails),
+                        ("সময়: ", m.get("hoursBn") or m.get("hours")),
+                    ],
+                    "। ",
+                    "। ",
+                )
+                + (f"ওয়েবসাইট: {web}" if web else ""),
+                f"Bangladesh mission in {cen} (for help, passports and work problems there): {place(m['name'], m['city'], cen)}. "
+                + info(
+                    [
+                        ("Address: ", m.get("address")),
+                        ("Phone: ", phones),
+                        ("Emergency number: ", m.get("emergency")),
+                        ("Email: ", mails),
+                        ("Hours: ", m.get("hours")),
+                    ],
+                    ". ",
+                    ". ",
+                )
+                + (f"Website: {web}" if web else ""),
                 iso=m["iso"],
+                kind="abroad",
+                rank=RANK.get(m.get("type"), 2),
+                short_bn=short(m.get("nameBn") or m["name"], phones, m.get("emergency") or "", web, "bn"),
+                short_en=short(m["name"], phones, m.get("emergency") or "", web, "en"),
             )
         )
     for m in emb.get("inbd", []):
@@ -342,9 +418,45 @@ def data_chunks() -> list[Chunk]:
             Chunk(
                 f"{m['nameBn']} (বাংলাদেশে)",
                 m.get("web") or SITE + "/embassies",
-                f"বাংলাদেশে {cbn}-এর অফিস (ভিসা ও {cbn}-এর কাগজপত্রের জন্য): {m['nameBn']}, {m['cityBn']}, বাংলাদেশ। ঠিকানা: {m.get('address') or '-'}। ফোন: {phones or '-'}। ইমেইল: {mails or '-'}। সময়: {m.get('hoursBn') or '-'}। ওয়েবসাইট: {m.get('web') or '-'}।",
-                f"{cen}'s office in Bangladesh (for {cen} visas and papers): {m['name']}, {m['city']}, Bangladesh. Address: {m.get('address') or '-'}. Phone: {phones or '-'}. Email: {mails or '-'}. Hours: {m.get('hours') or '-'}. Website: {m.get('web') or '-'}.",
+                f"বাংলাদেশে {of(cbn)} অফিস (ভিসা ও {of(cbn)} কাগজপত্রের জন্য): {place(m['nameBn'], m['cityBn'], 'বাংলাদেশ')}। "
+                + info(
+                    [
+                        ("ঠিকানা: ", m.get("address")),
+                        ("ফোন: ", phones),
+                        ("ইমেইল: ", mails),
+                        ("সময়: ", m.get("hoursBn")),
+                    ],
+                    "। ",
+                    "। ",
+                )
+                + (f"ওয়েবসাইট: {m['web']}" if m.get("web") else "")
+                + (
+                    ""
+                    if m.get("address") or phones
+                    else "ঠিকানা ও ফোন এখনো যাচাই হয়নি, প্রবাসবন্ধু কল সেন্টারে জেনে নিন।"
+                ),
+                f"{cen}'s office in Bangladesh (for {cen} visas and papers): {place(m['name'], m['city'], 'Bangladesh')}. "
+                + info(
+                    [
+                        ("Address: ", m.get("address")),
+                        ("Phone: ", phones),
+                        ("Email: ", mails),
+                        ("Hours: ", m.get("hours")),
+                    ],
+                    ". ",
+                    ". ",
+                )
+                + (f"Website: {m['web']}" if m.get("web") else "")
+                + (
+                    ""
+                    if m.get("address") or phones
+                    else "Address and phone not checked yet; ask the Probashi Bondhu call centre."
+                ),
                 iso=m["iso"],
+                kind="home",
+                rank=RANK.get(m.get("type"), 2),
+                short_bn=short(m["nameBn"], phones, "", m.get("web") or "", "bn"),
+                short_en=short(m["name"], phones, "", m.get("web") or "", "en"),
             )
         )
     cost_of = {r["country_key"].upper(): r for r in rows}
@@ -357,7 +469,7 @@ def data_chunks() -> list[Chunk]:
             h_bn = "; ".join(m["nameBn"] for m in home[iso])
             h_en = "; ".join(m["name"] for m in home[iso])
         elif iso in far:
-            h_bn = f"বাংলাদেশে অফিস নেই, {far[iso]['cityBn']}-এর দূতাবাস বাংলাদেশের কাজ দেখে"
+            h_bn = f"বাংলাদেশে অফিস নেই, {of(far[iso]['cityBn'])} দূতাবাস বাংলাদেশের কাজ দেখে"
             h_en = f"no office in Bangladesh; the embassy in {far[iso]['city']} covers Bangladesh"
         else:
             h_bn, h_en = "আমাদের তালিকায় নেই", "not in our list"
@@ -376,7 +488,7 @@ def data_chunks() -> list[Chunk]:
             Chunk(
                 f"{cbn} / {cen}",
                 SITE + "/embassies?q=" + cen.replace(" ", "+"),
-                f"{cbn} ({cen})। {cbn}-তে বাংলাদেশের মিশন: {a_bn}। বাংলাদেশে {cbn}-এর দূতাবাস/অফিস: {h_bn}। {c_bn} সব ঠিকানা ও ফোন দূতাবাস পাতায়।",
+                f"{cbn} ({cen})। {at(cbn)} বাংলাদেশের মিশন: {a_bn}। বাংলাদেশে {of(cbn)} দূতাবাস বা অফিস: {h_bn}। {c_bn} সব ঠিকানা ও ফোন দূতাবাস পাতায়।",
                 f"{cen}. Bangladesh missions in {cen}: {a_en}. {cen}'s offices in Bangladesh: {h_en}. {c_en} All addresses and phones are on the embassy page.",
                 iso=iso,
             )
@@ -487,7 +599,8 @@ def instructions(lang: str, page: str) -> str:
         "who are already there. When someone asks about a country's embassy without saying which, give both kinds, "
         "the main office of each first with its phone, and list every other office in the CONTEXT for that country by name "
         "and city. Copy phone numbers, addresses and links exactly as written in the CONTEXT. If no country is named, ask which country.\n"
-        "If the CONTEXT has no government cost limit for a country, say so plainly and point to BMET; never guess a cost.\n"
+        "Talk about cost only when the person asks about cost or money. Then, if the CONTEXT has no government cost limit "
+        "for that country, say so plainly and point to BMET; never guess a cost.\n"
         f"The person is on this page: {page or '/'}\n"
     )
 
@@ -550,16 +663,78 @@ def tidy(text: str, allowed: set[str]) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def fallback(chunks: list[Chunk], lang: str) -> str:
+def fallback(chunks: list[Chunk], lang: str, question: str = "") -> str:
     if not chunks:
         return (
             "দুঃখিত, এই প্রশ্নের উত্তর এখন দিতে পারছি না। বিএমইটির ওয়েবসাইট https://bmet.gov.bd দেখুন বা প্রবাসী হেল্পলাইনে ফোন করুন।"
             if lang == "bn"
             else "Sorry, I can't answer that right now. Please see BMET at https://bmet.gov.bd or call the migrant helpline."
         )
-    head = "এই তথ্যগুলো পেলাম:" if lang == "bn" else "Here is what I found:"
-    rows = [f"- {(c.bn if lang == 'bn' else c.en)[:280]} {c.url}" for c in chunks[:5]]
-    return head + "\n" + "\n".join(rows)
+    bn = lang == "bn"
+    offices = [c for c in chunks if c.kind]
+    hot = next((c for c in chunks if c.title.startswith("প্রবাসী হেল্পলাইন")), None)
+    page = (
+        ("সব দেশের দূতাবাসের ঠিকানা ও ফোন: " if bn else "Every embassy's address and phone: ")
+        + SITE
+        + "/embassies"
+    )
+    if offices and question and not countries_in(question) and chunks[0].kind:
+        ask = (
+            "কোন দেশের দূতাবাস বা অফিসের তথ্য চান? দেশের নাম লিখুন, যেমন সৌদি আরব, মালয়েশিয়া বা ভারত।"
+            if bn
+            else "Which country's embassy or office do you need? Please write the country name."
+        )
+        return "\n".join([ask, "", *([hot.bn if bn else hot.en] if hot else []), page])
+    asked = words(expand(question)) if question else set()
+
+    def gist(c: Chunk) -> str:
+        body = c.bn if bn else c.en
+        if not c.page:
+            return body + ("" if c.url in body else f" {c.url}")
+        lines = [x.strip() for x in body.split("\n") if len(x.strip()) > 25 and x.strip()[-1] in "।.?!"]
+        best = sorted(lines, key=lambda x: -len(words(x) & asked))
+        pick = [x for x in best[:2] if words(x) & asked] or lines[:1]
+        return " ".join(pick) + f" {c.url}"
+
+    if not offices or not chunks[0].kind:
+        seen, rows = set(), []
+        for c in chunks:
+            if c.kind or (c.page and c.url in seen):
+                continue
+            seen.add(c.url)
+            text = gist(c).strip()
+            if text and text != c.url:
+                rows.append(f"- {text}")
+            if len(rows) == 4:
+                break
+        tail = "\n\n" + page if offices else ""
+        return ("এই তথ্যগুলো পেলাম:" if bn else "Here is what I found:") + "\n" + "\n".join(rows) + tail
+    lines = []
+    order = []
+    for c in offices:
+        if (c.kind, c.iso) not in order:
+            order.append((c.kind, c.iso))
+    for kind, iso in order[:3]:
+        cbn, cen = country(iso)
+        if kind == "abroad":
+            lines.append(
+                f"{at(cbn)} বাংলাদেশের মিশন (বিপদে পড়লে, পাসপোর্ট বা কাজের সমস্যায়):"
+                if bn
+                else f"Bangladesh missions in {cen} (for trouble, passports and work problems):"
+            )
+        else:
+            lines.append(
+                f"বাংলাদেশে {of(cbn)} অফিস (ভিসা ও কাগজপত্রের জন্য):"
+                if bn
+                else f"{cen}'s offices in Bangladesh (for visas and papers):"
+            )
+        group = sorted((c for c in offices if c.kind == kind and c.iso == iso), key=lambda c: c.rank)
+        lines += [f"- {c.short_bn if bn else c.short_en}" for c in group[:10]]
+        lines.append("")
+    if hot:
+        lines.append(hot.bn if bn else hot.en)
+    lines.append(page)
+    return "\n".join(lines).strip()
 
 
 def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask=None) -> dict:
@@ -572,7 +747,7 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
         if c.url not in [s["url"] for s in sources]:
             sources.append({"title": c.title, "url": c.url})
     if not get_settings().gemini_api_key or (ask is not None and not ask()):
-        return {"text": fallback(chunks, lang), "lang": lang, "sources": sources, "mode": "search"}
+        return {"text": fallback(chunks, lang, recent), "lang": lang, "sources": sources, "mode": "search"}
     system = instructions(lang, page) + "\nCONTEXT\n" + context_text(chunks, lang, agency)
     contents = [
         {"role": "user" if m["role"] == "user" else "model", "parts": [{"text": scrub(m["text"])}]}
@@ -587,7 +762,7 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
         if text:
             break
     if not text:
-        return {"text": fallback(chunks, lang), "lang": lang, "sources": sources, "mode": "search"}
+        return {"text": fallback(chunks, lang, recent), "lang": lang, "sources": sources, "mode": "search"}
     allowed = {SITE} | {c.url for c in chunks} | {f["url"] for f in found} | {o["url"] for o in OFFICIAL}
     for f in found[:4]:
         sources.append(f)
