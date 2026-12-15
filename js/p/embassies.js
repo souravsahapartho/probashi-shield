@@ -178,10 +178,11 @@ document.addEventListener("psready", function(){
   var pq = new URLSearchParams(location.search).get("q");
   if(pq) q.value = pq.slice(0, 60);
   chipsPaint(); allPaint();
-  list.innerHTML = '<p class="muted">' + PS.L("তালিকা লোড হচ্ছে…", "Loading the list…") + "</p>";
+  if(!list.children.length) list.innerHTML = '<p class="muted">' + PS.L("তালিকা লোড হচ্ছে…", "Loading the list…") + "</p>";
   fetch("/data/embassies.json").then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
     D = d; groups = by(); paint();
   }).catch(function(){
+    if(list.querySelector(".card.emb")){ count.textContent = ""; return; }
     list.innerHTML = '<div class="notice bad">' + PS.L("তালিকাটি লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে পাতাটি আবার খুলুন।", "The list could not load. Check your connection and open the page again.") + "</div>";
     count.textContent = "";
   });
