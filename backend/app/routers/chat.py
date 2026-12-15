@@ -83,18 +83,6 @@ def chat(body: Ask, request: Request, db: DbSession):
     return chatbot.answer(history, body.page, body.lang, agency, ask)
 
 
-@router.get("/speak")
-def speak_get(request: Request, t: str = "", lang: str = "bn", info: int = 0):
-    body = Say(text=t[:300] or "-", lang="en" if lang == "en" else "bn")
-    if info:
-        try:
-            speak(body, request)
-        except HTTPException as e:
-            return {**speech.last, "status": e.status_code}
-        return speech.last
-    return speak(body, request)
-
-
 @router.post("/speak")
 def speak(body: Say, request: Request):
     ip = client_ip(request)
