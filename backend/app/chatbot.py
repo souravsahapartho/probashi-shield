@@ -47,6 +47,99 @@ SECRET = [
     (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "[email]"),
 ]
 BN_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+JS_PAIR = re.compile(r'\["([^"\]]*[ঀ-৿][^"\]]*)",\s*"([^"\]]+)"\]')
+
+BANGLISH = {
+    "khoroch": "cost খরচ",
+    "khorch": "cost খরচ",
+    "khoros": "cost খরচ",
+    "khorc": "cost খরচ",
+    "taka": "cost টাকা",
+    "tk": "cost টাকা",
+    "dam": "cost price",
+    "koto": "cost কত",
+    "dalal": "agent দালাল",
+    "agency": "agent agency এজেন্সি",
+    "ejent": "agent এজেন্ট",
+    "license": "licence লাইসেন্স rl",
+    "lisens": "licence লাইসেন্স rl",
+    "laisens": "licence লাইসেন্স rl",
+    "asol": "real verified যাচাই",
+    "nokol": "fake scam প্রতারণা",
+    "vua": "fake scam ভুয়া",
+    "bhua": "fake scam ভুয়া",
+    "bhuya": "fake scam ভুয়া",
+    "protarona": "scam প্রতারণা",
+    "protarok": "scam প্রতারণা",
+    "thokbaz": "scam প্রতারণা",
+    "thokse": "scam প্রতারণা",
+    "thokche": "scam প্রতারণা",
+    "dhoka": "scam প্রতারণা",
+    "obhijog": "report complaint অভিযোগ",
+    "ovijog": "report complaint অভিযোগ",
+    "ovijoog": "report complaint অভিযোগ",
+    "dutabas": "embassy দূতাবাস mission",
+    "dutavas": "embassy দূতাবাস mission",
+    "dutabash": "embassy দূতাবাস mission",
+    "bipod": "trouble emergency helpline বিপদ",
+    "bipode": "trouble emergency helpline বিপদ",
+    "bipde": "trouble emergency helpline বিপদ",
+    "jhamela": "trouble emergency helpline",
+    "rosid": "receipt রসিদ vault",
+    "roshid": "receipt রসিদ vault",
+    "dhap": "step ধাপ tracker",
+    "chakri": "job চাকরি offer",
+    "chakuri": "job চাকরি offer",
+    "kaj": "job work কাজ",
+    "offer": "offer অফার scan",
+    "bisa": "visa ভিসা",
+    "bhisa": "visa ভিসা",
+    "medikel": "medical মেডিকেল",
+    "prosikkhon": "training প্রশিক্ষণ",
+    "proshikkhon": "training প্রশিক্ষণ",
+    "trening": "training প্রশিক্ষণ",
+    "bima": "insurance বিমা",
+    "rin": "loan ঋণ",
+    "lon": "loan ঋণ",
+    "sud": "interest সুদ loan",
+    "smart": "smart card স্মার্ট কার্ড",
+    "kard": "card কার্ড",
+    "pasport": "passport পাসপোর্ট",
+    "bidesh": "abroad বিদেশ",
+    "probashi": "migrant প্রবাসী",
+    "probasi": "migrant প্রবাসী",
+    "helpline": "helpline হেল্পলাইন",
+    "fon": "phone helpline",
+    "phone": "phone helpline",
+    "saudi": "saudi সৌদি",
+    "soudi": "saudi সৌদি",
+    "malaysia": "malaysia মালয়েশিয়া",
+    "malayshia": "malaysia মালয়েশিয়া",
+    "maloyesia": "malaysia মালয়েশিয়া",
+    "dubai": "uae dubai আমিরাত",
+    "kuwait": "kuwait কুয়েত",
+    "kuet": "kuwait কুয়েত",
+    "katar": "qatar কাতার",
+    "oman": "oman ওমান",
+    "singapur": "singapore সিঙ্গাপুর",
+    "jordan": "jordan জর্ডান",
+    "romania": "romania রোমানিয়া",
+    "itali": "italy ইতালি",
+    "japan": "japan জাপান",
+    "korea": "korea কোরিয়া",
+    "bahrain": "bahrain বাহরাইন",
+    "lebanon": "lebanon লেবানন",
+    "maldiv": "maldives মালদ্বীপ",
+}
+BANGLISH_WORDS = set(
+    "ami amar amra apni apnar tumi tomar kivabe kibhabe kemne kemon ki kii koto kotha kothay keno ke kar kake "
+    "jabo jete jaite jacchi jai jay jaben hobe hoy hoibo hoyeche korbo korte koro koren korben korbe lagbe lage "
+    "ache achhe nai nei na naki kintu tahole ekhon ekta ektu bhai apu vai somossa somoshsha dorkar chai chaile "
+    "bolen bolo bujhbo bujhi jani janben dite dile nite nibe pabo paoa paowa theke diye jonno sathe moto "
+    "khoroch khorch khoros taka dalal dutabas dutavas dutabash bipod bipode rosid roshid chakri chakuri bidesh probashi "
+    "probasi protarona obhijog ovijog lisens bhisa bisa medikel jabo jaoa jawa jete kon konta kono valo bhalo kharap "
+    "porle pore porchi thik kemon korechi diyechi niyeche bole boleche dey dibe dibo shudhu sudhu onek beshi kom".split()
+)
 
 
 @dataclass
@@ -60,6 +153,11 @@ class Chunk:
 
 def words(text: str) -> set:
     return {w for w in WORD.findall(text.lower().translate(BN_DIGITS)) if w not in STOP and len(w) > 1}
+
+
+def expand(text: str) -> str:
+    extra = [BANGLISH[w] for w in WORD.findall(text.lower()) if w in BANGLISH]
+    return text + (" " + " ".join(extra) if extra else "")
 
 
 def page_pairs(raw: str) -> tuple[str, str, list[tuple[str, str]]]:
@@ -85,6 +183,12 @@ def site_chunks() -> list[Chunk]:
         if not path.exists():
             continue
         title_bn, title_en, pairs = page_pairs(path.read_text(encoding="utf-8"))
+        script = ROOT / "js" / "p" / f"{name}.js"
+        if script.exists():
+            for b, e in JS_PAIR.findall(script.read_text(encoding="utf-8")):
+                b, e = html.unescape(b).strip(), html.unescape(e).strip()
+                if len(b) > 2 and "<" not in b:
+                    pairs.append((b, e))
         url = SITE + ("/" if name == "index" else f"/{name}")
         bn, en = [], []
         for b, e in pairs:
@@ -168,7 +272,7 @@ def library() -> tuple[list[Chunk], dict[str, float]]:
 
 def find(question: str, limit: int = 8) -> list[Chunk]:
     chunks, idf = library()
-    want = words(question)
+    want = words(expand(question))
     if not want:
         return []
     scored = []
@@ -189,28 +293,31 @@ def scrub(text: str) -> str:
 def language(text: str, fallback: str) -> str:
     if BANGLA.search(text):
         return "bn"
-    if re.search(r"[a-zA-Z]", text):
-        latin = text.lower()
-        if re.search(
-            r"\b(ami|amar|kivabe|kemne|ki|koto|taka|jabo|dalal|bhai|apni|keno|kothay|hobe|korbo|lagbe|ache|nai)\b",
-            latin,
-        ):
-            return "bn"
-        return "en"
+    latin = re.findall(r"[a-z]+", text.lower())
+    if latin:
+        hits = sum(1 for w in latin if w in BANGLISH_WORDS)
+        return "bn" if hits and (hits >= 2 or hits * 4 >= len(latin)) else "en"
     return fallback
 
 
 def instructions(lang: str, page: str) -> str:
     tongue = (
-        "Answer in Bangla, written only in Bangla script, even if the person wrote Bangla in English letters."
+        "Answer in Bangla, written only in Bangla script, even if the person wrote Bangla in English letters (Banglish)."
         if lang == "bn"
-        else "Answer in plain, simple English."
+        else "Answer in plain, simple English. But if the message is really Bangla written in English letters "
+        "(Banglish, for example 'saudi jete koto taka lage'), answer in Bangla, written only in Bangla script."
+    )
+    banglish = (
+        "People often write Banglish: Bangla words in English letters with loose spelling, such as 'khoroch' (cost), "
+        "'dalal' (broker), 'dutabas' (embassy), 'bipode porle' (if in trouble), 'kivabe' (how), 'lagbe' (is needed). "
+        "Read the meaning, not the spelling, and answer the real question.\n"
     )
     return (
         "You are Probashi Shield's helper. Probashi Shield is a free website that helps people from Bangladesh "
         "go abroad for work safely: check a recruiting agent's licence, compare the cost with the government limit, "
         "spot scam job offers, keep receipts, follow the migration steps, report scams and find embassy contacts.\n"
         f"{tongue}\n"
+        f"{banglish}"
         "Many readers have little schooling. Use short sentences and everyday words. Explain step by step when it helps. "
         "Be warm and respectful. Keep most answers under 120 words. Use '- ' at the start of a line for a list. "
         "You may use **bold** for one or two key words.\n"
@@ -328,6 +435,8 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
     allowed = {SITE} | {c.url for c in chunks} | {f["url"] for f in found} | {o["url"] for o in OFFICIAL}
     for f in found[:4]:
         sources.append(f)
+    if BANGLA.search(text):
+        lang = "bn"
     if lang == "bn":
         text = re.sub(r"[\u0900-\u0963\u0966-\u097f]", lambda m: chr(ord(m.group()) + 0x80), text)
     return {"text": tidy(text, allowed)[:3000], "lang": lang, "sources": sources[:6], "mode": "ai"}

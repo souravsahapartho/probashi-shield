@@ -17,7 +17,9 @@ class Settings(BaseSettings):
     signup_per_hour: int = 30
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_tts_model: str = "gemini-3.8-flash-lite-tts"
     explain_per_minute: int = 12
+    speak_per_minute: int = 12
     chat_per_minute: int = 10
 
     @property

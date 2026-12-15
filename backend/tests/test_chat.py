@@ -1,6 +1,6 @@
 import pytest
 
-from app import chatbot
+from app import chatbot, speech
 from app.config import get_settings
 from app.routers import chat
 
@@ -9,6 +9,9 @@ from app.routers import chat
 def fresh():
     chat.per_ip.clear()
     chat.overall.clear()
+    chat.voice_ip.clear()
+    chat.voice_all.clear()
+    speech._cache.clear()
     yield
 
 
@@ -108,3 +111,88 @@ def test_stray_hindi_letters_in_a_bangla_answer_become_bangla(client, monkeypatc
     )
     body = ask(client, "খরচ কত?").json()
     assert body["text"] == "খরচ যাচাই টূল দেখুন।"
+
+
+@pytest.mark.parametrize(
+    "text,lang",
+    [
+        ("saudi jete koto taka lage", "bn"),
+        ("dalal ke kivabe chinbo", "bn"),
+        ("RL 101 license thik ache?", "bn"),
+        ("How much does it cost to go to Saudi Arabia?", "en"),
+        ("Dubai?", "en"),
+    ],
+)
+def test_banglish_is_told_apart_from_english(text, lang):
+    assert chatbot.language(text, "en") == lang
+
+
+def test_banglish_words_find_the_right_pages():
+    assert any("সৌদি আরব" in c.bn for c in chatbot.find("saudi jete khoroch koto"))
+    assert any(c.url.endswith("/embassies") or "দূতাবাস" in c.title for c in chatbot.find("dutabas er number"))
+    assert any(c.url.endswith("/report") for c in chatbot.find("protarona r obhijog korbo"))
+
+
+def test_text_written_in_page_scripts_is_searchable():
+    chunks, _ = chatbot.library()
+    assert any("রহিম" in c.bn and c.url.endswith("/learn") for c in chunks)
+
+
+def test_an_english_question_with_a_bangla_answer_is_marked_bangla(client, keyed):
+    assert ask(client, "How do I check an agent licence?").json()["lang"] == "bn"
+
+
+def test_speak_needs_a_key(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "")
+    r = client.post("/api/chat/speak", json={"text": "নমস্কার", "lang": "bn"})
+    assert r.status_code == 503
+
+
+def test_speak_returns_wav_and_cleans_the_text(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
+    said = []
+    pcm = b"\x01\x00" * 4000
+
+    def fake(url, body, key, wait=40):
+        said.append(body)
+        if "interactions" in url:
+            raise ValueError("not here")
+        import base64
+
+        return {
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {
+                                "inlineData": {
+                                    "mimeType": "audio/L16;codec=pcm;rate=24000",
+                                    "data": base64.b64encode(pcm).decode(),
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+
+    monkeypatch.setattr(speech, "post", fake)
+    r = client.post("/api/chat/speak", json={"text": "- **সৌদি** খরচ দেখুন https://bmet.gov.bd", "lang": "bn"})
+    assert r.status_code == 200
+    assert r.headers["content-type"] == "audio/wav"
+    assert r.content[:4] == b"RIFF" and len(r.content) == 44 + len(pcm)
+    assert said[-1]["contents"][0]["parts"][0]["text"] == "সৌদি খরচ দেখুন"
+    count = len(said)
+    assert (
+        client.post(
+            "/api/chat/speak", json={"text": "- **সৌদি** খরচ দেখুন https://bmet.gov.bd", "lang": "bn"}
+        ).status_code
+        == 200
+    )
+    assert len(said) == count
+
+
+def test_speak_is_rate_limited(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "")
+    codes = [client.post("/api/chat/speak", json={"text": "hi", "lang": "en"}).status_code for _ in range(8)]
+    assert 429 in codes

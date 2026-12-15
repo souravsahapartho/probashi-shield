@@ -4,7 +4,8 @@
   var KEY = "ps_chat_v1";
   var log = [];
   try{ log = JSON.parse(sessionStorage.getItem(KEY) || "[]") || []; }catch(e){ log = []; }
-  var busy = false, opener = null, rec = null;
+  var busy = false, opener = null, rec = null, typing = null, player = null, clips = {}, speakId = 0;
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 
   var ICON = {
     chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
@@ -94,38 +95,110 @@
     var foot = src.length ? '<details class="msg-src"><summary>' + (m.lang === "en" ? "Sources" : "তথ্যের উৎস") + " (" + (m.lang === "en" ? src.length : PS.n(src.length)) + ")</summary><ul>" +
       src.map(function(s){ return "<li>" + link(PS.esc(s.url), PS.esc(s.title || short(s.url))) + "</li>"; }).join("") + "</ul></details>" : "";
     var tools = '<div class="msg-t"><button type="button" class="chat-say" data-i="' + i + '" aria-label="' + (m.lang === "en" ? "Read aloud" : "শুনুন") + '">' + ICON.sound + "<span>" + (m.lang === "en" ? "Listen" : "শুনুন") + "</span></button></div>";
-    return '<div class="msg bot"><div class="bub" lang="' + (m.lang === "en" ? "en" : "bn") + '">' + rich(m.text) + foot + tools + "</div></div>";
+    return '<div class="msg bot" data-m="' + i + '"><div class="bub" lang="' + (m.lang === "en" ? "en" : "bn") + '">' + rich(m.text) + foot + tools + "</div></div>";
   }
 
   function draw(){
+    if(typing){ clearTimeout(typing.t); typing = null; logEl.removeAttribute("aria-busy"); }
     var hello = '<div class="msg bot"><div class="bub"><p>' + T("আসসালামু আলাইকুম! আমি বিদেশে কাজে যাওয়ার খরচ, এজেন্ট যাচাই, কাগজপত্র, দূতাবাস আর বিপদের সময় কী করবেন, এসব নিয়ে সহজ ভাষায় সাহায্য করি।", "Hello! I help in simple words with costs of working abroad, checking agents, papers, embassies and what to do in trouble.") + "</p></div></div>";
     var chips = log.length ? "" : '<div class="chat-chips">' + CHIPS.map(function(c, i){ return '<button type="button" class="chip" data-c="' + i + '">' + PS.esc(T(c[0], c[1])) + "</button>"; }).join("") + "</div>";
     logEl.innerHTML = hello + chips + log.map(bubble).join("") + (busy ? '<div class="msg bot"><div class="bub dots" aria-label="' + T("উত্তর লেখা হচ্ছে", "Writing an answer") + '"><i></i><i></i><i></i></div></div>' : "");
     logEl.scrollTop = logEl.scrollHeight;
   }
 
+  function part(full, n){
+    var t = full.slice(0, n);
+    var cut = t.lastIndexOf("[");
+    if(cut > -1 && t.indexOf(")", cut) === -1) t = t.slice(0, cut);
+    t = t.replace(/https?:\/\/\S*$/, "");
+    if((t.match(/\*\*/g) || []).length % 2) t += "**";
+    return t;
+  }
+  function type(i){
+    var m = log[i], full = String(m.text);
+    var node = logEl.querySelector('[data-m="' + i + '"] .bub');
+    if(!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var extra = node.querySelectorAll(".msg-src,.msg-t");
+    extra.forEach(function(x){ x.hidden = true; });
+    var body = document.createElement("div"); node.insertBefore(body, node.firstChild);
+    Array.prototype.slice.call(node.children).forEach(function(x){ if(x !== body && !x.classList.contains("msg-src") && !x.classList.contains("msg-t")) x.remove(); });
+    var n = 0, step = Math.max(2, Math.ceil(full.length / 110));
+    logEl.setAttribute("aria-busy", "true");
+    typing = {};
+    (function tick(){
+      var near = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 60;
+      n = Math.min(full.length, n + step);
+      var h = rich(part(full, n));
+      if(n < full.length){ var c = '<span class="caret" aria-hidden="true"></span>'; h = /<\/(p|li)>(<\/[uo]l>)?$/.test(h) ? h.replace(/<\/(p|li)>(<\/[uo]l>)?$/, function(x){ return c + x; }) : h + c; }
+      body.innerHTML = h;
+      if(near) logEl.scrollTop = logEl.scrollHeight;
+      if(n < full.length){ typing.t = setTimeout(tick, 22); return; }
+      typing = null; logEl.removeAttribute("aria-busy");
+      body.outerHTML = rich(full);
+      extra.forEach(function(x){ x.hidden = false; });
+      if(near) logEl.scrollTop = logEl.scrollHeight;
+    })();
+  }
+
   function grow(){ ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 132) + "px"; ta.style.overflowY = ta.scrollHeight > 132 ? "auto" : "hidden"; }
 
   function stopVoice(){
+    speakId++;
+    if(player){ try{ player.pause(); }catch(e){} player = null; }
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
+    box.querySelectorAll(".chat-say.wait").forEach(function(b){ b.classList.remove("wait"); b.removeAttribute("aria-busy"); });
     box.querySelectorAll(".chat-say.on").forEach(function(b){ b.classList.remove("on"); });
     if(rec){ try{ rec.abort(); }catch(e){} rec = null; micBtn.classList.remove("on"); }
   }
 
-  function say(i, btn){
-    var m = log[i]; if(!m) return;
-    var was = btn.classList.contains("on");
-    stopVoice(); if(was) return;
-    if(!("speechSynthesis" in window)){ PS.toast(T("এই ব্রাউজারে শোনার সুবিধা নেই", "Listening is not supported in this browser")); return; }
+  function plainText(m){
+    return m.text.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/https?:\/\/\S+/g, "").replace(/^\s*[-*•]\s+/gm, "");
+  }
+  function local(m, btn){
+    if(!("speechSynthesis" in window)) return false;
     var bn = m.lang !== "en";
-    var plain = m.text.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/https?:\/\/\S+/g, "").replace(/^\s*[-*•]\s+/gm, "");
-    var u = new SpeechSynthesisUtterance(plain);
-    u.lang = bn ? "bn-BD" : "en-US";
     var v = window.speechSynthesis.getVoices().filter(function(x){ return x.lang.toLowerCase().indexOf(bn ? "bn" : "en") === 0; })[0];
-    if(v) u.voice = v; else if(bn) PS.toast(T("এই ফোনে বাংলা কণ্ঠ নেই। সেটিংসে বাংলা ভয়েস ডাউনলোড করুন।", "No Bangla voice on this device. Install one in your phone settings."));
+    if(!v) return false;
+    var u = new SpeechSynthesisUtterance(plainText(m));
+    u.lang = v.lang; u.voice = v;
     u.onend = u.onerror = function(){ btn.classList.remove("on"); };
     btn.classList.add("on");
     window.speechSynthesis.speak(u);
+    return true;
+  }
+  function play(url, btn){
+    player.src = url;
+    player.onended = player.onerror = function(){ btn.classList.remove("on"); };
+    btn.classList.add("on");
+    var p = player.play();
+    if(p && p.catch) p.catch(function(){ btn.classList.remove("on"); PS.toast(T("আবার চাপুন, শোনা যাবে।", "Tap again to listen.")); });
+  }
+  function say(i, btn){
+    var m = log[i]; if(!m) return;
+    var was = btn.classList.contains("on") || btn.classList.contains("wait");
+    stopVoice(); if(was) return;
+    var key = (m.lang === "en" ? "en:" : "bn:") + m.text;
+    player = new Audio();
+    if(clips[key]){ play(clips[key], btn); return; }
+    player.src = SILENT; var warm = player.play(); if(warm && warm.catch) warm.catch(function(){});
+    var id = speakId, me = player;
+    btn.classList.add("wait"); btn.setAttribute("aria-busy", "true");
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 45000) : 0;
+    fetch(PS.API + "/chat/speak", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text:plainText(m).slice(0, 2900), lang:m.lang === "en" ? "en" : "bn"}), signal:ctl ? ctl.signal : undefined})
+      .then(function(r){ clearTimeout(timer); if(!r.ok) throw r.status; return r.blob(); })
+      .then(function(b){
+        if(!b || b.size < 1000) throw 0;
+        clips[key] = URL.createObjectURL(b);
+        if(id !== speakId || player !== me) return;
+        btn.classList.remove("wait"); btn.removeAttribute("aria-busy");
+        play(clips[key], btn);
+      }, function(code){
+        if(id !== speakId) return;
+        btn.classList.remove("wait"); btn.removeAttribute("aria-busy");
+        player = null;
+        if(!local(m, btn)) PS.toast(code === 429 ? T("অল্প সময়ে অনেকবার চাপা হয়েছে। এক মিনিট পরে আবার শুনুন।", "Too many in a short time. Try again in a minute.") : T("এখন শোনানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।", "Can't play the voice right now. Please try again shortly."));
+      });
   }
 
   function listen(){
@@ -165,7 +238,7 @@
     ta.value = ""; grow(); sendBtn.disabled = true;
     var history = log.slice(-10).map(function(m){ return {role:m.role, text:String(m.text).slice(0, 1500)}; });
     post(history).then(function(r){
-      log.push({role:"bot", text:r.text || "", lang:r.lang === "en" ? "en" : "bn", sources:r.sources || []});
+      log.push({role:"bot", text:r.text || "", lang:r.lang === "en" ? "en" : "bn", sources:r.sources || [], fresh:true});
     }, function(code){
       var en = /[a-z]/i.test(text) && !/[ঀ-৿]/.test(text) && PS.lang === "en";
       log.push({role:"bot", lang:en ? "en" : "bn", sources:[], err:true, text:navigator.onLine === false ?
@@ -175,7 +248,10 @@
     }).then(function(){
       busy = false; sendBtn.disabled = false;
       log = log.filter(function(m, i){ return !m.err || i === log.length - 1; });
+      var last = log.length - 1, fresh = log[last] && log[last].fresh;
+      if(fresh) delete log[last].fresh;
       save(); draw();
+      if(fresh) type(last);
     });
   }
 
@@ -227,7 +303,7 @@
     if(e.key === "Enter" && !e.shiftKey && !e.isComposing && window.matchMedia("(hover:hover) and (pointer:fine)").matches){ e.preventDefault(); ask(ta.value); }
   });
   document.addEventListener("langchange", labels);
-  window.addEventListener("pagehide", stopVoice);
+  window.addEventListener("pagehide", function(){ stopVoice(); for(var k in clips) URL.revokeObjectURL(clips[k]); clips = {}; });
   document.querySelectorAll(".js-chat").forEach(function(x){ x.addEventListener("click", function(e){ e.preventDefault(); open(); }); });
 
   document.body.appendChild(fab);

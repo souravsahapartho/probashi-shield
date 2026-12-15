@@ -3,16 +3,17 @@ document.addEventListener("psready", function(){
   var next = new URLSearchParams(location.search).get("next");
   if(!next || next.charAt(0) !== "/" || next.charAt(1) === "/" || next.indexOf("/login") === 0) next = "";
   var busy = false;
-  var roles = {worker:["কর্মী", "Worker"], agency:["এজেন্সি", "Agency"], admin:["অ্যাডমিন", "Admin"], ngo:["এনজিও পর্যবেক্ষক", "NGO viewer"]};
+  var roles = {worker:["কর্মী", "Worker"], agency:["এজেন্সি", "Agency"], ngo:["এনজিও পর্যবেক্ষক", "NGO viewer"]};
   var stat = {new:["পর্যালোচনার অপেক্ষায়", "Waiting for review", "warn"], confirmed:["নিশ্চিত হয়েছে", "Confirmed", "ok"], dismissed:["প্রমাণ মেলেনি", "Not confirmed", "mute"]};
 
-  function tab(join){
+  function tab(join, quiet){
     $("tLogin").setAttribute("aria-selected", String(!join));
     $("tJoin").setAttribute("aria-selected", String(join));
     $("fLogin").hidden = join; $("fJoin").hidden = !join;
     $("lErr").textContent = ""; $("jErr").textContent = "";
-    (join ? $("jName") : $("lId")).focus();
+    if(!quiet) (join ? $("jName") : $("lId")).focus();
   }
+  if(new URLSearchParams(location.search).get("join") === "1") tab(true, true);
   $("tLogin").onclick = function(){ tab(false); };
   $("tJoin").onclick = function(){ tab(true); };
   [$("tLogin"), $("tJoin")].forEach(function(b){
@@ -107,8 +108,7 @@ document.addEventListener("psready", function(){
     $("out").hidden = on; $("in").hidden = !on;
     if(on){
       $("who").textContent = PS.user.name;
-      $("whoSub").textContent = (roles[PS.user.role] ? PS.L(roles[PS.user.role][0], roles[PS.user.role][1]) : PS.user.role) + " · " + (PS.user.phone || PS.user.email || "");
-      $("toAdmin").hidden = PS.user.role !== "admin";
+      $("whoSub").textContent = (PS.user.role === "admin" ? "" : roles[PS.user.role] ? PS.L(roles[PS.user.role][0], roles[PS.user.role][1]) + " · " : "") + (PS.user.phone || PS.user.email || "");
       reports();
       scans();
     }
