@@ -4,7 +4,7 @@ document.addEventListener("psready", function(){
   var TYPE = {
     emb: ["দূতাবাস", "Embassy"], hc: ["হাইকমিশন", "High Commission"], dhc: ["ডেপুটি হাইকমিশন", "Deputy High Commission"],
     ahc: ["সহকারী হাইকমিশন", "Assistant High Commission"], cg: ["কনস্যুলেট জেনারেল", "Consulate General"],
-    con: ["কনস্যুলেট", "Consulate"], pm: ["স্থায়ী মিশন", "Permanent Mission"]
+    con: ["কনস্যুলেট", "Consulate"], pm: ["স্থায়ী মিশন", "Permanent Mission"], visa: ["ভিসা আবেদন কেন্দ্র", "Visa application centre"]
   };
   var REG = [["", "সব অঞ্চল", "All regions"], ["me", "মধ্যপ্রাচ্য", "Middle East"], ["asia", "এশিয়া", "Asia"], ["europe", "ইউরোপ", "Europe"],
     ["africa", "আফ্রিকা", "Africa"], ["americas", "আমেরিকা", "Americas"], ["oceania", "ওশেনিয়া", "Oceania"]];
@@ -59,6 +59,9 @@ document.addEventListener("psready", function(){
         (old ? PS.L("। তথ্য পুরোনো হতে পারে, যাওয়ার আগে ফোন করে নিশ্চিত হোন", ". It may be out of date, call to confirm before you go") : "") + "</span>";
     }
     if(m.src === "mixed") return '<span class="esrc warn">' + PS.L("ফোন ও অফিসের সময় মিশনের ওয়েবসাইট থেকে, ঠিকানা পুরোনো তালিকা থেকে। যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Phone and hours from the mission's website, address from an older list. Call to confirm before you go") + "</span>";
+    if(m.src === "own") return '<span class="esrc ok">' + PS.L("অফিসের নিজস্ব ওয়েবসাইট থেকে, ১৫ ডিসেম্বর ২০২৬ দেখা", "From the office's own website, read 15 December 2026") + "</span>";
+    if(m.src === "ownerd") return '<span class="esrc ok">' + PS.L("ফোন ও ইমেইল অফিসের ওয়েবসাইট থেকে, ঠিকানা সরকারের ইআরডি তালিকা থেকে", "Phone and email from the office's website, address from the government ERD list") + "</span>";
+    if(m.src === "erd") return '<span class="esrc warn">' + PS.L("বাংলাদেশ সরকারের ইআরডি তালিকা (এপ্রিল ২০২৫)। যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Government of Bangladesh ERD list (April 2025). Call to confirm before you go") + "</span>";
     if(m.src === "mofa") return '<span class="esrc ok">' + PS.L("পররাষ্ট্র মন্ত্রণালয়ের মিশন পাতা", "Ministry of Foreign Affairs mission page") + "</span>";
     if(m.src === "old") return '<span class="esrc warn">' + PS.L("পুরোনো তালিকা (প্রায় ২০১৮), যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Older list (about 2018), call to confirm before you go") + "</span>";
     if(m.src === "labour") return '<span class="esrc">' + PS.L("শুধু শ্রম উইংয়ের তথ্য পাওয়া গেছে", "Only labour wing details were found") + "</span>";
@@ -72,6 +75,7 @@ document.addEventListener("psready", function(){
     if(m.emails) rows += line("mail", links(m.emails, "mail"), PS.L("ইমেইল", "Email"));
     if(m.hours) rows += line("clock", PS.esc(PS.lang === "bn" ? m.hoursBn : m.hours), PS.L("অফিসের সময়", "Office hours"));
     if(m.web) rows += line("web", '<a href="' + PS.esc(m.web) + '" target="_blank" rel="noopener noreferrer">' + PS.esc(m.web.replace(/^https?:\/\//, "")) + '<span class="sr">' + PS.L(" (নতুন ট্যাবে খুলবে)", " (opens in a new tab)") + "</span></a>", PS.L("ওয়েবসাইট", "Website"));
+    if(!rows && m.bd) rows = '<li class="enone">' + PS.L("এই অফিসের ঠিকানা ও ফোন আমরা এখনো যাচাই করতে পারিনি। প্রবাসবন্ধু কল সেন্টারে ফোন করে জেনে নিন।", "We could not verify this office's address and phone yet. Call the Probashi Bondhu call centre to find out.") + "</li>";
     if(!rows) rows = '<li class="enone">' + PS.L("এই মিশনের ঠিকানা ও ফোন আমরা এখনো যাচাই করতে পারিনি। পররাষ্ট্র মন্ত্রণালয়ের ওয়েবসাইটে দেখুন বা প্রবাসবন্ধু কল সেন্টারে ফোন করুন।", "We could not verify this mission's address and phone yet. Check the Ministry of Foreign Affairs website or call the Probashi Bondhu call centre.") + "</li>";
     var lab = "";
     if(m.labour){
@@ -117,13 +121,14 @@ document.addEventListener("psready", function(){
   }
   function by(){
     var m = {};
-    D.missions.forEach(function(x){ (m[x.iso] = m[x.iso] || []).push(x); });
+    D.missions.forEach(function(x){ (m[x.iso] = m[x.iso] || []).push(x); byId[x.id] = x; });
+    (D.inbd || []).forEach(function(x){ x.bd = 1; (bd[x.iso] = bd[x.iso] || []).push(x); byId[x.id] = x; });
     return m;
   }
-  var groups = null;
+  var groups = null, bd = {}, byId = {};
   function hay(iso){
     var s = [iso, cname(iso, "bn"), cname(iso, "en")];
-    (groups[iso] || []).forEach(function(m){ s.push(m.city, m.cityBn, m.name, m.nameBn); });
+    (groups[iso] || []).concat(bd[iso] || []).forEach(function(m){ s.push(m.city, m.cityBn, m.name, m.nameBn); });
     return fold(s.join(" "));
   }
   function has(h, terms){ return terms.every(function(t){ return h.indexOf(t) > -1; }); }
@@ -145,8 +150,9 @@ document.addEventListener("psready", function(){
     }).sort(function(a, b){ return cname(a, PS.lang).localeCompare(cname(b, PS.lang), PS.lang === "bn" ? "bn" : "en"); });
     var nm = 0;
     var shown = {};
-    isos.forEach(function(iso){ shown[iso] = pick(iso, terms); nm += shown[iso].length; });
-    count.textContent = isos.length ? PS.L(PS.n(isos.length) + "টি দেশ, " + PS.n(nm) + "টি মিশন", isos.length + (isos.length === 1 ? " country, " : " countries, ") + nm + (nm === 1 ? " mission" : " missions")) : PS.L("কিছু মেলেনি", "Nothing matched");
+    var no = 0;
+    isos.forEach(function(iso){ shown[iso] = pick(iso, terms); nm += shown[iso].length; no += (bd[iso] || []).length; });
+    count.textContent = isos.length ? PS.L(PS.n(isos.length) + "টি দেশ, " + PS.n(nm) + "টি মিশন" + (no ? ", বাংলাদেশে " + PS.n(no) + "টি বিদেশি অফিস" : ""), isos.length + (isos.length === 1 ? " country, " : " countries, ") + nm + (nm === 1 ? " mission" : " missions") + (no ? ", " + no + (no === 1 ? " office" : " offices") + " in Bangladesh" : "")) : PS.L("কিছু মেলেনি", "Nothing matched");
     if(!isos.length){
       list.innerHTML = '<div class="eempty"><p><b>' + PS.L("এই নামে কোনো দেশ বা শহর পাওয়া যায়নি।", "No country or city matched.") + "</b></p><p class=\"muted\">" +
         PS.L("বানান একটু বদলে দেখুন, অথবা ইংরেজিতে দেশের নাম লিখুন। যেমন: সৌদি, Malaysia, Dubai।", "Try another spelling, or type the country in Bangla. For example: Saudi, মালয়েশিয়া, Dubai.") +
@@ -163,8 +169,17 @@ document.addEventListener("psready", function(){
       }
       return '<section class="ec' + (ms.length ? "" : " none") + '" id="c-' + iso + '"><h2><span class="eflag" aria-hidden="true">' + flag(iso) + "</span><span>" + PS.esc(cname(iso, PS.lang)) + "</span>" +
         (PS.lang === "bn" ? '<small lang="en">' + PS.esc(cname(iso, "en")) + "</small>" : "") +
-        '<span class="ecount">' + (ms.length ? PS.L(PS.n(ms.length) + "টি মিশন", ms.length + (ms.length === 1 ? " mission" : " missions")) : PS.L("মিশন নেই", "No mission")) + "</span></h2>" + body + "</section>";
+        '<span class="ecount">' + (ms.length ? PS.L(PS.n(ms.length) + "টি মিশন", ms.length + (ms.length === 1 ? " mission" : " missions")) : PS.L("মিশন নেই", "No mission")) + "</span></h2>" + body + home(iso, ms.length) + "</section>";
     }).join("");
+  }
+  function home(iso, any){
+    var os = bd[iso] || [], c = cname(iso, PS.lang), f = D.inbdFrom && D.inbdFrom[iso], h, b;
+    if(!os.length && !f && !any) return "";
+    h = '<h3 class="ebdh">' + PS.L("বাংলাদেশে " + c + "-এর দূতাবাস ও অফিস", c + " offices in Bangladesh") + "</h3>";
+    if(os.length) b = '<div class="egrid">' + os.map(card).join("") + "</div>";
+    else if(f) b = '<p class="enomission">' + PS.L("বাংলাদেশে এই দেশের কোনো দূতাবাস নেই। প্রকাশ্য তালিকা অনুযায়ী " + f.cityBn + "-এর দূতাবাস বাংলাদেশের দায়িত্বে, তবে আমরা নিশ্চিত হতে পারিনি।", "This country has no embassy in Bangladesh. A public list says its embassy in " + f.city + " covers Bangladesh, but we could not confirm it.") + "</p>";
+    else b = '<p class="enomission">' + PS.L("বাংলাদেশে এই দেশের কোনো দূতাবাস বা অফিসের তথ্য আমরা খুঁজে পাইনি।", "We found no embassy or office of this country in Bangladesh.") + "</p>";
+    return '<div class="ebd">' + h + b + "</div>";
   }
   function allPaint(){
     allBtn.setAttribute("aria-pressed", String(showAll));
@@ -180,7 +195,7 @@ document.addEventListener("psready", function(){
   allBtn.addEventListener("click", function(){ showAll = !showAll; allPaint(); paint(); });
   list.addEventListener("click", function(e){
     var b = e.target.closest(".js-copy"); if(!b) return;
-    var id = +b.getAttribute("data-id"), m = D.missions.filter(function(x){ return x.id === id; })[0];
+    var m = byId[+b.getAttribute("data-id")];
     copy(text(m)).then(function(){
       b.textContent = PS.L("কপি হয়েছে", "Copied"); b.classList.add("done");
     }, function(){

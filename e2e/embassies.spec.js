@@ -4,17 +4,18 @@ import { noSideScroll, watchErrors } from "./helpers.js";
 test("lists missions and filters by country", async ({ page }) => {
   await page.goto("/embassies");
   await expect(page.locator(".card.emb").first()).toBeVisible();
-  expect(await page.locator(".card.emb").count()).toBe(80);
+  expect(await page.locator(".ec > .egrid > .card.emb").count()).toBe(80);
+  expect(await page.locator(".ebd .card.emb").count()).toBe(52);
   await page.fill("#eq", "Malaysia");
   await expect(page.locator(".ec")).toHaveCount(1);
-  await expect(page.locator("#c-MY .card.emb")).toHaveCount(1);
+  await expect(page.locator("#c-MY > .egrid > .card.emb")).toHaveCount(1);
   await expect(page.locator("#c-MY")).toContainText("8 Lorong Yap Kwan Seng");
 });
 
 test("finds a city and shows phone links", async ({ page }) => {
   await page.goto("/embassies?q=Dubai");
-  await expect(page.locator("#c-AE .card.emb")).toHaveCount(1);
-  const tel = page.locator('#c-AE a[href^="tel:"]').first();
+  await expect(page.locator("#c-AE > .egrid > .card.emb")).toHaveCount(1);
+  const tel = page.locator('#c-AE > .egrid a[href^="tel:"]').first();
   await expect(tel).toHaveAttribute("href", /^tel:\+9714/);
 });
 
@@ -62,3 +63,21 @@ for (const scheme of ["light", "dark"]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("shows each country's offices in Bangladesh", async ({ page }) => {
+  await page.goto("/embassies?q=India");
+  const home = page.locator("#c-IN .ebd");
+  await expect(home).toContainText("বাংলাদেশে");
+  await expect(home.locator(".card.emb")).toHaveCount(10);
+  await expect(home).toContainText("Jamuna Future Park");
+  await expect(home.locator('a[href="https://www.ivacbd.com"]').first()).toBeVisible();
+  await page.fill("#eq", "Saudi");
+  await expect(page.locator("#c-SA .ebd a[href^=\"tel:+880\"]").first()).toBeVisible();
+  await page.fill("#eq", "Poland");
+  await expect(page.locator("#c-PL .ebd .enomission")).toContainText("নয়াদিল্লি");
+  await page.fill("#eq", "IVAC");
+  await expect(page.locator(".ec")).toHaveCount(1);
+  const copy = page.locator("#c-IN .ebd .js-copy").first();
+  await copy.click();
+  await expect(copy).not.toHaveText("কপি করুন");
+});

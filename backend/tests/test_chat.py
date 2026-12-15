@@ -196,3 +196,9 @@ def test_speak_is_rate_limited(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "gemini_api_key", "")
     codes = [client.post("/api/chat/speak", json={"text": "hi", "lang": "en"}).status_code for _ in range(8)]
     assert 429 in codes
+
+
+def test_finds_foreign_offices_in_bangladesh():
+    hits = chatbot.find("saudi dutabas dhaka phone")
+    assert any("বাংলাদেশে" in c.title and "Gulshan" in c.en for c in hits)
+    assert any("IVAC" in c.title for c in chatbot.find("ivac dhaka"))
