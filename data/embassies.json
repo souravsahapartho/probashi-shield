@@ -1,0 +1,1885 @@
+{
+ "checked": "2026-12-15",
+ "sources": {
+  "list": {
+   "name": "Ministry of Foreign Affairs, list of Bangladesh missions abroad",
+   "url": "https://mofa.portal.gov.bd/site/page/75a30375-d502-4d19-adf6-797f4a12de46"
+  },
+  "mofa": {
+   "name": "Ministry of Foreign Affairs, mission contact pages",
+   "url": "https://mofa.portal.gov.bd"
+  },
+  "labour": {
+   "name": "Wage Earners' Welfare Board, labour wing list (updated 6 October 2025)",
+   "url": "https://wewb.portal.gov.bd/pages/static-pages/6922dd2c933eb65569e13cc0"
+  },
+  "old": {
+   "name": "Older public list of Bangladesh missions (about 2018)",
+   "url": "https://phmovement.org/wp-content/uploads/2018/10/List-of-Missions.pdf"
+  },
+  "site": {
+   "name": "The mission's own website"
+  }
+ },
+ "hotline": {
+  "local": "16135",
+  "abroad": "+8809610102030",
+  "url": "https://bangla.thedailystar.net/abroad/news-390346"
+ },
+ "regions": {
+  "BH": "me",
+  "IQ": "me",
+  "IR": "me",
+  "JO": "me",
+  "KW": "me",
+  "LB": "me",
+  "OM": "me",
+  "QA": "me",
+  "SA": "me",
+  "AE": "me",
+  "TR": "me",
+  "SY": "me",
+  "YE": "me",
+  "PS": "me",
+  "IL": "me",
+  "AF": "asia",
+  "BN": "asia",
+  "BT": "asia",
+  "CN": "asia",
+  "IN": "asia",
+  "ID": "asia",
+  "JP": "asia",
+  "KH": "asia",
+  "KR": "asia",
+  "KP": "asia",
+  "KZ": "asia",
+  "KG": "asia",
+  "LA": "asia",
+  "LK": "asia",
+  "MM": "asia",
+  "MN": "asia",
+  "MV": "asia",
+  "MY": "asia",
+  "NP": "asia",
+  "PH": "asia",
+  "PK": "asia",
+  "SG": "asia",
+  "TH": "asia",
+  "TJ": "asia",
+  "TL": "asia",
+  "TM": "asia",
+  "UZ": "asia",
+  "VN": "asia",
+  "AM": "asia",
+  "AZ": "asia",
+  "GE": "asia",
+  "CY": "asia",
+  "AL": "europe",
+  "AD": "europe",
+  "AT": "europe",
+  "BY": "europe",
+  "BE": "europe",
+  "BA": "europe",
+  "BG": "europe",
+  "HR": "europe",
+  "CZ": "europe",
+  "DK": "europe",
+  "EE": "europe",
+  "FI": "europe",
+  "FR": "europe",
+  "DE": "europe",
+  "GR": "europe",
+  "HU": "europe",
+  "IS": "europe",
+  "IE": "europe",
+  "IT": "europe",
+  "LV": "europe",
+  "LI": "europe",
+  "LT": "europe",
+  "LU": "europe",
+  "MT": "europe",
+  "MD": "europe",
+  "MC": "europe",
+  "ME": "europe",
+  "NL": "europe",
+  "MK": "europe",
+  "NO": "europe",
+  "PL": "europe",
+  "PT": "europe",
+  "RO": "europe",
+  "RU": "europe",
+  "SM": "europe",
+  "RS": "europe",
+  "SK": "europe",
+  "SI": "europe",
+  "ES": "europe",
+  "SE": "europe",
+  "CH": "europe",
+  "UA": "europe",
+  "GB": "europe",
+  "VA": "europe",
+  "DZ": "africa",
+  "AO": "africa",
+  "BJ": "africa",
+  "BW": "africa",
+  "BF": "africa",
+  "BI": "africa",
+  "CV": "africa",
+  "CM": "africa",
+  "CF": "africa",
+  "TD": "africa",
+  "KM": "africa",
+  "CG": "africa",
+  "CD": "africa",
+  "CI": "africa",
+  "DJ": "africa",
+  "EG": "africa",
+  "GQ": "africa",
+  "ER": "africa",
+  "SZ": "africa",
+  "ET": "africa",
+  "GA": "africa",
+  "GM": "africa",
+  "GH": "africa",
+  "GN": "africa",
+  "GW": "africa",
+  "KE": "africa",
+  "LS": "africa",
+  "LR": "africa",
+  "LY": "africa",
+  "MG": "africa",
+  "MW": "africa",
+  "ML": "africa",
+  "MR": "africa",
+  "MU": "africa",
+  "MA": "africa",
+  "MZ": "africa",
+  "NA": "africa",
+  "NE": "africa",
+  "NG": "africa",
+  "RW": "africa",
+  "ST": "africa",
+  "SN": "africa",
+  "SC": "africa",
+  "SL": "africa",
+  "SO": "africa",
+  "ZA": "africa",
+  "SS": "africa",
+  "SD": "africa",
+  "TZ": "africa",
+  "TG": "africa",
+  "TN": "africa",
+  "UG": "africa",
+  "ZM": "africa",
+  "ZW": "africa",
+  "AG": "americas",
+  "AR": "americas",
+  "BS": "americas",
+  "BB": "americas",
+  "BZ": "americas",
+  "BO": "americas",
+  "BR": "americas",
+  "CA": "americas",
+  "CL": "americas",
+  "CO": "americas",
+  "CR": "americas",
+  "CU": "americas",
+  "DM": "americas",
+  "DO": "americas",
+  "EC": "americas",
+  "SV": "americas",
+  "GD": "americas",
+  "GT": "americas",
+  "GY": "americas",
+  "HT": "americas",
+  "HN": "americas",
+  "JM": "americas",
+  "MX": "americas",
+  "NI": "americas",
+  "PA": "americas",
+  "PY": "americas",
+  "PE": "americas",
+  "KN": "americas",
+  "LC": "americas",
+  "VC": "americas",
+  "SR": "americas",
+  "TT": "americas",
+  "US": "americas",
+  "UY": "americas",
+  "VE": "americas",
+  "AU": "oceania",
+  "FJ": "oceania",
+  "KI": "oceania",
+  "MH": "oceania",
+  "FM": "oceania",
+  "NR": "oceania",
+  "NZ": "oceania",
+  "PW": "oceania",
+  "PG": "oceania",
+  "WS": "oceania",
+  "SB": "oceania",
+  "TO": "oceania",
+  "TV": "oceania",
+  "VU": "oceania"
+ },
+ "countries": [
+  "AF",
+  "AL",
+  "DZ",
+  "AD",
+  "AO",
+  "AG",
+  "AR",
+  "AM",
+  "AU",
+  "AT",
+  "AZ",
+  "BS",
+  "BH",
+  "BB",
+  "BY",
+  "BE",
+  "BZ",
+  "BJ",
+  "BT",
+  "BO",
+  "BA",
+  "BW",
+  "BR",
+  "BN",
+  "BG",
+  "BF",
+  "BI",
+  "CV",
+  "KH",
+  "CM",
+  "CA",
+  "CF",
+  "TD",
+  "CL",
+  "CN",
+  "CO",
+  "KM",
+  "CG",
+  "CD",
+  "CR",
+  "CI",
+  "HR",
+  "CU",
+  "CY",
+  "CZ",
+  "DK",
+  "DJ",
+  "DM",
+  "DO",
+  "EC",
+  "EG",
+  "SV",
+  "GQ",
+  "ER",
+  "EE",
+  "SZ",
+  "ET",
+  "FJ",
+  "FI",
+  "FR",
+  "GA",
+  "GM",
+  "GE",
+  "DE",
+  "GH",
+  "GR",
+  "GD",
+  "GT",
+  "GN",
+  "GW",
+  "GY",
+  "HT",
+  "HN",
+  "HU",
+  "IS",
+  "IN",
+  "ID",
+  "IR",
+  "IQ",
+  "IE",
+  "IL",
+  "IT",
+  "JM",
+  "JP",
+  "JO",
+  "KZ",
+  "KE",
+  "KI",
+  "KP",
+  "KR",
+  "KW",
+  "KG",
+  "LA",
+  "LV",
+  "LB",
+  "LS",
+  "LR",
+  "LY",
+  "LI",
+  "LT",
+  "LU",
+  "MG",
+  "MW",
+  "MY",
+  "MV",
+  "ML",
+  "MT",
+  "MH",
+  "MR",
+  "MU",
+  "MX",
+  "FM",
+  "MD",
+  "MC",
+  "MN",
+  "ME",
+  "MA",
+  "MZ",
+  "MM",
+  "NA",
+  "NR",
+  "NP",
+  "NL",
+  "NZ",
+  "NI",
+  "NE",
+  "NG",
+  "MK",
+  "NO",
+  "OM",
+  "PK",
+  "PW",
+  "PA",
+  "PG",
+  "PY",
+  "PE",
+  "PH",
+  "PL",
+  "PT",
+  "QA",
+  "RO",
+  "RU",
+  "RW",
+  "KN",
+  "LC",
+  "VC",
+  "WS",
+  "SM",
+  "ST",
+  "SA",
+  "SN",
+  "RS",
+  "SC",
+  "SL",
+  "SG",
+  "SK",
+  "SI",
+  "SB",
+  "SO",
+  "ZA",
+  "SS",
+  "ES",
+  "LK",
+  "SD",
+  "SR",
+  "SE",
+  "CH",
+  "SY",
+  "TJ",
+  "TZ",
+  "TH",
+  "TL",
+  "TG",
+  "TO",
+  "TT",
+  "TN",
+  "TR",
+  "TM",
+  "TV",
+  "UG",
+  "UA",
+  "AE",
+  "GB",
+  "US",
+  "UY",
+  "UZ",
+  "VU",
+  "VE",
+  "VN",
+  "YE",
+  "ZM",
+  "ZW",
+  "PS",
+  "VA"
+ ],
+ "missions": [
+  {
+   "id": 1,
+   "iso": "DZ",
+   "city": "Algiers",
+   "cityBn": "আলজিয়ার্স",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Algiers",
+   "nameBn": "বাংলাদেশ দূতাবাস, আলজিয়ার্স",
+   "src": "old",
+   "address": "24, Chemin Cheikh Bachir El Ibrahimi, El Biar, Algiers, Algeria",
+   "phones": [
+    "+213-21-797-400"
+   ],
+   "emails": [
+    "mission.algiers@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 2,
+   "iso": "AU",
+   "city": "Canberra",
+   "cityBn": "ক্যানবেরা",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Canberra",
+   "nameBn": "বাংলাদেশ হাইকমিশন, ক্যানবেরা",
+   "src": "old",
+   "address": "57 Culgoa Circuit, O'Malley, ACT 2606, Canberra, Australia",
+   "phones": [
+    "+61-2-6290-0511",
+    "+61-2-6290-0522",
+    "+61-2-6290-0533"
+   ],
+   "emails": [
+    "mission.canberra@mofa.gov.bd",
+    "consular.canberra@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+61-2-6290-0511"
+    ],
+    "emails": [
+     "fscanberra@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "iso": "AU",
+   "city": "Sydney",
+   "cityBn": "সিডনি",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Sydney",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, সিডনি",
+   "src": "none"
+  },
+  {
+   "id": 4,
+   "iso": "AT",
+   "city": "Vienna",
+   "cityBn": "ভিয়েনা",
+   "type": "emb",
+   "name": "Embassy and Permanent Mission of Bangladesh to the UN offices in Vienna",
+   "nameBn": "বাংলাদেশ দূতাবাস, ভিয়েনা",
+   "src": "none"
+  },
+  {
+   "id": 5,
+   "iso": "BH",
+   "city": "Manama",
+   "cityBn": "মানামা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Manama",
+   "nameBn": "বাংলাদেশ দূতাবাস, মানামা",
+   "src": "mofa",
+   "address": "Villa 71, Qufool Avenue, Salihiya 356, Manama, Bahrain",
+   "phones": [
+    "+973-1723-3925",
+    "+973-1723-3683"
+   ],
+   "emails": [
+    "mission.manama@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+973-1723-2819",
+     "+973-1723-3925"
+    ],
+    "emails": [
+     "fsmanama@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "iso": "BE",
+   "city": "Brussels",
+   "cityBn": "ব্রাসেলস",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Brussels",
+   "nameBn": "বাংলাদেশ দূতাবাস, ব্রাসেলস",
+   "src": "mofa",
+   "address": "29 Rue Jacques Jordaens, 1000 Brussels, Belgium",
+   "phones": [
+    "+32-2-640-5500",
+    "+32-2-646-5998"
+   ],
+   "emails": [
+    "mission.brussels@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 7,
+   "iso": "BT",
+   "city": "Thimphu",
+   "cityBn": "থিম্পু",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Thimphu",
+   "nameBn": "বাংলাদেশ দূতাবাস, থিম্পু",
+   "src": "none"
+  },
+  {
+   "id": 8,
+   "iso": "BR",
+   "city": "Brasilia",
+   "cityBn": "ব্রাসিলিয়া",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Brasilia",
+   "nameBn": "বাংলাদেশ দূতাবাস, ব্রাসিলিয়া",
+   "src": "old",
+   "address": "QI 22, Conjunto 1, Casa 03, Lago Sul, Brasilia DF, Brazil",
+   "phones": [
+    "+55-61-3367-3699",
+    "+55-61-3367-3988"
+   ],
+   "emails": [
+    "bdoot.brasilia@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 9,
+   "iso": "BN",
+   "city": "Bandar Seri Begawan",
+   "cityBn": "বন্দর সেরি বেগাওয়ান",
+   "type": "hc",
+   "name": "High Commission of the People's Republic of Bangladesh, Bandar Seri Begawan",
+   "nameBn": "বাংলাদেশ হাইকমিশন, বন্দর সেরি বেগাওয়ান",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+673-234-2460"
+    ],
+    "emails": [
+     "fsbrunei@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "iso": "CA",
+   "city": "Ottawa",
+   "cityBn": "অটোয়া",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Ottawa",
+   "nameBn": "বাংলাদেশ হাইকমিশন, অটোয়া",
+   "src": "old",
+   "address": "350 Sparks Street, Suite 1100, Ottawa, ON K1R 7S8, Canada",
+   "phones": [
+    "+1-613-236-0138"
+   ],
+   "emails": [
+    "mission.ottawa@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 11,
+   "iso": "CA",
+   "city": "Toronto",
+   "cityBn": "টরন্টো",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Toronto",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, টরন্টো",
+   "src": "mofa",
+   "address": "1505-2235 Sheppard Avenue East, Atria II, Toronto, ON M2J 5B5, Canada",
+   "phones": [
+    "+1-647-812-2791",
+    "+1-416-492-3171"
+   ],
+   "emails": [
+    "mission.toronto@mofa.gov.bd",
+    "consular@bdcgtoronto.ca"
+   ]
+  },
+  {
+   "id": 12,
+   "iso": "CN",
+   "city": "Beijing",
+   "cityBn": "বেইজিং",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Beijing",
+   "nameBn": "বাংলাদেশ দূতাবাস, বেইজিং",
+   "src": "none"
+  },
+  {
+   "id": 13,
+   "iso": "CN",
+   "city": "Hong Kong",
+   "cityBn": "হংকং",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Hong Kong",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, হংকং",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+852-2827-4738"
+    ],
+    "emails": [
+     "fshongkong@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "iso": "CN",
+   "city": "Kunming",
+   "cityBn": "কুনমিং",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Kunming",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, কুনমিং",
+   "src": "none"
+  },
+  {
+   "id": 15,
+   "iso": "DK",
+   "city": "Copenhagen",
+   "cityBn": "কোপেনহেগেন",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Copenhagen",
+   "nameBn": "বাংলাদেশ দূতাবাস, কোপেনহেগেন",
+   "src": "old",
+   "address": "Strandvejen 336, 2930 Klampenborg, Denmark",
+   "phones": [
+    "+45-3964-3303"
+   ],
+   "emails": [
+    "mission.copenhagen@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 16,
+   "iso": "EG",
+   "city": "Cairo",
+   "cityBn": "কায়রো",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Cairo",
+   "nameBn": "বাংলাদেশ দূতাবাস, কায়রো",
+   "src": "mofa",
+   "address": "Building 3, Street 259, New Maadi 11742, Cairo, Egypt",
+   "phones": [
+    "+20-2-2516-2808"
+   ],
+   "emails": [
+    "mission.cairo@mofa.gov.bd"
+   ],
+   "web": "https://www.bangladeshembassycairo.org",
+   "labour": {
+    "phones": [
+     "+20-2-3761-3178"
+    ],
+    "emails": [
+     "fscairo@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "iso": "ET",
+   "city": "Addis Ababa",
+   "cityBn": "আদ্দিস আবাবা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Addis Ababa",
+   "nameBn": "বাংলাদেশ দূতাবাস, আদ্দিস আবাবা",
+   "src": "old",
+   "address": "Woreda 03, Bisrate Gebriel, Nifas Silk Lafto, Addis Ababa, Ethiopia",
+   "phones": [
+    "+251-11-369-2477"
+   ],
+   "emails": [
+    "mission.addisababa@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 18,
+   "iso": "FR",
+   "city": "Paris",
+   "cityBn": "প্যারিস",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Paris",
+   "nameBn": "বাংলাদেশ দূতাবাস, প্যারিস",
+   "src": "mofa",
+   "address": "5 Boulevard Delessert, 75016 Paris, France",
+   "phones": [
+    "+33-1-4527-3862",
+    "+33-1-4651-9035"
+   ],
+   "emails": [
+    "mission.paris@mofa.gov.bd",
+    "consular@bangladoot-paris.org"
+   ]
+  },
+  {
+   "id": 19,
+   "iso": "DE",
+   "city": "Berlin",
+   "cityBn": "বার্লিন",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Berlin",
+   "nameBn": "বাংলাদেশ দূতাবাস, বার্লিন",
+   "src": "old",
+   "address": "Kaiserin-Augusta-Allee 111, 10553 Berlin, Germany",
+   "phones": [
+    "+49-30-3989-7500"
+   ],
+   "emails": [
+    "info.berlin@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 20,
+   "iso": "GR",
+   "city": "Athens",
+   "cityBn": "এথেন্স",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Athens",
+   "nameBn": "বাংলাদেশ দূতাবাস, এথেন্স",
+   "src": "old",
+   "address": "119 Marathonodromon Street, 15452 Palaio Psychiko, Athens, Greece",
+   "phones": [
+    "+30-210-672-0250",
+    "+30-210-675-2580"
+   ],
+   "emails": [
+    "mission.athens@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [],
+    "emails": [
+     "fsathens@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "iso": "IN",
+   "city": "Agartala",
+   "cityBn": "আগরতলা",
+   "type": "ahc",
+   "name": "Bangladesh Assistant High Commission, Agartala",
+   "nameBn": "বাংলাদেশ সহকারী হাইকমিশন, আগরতলা",
+   "src": "old",
+   "address": "Kunjaban, near Circuit House, Agartala, Tripura 799006, India",
+   "phones": [
+    "+91-381-232-4807"
+   ],
+   "emails": [
+    "mission.agartala@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 22,
+   "iso": "IN",
+   "city": "Guwahati",
+   "cityBn": "গুয়াহাটি",
+   "type": "ahc",
+   "name": "Assistant High Commission of Bangladesh, Guwahati",
+   "nameBn": "বাংলাদেশ সহকারী হাইকমিশন, গুয়াহাটি",
+   "src": "old",
+   "address": "109/D R.G. Baruah Road, Ganeshguri, Guwahati 781006, Assam, India",
+   "phones": [
+    "+91-361-220-0153"
+   ],
+   "emails": [
+    "guwahati@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 23,
+   "iso": "IN",
+   "city": "Chennai",
+   "cityBn": "চেন্নাই",
+   "type": "dhc",
+   "name": "Deputy High Commission for the People's Republic of Bangladesh, Chennai",
+   "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, চেন্নাই",
+   "src": "none"
+  },
+  {
+   "id": 24,
+   "iso": "IN",
+   "city": "Kolkata",
+   "cityBn": "কলকাতা",
+   "type": "dhc",
+   "name": "Deputy High Commission for the People's Republic of Bangladesh, Kolkata",
+   "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, কলকাতা",
+   "src": "old",
+   "address": "9 Bangabandhu Sheikh Mujib Sarani, Kolkata 700017, West Bengal, India",
+   "phones": [
+    "+91-33-4012-7500"
+   ],
+   "emails": [
+    "mission.kolkata@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 25,
+   "iso": "IN",
+   "city": "Mumbai",
+   "cityBn": "মুম্বাই",
+   "type": "dhc",
+   "name": "Deputy High Commission for the People's Republic of Bangladesh, Mumbai",
+   "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, মুম্বাই",
+   "src": "old",
+   "address": "Jolly Maker Bungalow No. 8, Cuffe Parade, Mumbai 400005, India",
+   "phones": [
+    "+91-22-2218-0101"
+   ],
+   "emails": [
+    "mission.mumbai@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 26,
+   "iso": "IN",
+   "city": "New Delhi",
+   "cityBn": "নয়াদিল্লি",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, New Delhi",
+   "nameBn": "বাংলাদেশ হাইকমিশন, নয়াদিল্লি",
+   "src": "old",
+   "address": "EP-39, Dr. S. Radhakrishnan Marg, Chanakyapuri, New Delhi 110021, India",
+   "phones": [
+    "+91-11-2412-1389"
+   ]
+  },
+  {
+   "id": 27,
+   "iso": "ID",
+   "city": "Jakarta",
+   "cityBn": "জাকার্তা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Jakarta",
+   "nameBn": "বাংলাদেশ দূতাবাস, জাকার্তা",
+   "src": "old",
+   "address": "Jl. Karang Asem Utara, Blok C4, Kav. 42 No. 12, Kuningan, Jakarta Selatan 12950, Indonesia",
+   "phones": [
+    "+62-21-526-2173",
+    "+62-21-2903-5787"
+   ]
+  },
+  {
+   "id": 28,
+   "iso": "IR",
+   "city": "Tehran",
+   "cityBn": "তেহরান",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Tehran",
+   "nameBn": "বাংলাদেশ দূতাবাস, তেহরান",
+   "src": "mofa",
+   "address": "House 7, 1st Alley (12 Metri Ehdasi), 64th Street, North Yousef Abad, Tehran 1436812345, Iran",
+   "phones": [
+    "+98-21-8860-1781",
+    "+98-21-8860-1416",
+    "+98-21-8860-5445"
+   ],
+   "emails": [
+    "info@bangladoot.ir"
+   ]
+  },
+  {
+   "id": 29,
+   "iso": "IQ",
+   "city": "Baghdad",
+   "cityBn": "বাগদাদ",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Baghdad",
+   "nameBn": "বাংলাদেশ দূতাবাস, বাগদাদ",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+964-780-928-8680"
+    ],
+    "emails": [
+     "counselorbaghdad@probashi.gov.bd",
+     "ssbaghdad@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "iso": "IT",
+   "city": "Milan",
+   "cityBn": "মিলান",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Milan",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, মিলান",
+   "src": "old",
+   "address": "Via Giambellino 7, 20146 Milan, Italy",
+   "phones": [
+    "+39-02-8706-8580"
+   ],
+   "emails": [
+    "mission.milan@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+39-02-8707-8545"
+    ],
+    "emails": [
+     "fsmilan@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "iso": "IT",
+   "city": "Rome",
+   "cityBn": "রোম",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Rome",
+   "nameBn": "বাংলাদেশ দূতাবাস, রোম",
+   "src": "mofa",
+   "address": "Via dell'Antartide 7, 00144 Rome, Italy",
+   "phones": [
+    "+39-06-808-3595",
+    "+39-06-808-4853"
+   ],
+   "labour": {
+    "phones": [
+     "+39-06-8069-0919"
+    ],
+    "emails": [
+     "fsrome@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "iso": "JP",
+   "city": "Tokyo",
+   "cityBn": "টোকিও",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Tokyo",
+   "nameBn": "বাংলাদেশ দূতাবাস, টোকিও",
+   "src": "old",
+   "address": "3-29 Kioicho, Chiyoda-ku, Tokyo 102-0094, Japan",
+   "phones": [
+    "+81-3-3234-5801"
+   ],
+   "labour": {
+    "phones": [
+     "+81-3-3234-5801"
+    ],
+    "emails": [
+     "fstokyo@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "iso": "JO",
+   "city": "Amman",
+   "cityBn": "আম্মান",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Amman",
+   "nameBn": "বাংলাদেশ দূতাবাস, আম্মান",
+   "src": "old",
+   "address": "Villa 7, Ibrahim Al-Ghozlani Street, Um Uthaina, Amman, Jordan",
+   "phones": [
+    "+962-6-552-9192",
+    "+962-6-552-9193"
+   ],
+   "emails": [
+    "mission.amman@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+962-6-552-9192"
+    ],
+    "emails": [
+     "fsamman@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "iso": "KE",
+   "city": "Nairobi",
+   "cityBn": "নাইরোবি",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Nairobi",
+   "nameBn": "বাংলাদেশ হাইকমিশন, নাইরোবি",
+   "src": "old",
+   "address": "Ole Odume Road, off Argwings Kodhek Road, Kilimani, Nairobi, Kenya",
+   "phones": [
+    "+254-20-387-0467"
+   ],
+   "emails": [
+    "bdhc@bdootnairobi.com"
+   ]
+  },
+  {
+   "id": 35,
+   "iso": "KR",
+   "city": "Seoul",
+   "cityBn": "সিউল",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Seoul",
+   "nameBn": "বাংলাদেশ দূতাবাস, সিউল",
+   "src": "old",
+   "address": "17 Jangmun-ro 6-gil, Yongsan-gu, Seoul 04393, Republic of Korea",
+   "phones": [
+    "+82-2-796-4056",
+    "+82-2-796-4057"
+   ],
+   "emails": [
+    "mission.seoul@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+82-2-796-9010"
+    ],
+    "emails": [
+     "fsseoul@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "iso": "KW",
+   "city": "Kuwait City",
+   "cityBn": "কুয়েত সিটি",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Kuwait",
+   "nameBn": "বাংলাদেশ দূতাবাস, কুয়েত সিটি",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+965-2491-3220"
+    ],
+    "emails": [
+     "counselorkuwit@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "iso": "LB",
+   "city": "Beirut",
+   "cityBn": "বৈরুত",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Beirut",
+   "nameBn": "বাংলাদেশ দূতাবাস, বৈরুত",
+   "src": "mofa",
+   "address": "Al Riyadh Building 3, 4th Floor, Safarat al Kuwaiti Street, Bir Hassan, Beirut, Lebanon",
+   "phones": [
+    "+961-1-842-586",
+    "+961-1-842-587"
+   ],
+   "emails": [
+    "mission.beirut@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [],
+    "emails": [
+     "fslebanon@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "iso": "LY",
+   "city": "Tripoli",
+   "cityBn": "ত্রিপোলি",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Tripoli",
+   "nameBn": "বাংলাদেশ দূতাবাস, ত্রিপোলি",
+   "src": "old",
+   "address": "Hadba El Khadra, near the Military Academy, Tripoli, Libya",
+   "phones": [
+    "+218-21-491-1198",
+    "+218-21-491-1199"
+   ],
+   "emails": [
+    "mission.tripoli@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+218-21-490-0619"
+    ],
+    "emails": [
+     "counselortripoli@probashi.gov.bd",
+     "fstripoli@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "iso": "MY",
+   "city": "Kuala Lumpur",
+   "cityBn": "কুয়ালালামপুর",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Kuala Lumpur",
+   "nameBn": "বাংলাদেশ হাইকমিশন, কুয়ালালামপুর",
+   "src": "site",
+   "address": "8 Lorong Yap Kwan Seng, Kampung Baru, 50450 Kuala Lumpur, Malaysia",
+   "web": "https://bdhckl.gov.bd",
+   "labour": {
+    "phones": [
+     "+60-3-4021-2504",
+     "+60-3-4021-2524",
+     "+60-3-4021-2525"
+    ],
+    "emails": [
+     "counselorkl@probashi.gov.bd",
+     "fskl@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 40,
+   "iso": "MU",
+   "city": "Port Louis",
+   "cityBn": "পোর্ট লুই",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Port Louis",
+   "nameBn": "বাংলাদেশ হাইকমিশন, পোর্ট লুই",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+230-212-9527"
+    ],
+    "emails": [
+     "fsportlouis@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "iso": "MX",
+   "city": "Mexico City",
+   "cityBn": "মেক্সিকো সিটি",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Mexico City",
+   "nameBn": "বাংলাদেশ দূতাবাস, মেক্সিকো সিটি",
+   "src": "old",
+   "address": "Calle Sierra Nevada 601, Lomas de Chapultepec, Miguel Hidalgo, 11000 Mexico City, Mexico",
+   "phones": [
+    "+52-55-5540-4740",
+    "+52-55-5540-4741"
+   ],
+   "emails": [
+    "mexicocity.mission@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 42,
+   "iso": "MA",
+   "city": "Rabat",
+   "cityBn": "রাবাত",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Rabat",
+   "nameBn": "বাংলাদেশ দূতাবাস, রাবাত",
+   "src": "old",
+   "address": "25 Avenue Tarik Ibn Ziad, Rabat 10010, Morocco",
+   "phones": [
+    "+212-537-766-713",
+    "+212-537-766-731"
+   ],
+   "emails": [
+    "mission.rabat@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 43,
+   "iso": "MM",
+   "city": "Sittwe",
+   "cityBn": "সিত্তে",
+   "type": "con",
+   "name": "Consulate of the People's Republic of Bangladesh, Sittwe",
+   "nameBn": "বাংলাদেশ কনস্যুলেট, সিত্তে",
+   "src": "none"
+  },
+  {
+   "id": 44,
+   "iso": "MM",
+   "city": "Yangon",
+   "cityBn": "ইয়াঙ্গুন",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Yangon",
+   "nameBn": "বাংলাদেশ দূতাবাস, ইয়াঙ্গুন",
+   "src": "none"
+  },
+  {
+   "id": 45,
+   "iso": "NP",
+   "city": "Kathmandu",
+   "cityBn": "কাঠমান্ডু",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Kathmandu",
+   "nameBn": "বাংলাদেশ দূতাবাস, কাঠমান্ডু",
+   "src": "old",
+   "address": "Basundhara, Ward 3, Chakrapath, Kathmandu, Nepal",
+   "phones": [
+    "+977-1-439-0130",
+    "+977-1-439-0131"
+   ],
+   "emails": [
+    "mission.kathmandu@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 46,
+   "iso": "NG",
+   "city": "Abuja",
+   "cityBn": "আবুজা",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Abuja",
+   "nameBn": "বাংলাদেশ হাইকমিশন, আবুজা",
+   "src": "old",
+   "address": "Plot 2609, Hassan Musa Katsina Street, Asokoro, Abuja, Nigeria",
+   "phones": [
+    "+234-907-385-9213"
+   ],
+   "emails": [
+    "mission.abuja@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 47,
+   "iso": "OM",
+   "city": "Muscat",
+   "cityBn": "মাস্কাট",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Muscat",
+   "nameBn": "বাংলাদেশ দূতাবাস, মাস্কাট",
+   "src": "mofa",
+   "address": "Building 4207, Way 3052, Shatti Al Qurum, PO Box 3959, Postal Code 112, Muscat, Oman",
+   "phones": [
+    "+968-2469-8660",
+    "+968-2469-8217",
+    "+968-2468-2550"
+   ],
+   "labour": {
+    "phones": [
+     "+968-2469-8440",
+     "+968-2469-8257"
+    ],
+    "emails": [
+     "counselormuscat@probashi.gov.bd",
+     "fsmuscat@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "iso": "PK",
+   "city": "Islamabad",
+   "cityBn": "ইসলামাবাদ",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Islamabad",
+   "nameBn": "বাংলাদেশ হাইকমিশন, ইসলামাবাদ",
+   "src": "old",
+   "address": "House 1, Street 5, Sector F-6/3, Islamabad, Pakistan",
+   "phones": [
+    "+92-51-227-9267"
+   ],
+   "emails": [
+    "mission.islamabad@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 49,
+   "iso": "PK",
+   "city": "Karachi",
+   "cityBn": "করাচি",
+   "type": "dhc",
+   "name": "Bangladesh Deputy High Commission, Karachi",
+   "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, করাচি",
+   "src": "old",
+   "address": "House 81/1, Street 30, Khayaban-e-Seher, Phase VI, DHA, Karachi, Pakistan",
+   "phones": [
+    "+92-21-3534-0029"
+   ],
+   "emails": [
+    "dhc.karachi@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 50,
+   "iso": "PL",
+   "city": "Warsaw",
+   "cityBn": "ওয়ারশ",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Warsaw",
+   "nameBn": "বাংলাদেশ দূতাবাস, ওয়ারশ",
+   "src": "none"
+  },
+  {
+   "id": 51,
+   "iso": "PT",
+   "city": "Lisbon",
+   "cityBn": "লিসবন",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Lisbon",
+   "nameBn": "বাংলাদেশ দূতাবাস, লিসবন",
+   "src": "old",
+   "address": "Rua António de Saldanha 30, 1400-021 Restelo, Lisbon, Portugal",
+   "phones": [
+    "+351-21-301-0840"
+   ],
+   "emails": [
+    "mission.lisbon@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 52,
+   "iso": "QA",
+   "city": "Doha",
+   "cityBn": "দোহা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Doha",
+   "nameBn": "বাংলাদেশ দূতাবাস, দোহা",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+974-4037-4725",
+     "+974-4467-1499"
+    ],
+    "emails": [
+     "labour.doha@mofa.gov.bd",
+     "counselordoha@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 53,
+   "iso": "TR",
+   "city": "Ankara",
+   "cityBn": "আঙ্কারা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Ankara",
+   "nameBn": "বাংলাদেশ দূতাবাস, আঙ্কারা",
+   "src": "old",
+   "address": "Birlik Mahallesi, 391. Cadde No. 16, 06610 Çankaya, Ankara, Türkiye",
+   "phones": [
+    "+90-312-495-2719",
+    "+90-312-495-2720"
+   ]
+  },
+  {
+   "id": 54,
+   "iso": "TR",
+   "city": "Istanbul",
+   "cityBn": "ইস্তাম্বুল",
+   "type": "cg",
+   "name": "Consulate General of Bangladesh, Istanbul",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, ইস্তাম্বুল",
+   "src": "old",
+   "address": "30/A Beybostanı Sokak, Beylerbeyi, Üsküdar, Istanbul, Türkiye",
+   "phones": [
+    "+90-216-318-4230"
+   ],
+   "emails": [
+    "istanbulcg.mission@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 55,
+   "iso": "RO",
+   "city": "Bucharest",
+   "cityBn": "বুখারেস্ট",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Bucharest",
+   "nameBn": "বাংলাদেশ দূতাবাস, বুখারেস্ট",
+   "src": "labour",
+   "labour": {
+    "phones": [],
+    "emails": [
+     "fsromania@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 56,
+   "iso": "RU",
+   "city": "Moscow",
+   "cityBn": "মস্কো",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Moscow",
+   "nameBn": "বাংলাদেশ দূতাবাস, মস্কো",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+7-499-246-1850"
+    ],
+    "emails": [
+     "fsmoscow@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 57,
+   "iso": "SA",
+   "city": "Jeddah",
+   "cityBn": "জেদ্দা",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Jeddah",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, জেদ্দা",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+966-12-689-6276"
+    ],
+    "emails": [
+     "counselorjeddah@probashi.gov.bd",
+     "fsjeddah@probashi.gov.bd",
+     "ssjeddah@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 58,
+   "iso": "SA",
+   "city": "Riyadh",
+   "cityBn": "রিয়াদ",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Riyadh",
+   "nameBn": "বাংলাদেশ দূতাবাস, রিয়াদ",
+   "src": "mofa",
+   "address": "88 Dareen Street, Diplomatic Quarter, Riyadh 11693, PO Box 94395, Saudi Arabia",
+   "phones": [
+    "+966-11-419-5300",
+    "+966-11-419-6665",
+    "+966-11-419-3112"
+   ],
+   "web": "https://www.bangladeshembassy.org.sa",
+   "labour": {
+    "phones": [
+     "+966-11-419-3944"
+    ],
+    "emails": [
+     "counselorriyadh@probashi.gov.bd",
+     "fsriyadh@probashi.gov.bd",
+     "ssriyadh@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 59,
+   "iso": "SG",
+   "city": "Singapore",
+   "cityBn": "সিঙ্গাপুর",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Singapore",
+   "nameBn": "বাংলাদেশ হাইকমিশন, সিঙ্গাপুর",
+   "src": "old",
+   "address": "Jit Poh Building, #04-00 and #10-00, 19 Keppel Road, Singapore 089058",
+   "phones": [
+    "+65-6255-0075"
+   ],
+   "emails": [
+    "mission.singapore@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+65-6661-0298",
+     "+65-6255-1579"
+    ],
+    "emails": [
+     "counselorsg@probashi.gov.bd",
+     "fssg@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 60,
+   "iso": "ZA",
+   "city": "Pretoria",
+   "cityBn": "প্রিটোরিয়া",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Pretoria",
+   "nameBn": "বাংলাদেশ হাইকমিশন, প্রিটোরিয়া",
+   "src": "old",
+   "address": "410 Farenden Street, Sunnyside, Pretoria 0002, South Africa",
+   "phones": [
+    "+27-12-343-2105"
+   ],
+   "emails": [
+    "mission.pretoria@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 61,
+   "iso": "ES",
+   "city": "Madrid",
+   "cityBn": "মাদ্রিদ",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Madrid",
+   "nameBn": "বাংলাদেশ দূতাবাস, মাদ্রিদ",
+   "src": "mofa",
+   "address": "Calle de Manuel Marañón 13, 28043 Madrid, Spain",
+   "phones": [
+    "+34-914-019-932",
+    "+34-914-023-085"
+   ],
+   "web": "https://www.bangladeshembassy.es",
+   "labour": {
+    "phones": [
+     "+34-914-019-932"
+    ],
+    "emails": [
+     "fsmadrid@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 62,
+   "iso": "LK",
+   "city": "Colombo",
+   "cityBn": "কলম্বো",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Colombo",
+   "nameBn": "বাংলাদেশ হাইকমিশন, কলম্বো",
+   "src": "old",
+   "address": "No. 3, Srinath R.G. Senanayake Mawatha, Colombo 07, Sri Lanka",
+   "phones": [
+    "+94-11-269-5744",
+    "+94-11-269-5748"
+   ],
+   "emails": [
+    "bdhclanka@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 63,
+   "iso": "SE",
+   "city": "Stockholm",
+   "cityBn": "স্টকহোম",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Stockholm",
+   "nameBn": "বাংলাদেশ দূতাবাস, স্টকহোম",
+   "src": "old",
+   "address": "Anderstorpsvägen 12, 1st Floor, 171 54 Solna, Sweden",
+   "phones": [
+    "+46-8-730-5850"
+   ],
+   "emails": [
+    "doot@bangladeshembassy.se"
+   ]
+  },
+  {
+   "id": 64,
+   "iso": "CH",
+   "city": "Geneva",
+   "cityBn": "জেনেভা",
+   "type": "pm",
+   "name": "Permanent Mission of Bangladesh to the UN Office and other International Organizations in Geneva",
+   "nameBn": "বাংলাদেশের স্থায়ী মিশন, জেনেভা",
+   "src": "mofa",
+   "address": "65 Rue de Lausanne, 1202 Geneva, Switzerland",
+   "phones": [
+    "+41-22-906-8020"
+   ],
+   "emails": [
+    "permanentmission.geneva@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+41-22-906-8020"
+    ],
+    "emails": [
+     "fsgeneva@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 65,
+   "iso": "TH",
+   "city": "Bangkok",
+   "cityBn": "ব্যাংকক",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Bangkok",
+   "nameBn": "বাংলাদেশ দূতাবাস, ব্যাংকক",
+   "src": "old",
+   "address": "47/8 Ekamai Soi 30, Sukhumvit 63, Klongton Nua, Wattana, Bangkok 10110, Thailand",
+   "phones": [
+    "+66-2-390-5107"
+   ],
+   "emails": [
+    "mission.bangkok@mofa.gov.bd"
+   ],
+   "labour": {
+    "phones": [
+     "+66-2-390-5064"
+    ],
+    "emails": [
+     "fsbangkok@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 66,
+   "iso": "MV",
+   "city": "Male",
+   "cityBn": "মালে",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, Male",
+   "nameBn": "বাংলাদেশ হাইকমিশন, মালে",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+960-301-1065"
+    ],
+    "emails": [
+     "fsmale@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 67,
+   "iso": "NL",
+   "city": "The Hague",
+   "cityBn": "দ্য হেগ",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, The Hague",
+   "nameBn": "বাংলাদেশ দূতাবাস, দ্য হেগ",
+   "src": "old",
+   "address": "Badhuisweg 77, 2587 CD The Hague, Netherlands",
+   "phones": [
+    "+31-70-328-3722"
+   ],
+   "emails": [
+    "mission.hague@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 68,
+   "iso": "PH",
+   "city": "Manila",
+   "cityBn": "ম্যানিলা",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Manila",
+   "nameBn": "বাংলাদেশ দূতাবাস, ম্যানিলা",
+   "src": "old",
+   "address": "2nd Floor, HERCO Center, 114 Benavidez Street, Legaspi Village, Makati City 1229, Metro Manila, Philippines",
+   "phones": [
+    "+63-2-817-5001",
+    "+63-2-817-5010"
+   ]
+  },
+  {
+   "id": 69,
+   "iso": "AE",
+   "city": "Abu Dhabi",
+   "cityBn": "আবুধাবি",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Abu Dhabi",
+   "nameBn": "বাংলাদেশ দূতাবাস, আবুধাবি",
+   "src": "labour",
+   "labour": {
+    "phones": [
+     "+971-2-446-2745",
+     "+971-2-445-2216"
+    ],
+    "emails": [
+     "counselorabudhabi@probashi.gov.bd",
+     "fsabudhabi@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 70,
+   "iso": "AE",
+   "city": "Dubai",
+   "cityBn": "দুবাই",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Dubai",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, দুবাই",
+   "src": "site",
+   "address": "Villa 36 and 145, Street 123/3, Abu Hail Road, Al Wuheida, Deira, Dubai, UAE",
+   "phones": [
+    "+971-4-238-8199",
+    "+971-50-505-5834"
+   ],
+   "emails": [
+    "mission.dubai@mofa.gov.bd"
+   ],
+   "web": "https://bcgdubai.gov.bd",
+   "labour": {
+    "phones": [
+     "+971-4-269-0764",
+     "+971-4-238-8202"
+    ],
+    "emails": [
+     "counselordubai@probashi.gov.bd",
+     "fsdubai@probashi.gov.bd"
+    ]
+   }
+  },
+  {
+   "id": 71,
+   "iso": "GB",
+   "city": "Birmingham",
+   "cityBn": "বার্মিংহাম",
+   "type": "ahc",
+   "name": "Assistant High Commission for the People's Republic of Bangladesh, Birmingham",
+   "nameBn": "বাংলাদেশ সহকারী হাইকমিশন, বার্মিংহাম",
+   "src": "old",
+   "address": "Albany House, 4th Floor, 31 Hurst Street, Birmingham B5 4BD, United Kingdom",
+   "phones": [
+    "+44-121-622-3650"
+   ],
+   "emails": [
+    "mission.birmingham@mofa.gov.bd"
+   ]
+  },
+  {
+   "id": 72,
+   "iso": "GB",
+   "city": "London",
+   "cityBn": "লন্ডন",
+   "type": "hc",
+   "name": "High Commission for the People's Republic of Bangladesh, London",
+   "nameBn": "বাংলাদেশ হাইকমিশন, লন্ডন",
+   "src": "mofa",
+   "address": "28 Queen's Gate, London SW7 5JA, United Kingdom",
+   "phones": [
+    "+44-20-7584-0081",
+    "+44-20-7581-7477"
+   ],
+   "emails": [
+    "info@bhclondon.org.uk"
+   ]
+  },
+  {
+   "id": 73,
+   "iso": "GB",
+   "city": "Manchester",
+   "cityBn": "ম্যানচেস্টার",
+   "type": "ahc",
+   "name": "Assistant High Commission for the People's Republic of Bangladesh, Manchester",
+   "nameBn": "বাংলাদেশ সহকারী হাইকমিশন, ম্যানচেস্টার",
+   "src": "old",
+   "address": "Seamark House, Edge Lane, Droylsden, Manchester M43 6BB, United Kingdom",
+   "phones": [
+    "+44-161-371-0577"
+   ]
+  },
+  {
+   "id": 74,
+   "iso": "US",
+   "city": "Los Angeles",
+   "cityBn": "লস অ্যাঞ্জেলেস",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Los Angeles",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, লস অ্যাঞ্জেলেস",
+   "src": "mofa",
+   "address": "501 S Fairfax Avenue, Los Angeles, CA 90036, USA",
+   "phones": [
+    "+1-323-932-0100",
+    "+1-323-932-0013"
+   ],
+   "web": "https://losangeles.mofa.gov.bd"
+  },
+  {
+   "id": 75,
+   "iso": "US",
+   "city": "Miami",
+   "cityBn": "মায়ামি",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, Florida",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, মায়ামি",
+   "src": "none"
+  },
+  {
+   "id": 76,
+   "iso": "US",
+   "city": "New York",
+   "cityBn": "নিউইয়র্ক",
+   "type": "cg",
+   "name": "Consulate General of the People's Republic of Bangladesh, New York",
+   "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, নিউইয়র্ক",
+   "src": "old",
+   "address": "34-18 Northern Boulevard, Long Island City, Queens, NY 11101, USA",
+   "phones": [
+    "+1-212-599-6767"
+   ],
+   "emails": [
+    "contact@bdcgny.org"
+   ]
+  },
+  {
+   "id": 77,
+   "iso": "US",
+   "city": "New York",
+   "cityBn": "নিউইয়র্ক",
+   "type": "pm",
+   "name": "Permanent Mission of Bangladesh to the United Nations, New York",
+   "nameBn": "বাংলাদেশের স্থায়ী মিশন, নিউইয়র্ক",
+   "src": "old",
+   "address": "820 Second Avenue, 4th Floor, New York, NY 10017, USA",
+   "phones": [
+    "+1-212-867-3434"
+   ],
+   "emails": [
+    "bangladesh@un.int"
+   ]
+  },
+  {
+   "id": 78,
+   "iso": "US",
+   "city": "Washington, DC",
+   "cityBn": "ওয়াশিংটন ডিসি",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Washington, DC",
+   "nameBn": "বাংলাদেশ দূতাবাস, ওয়াশিংটন ডিসি",
+   "src": "mofa",
+   "address": "3510 International Drive NW, Washington, DC 20008, USA",
+   "phones": [
+    "+1-202-244-0183"
+   ],
+   "emails": [
+    "mission.washington@mofa.gov.bd"
+   ],
+   "web": "https://www.bdembassyusa.org"
+  },
+  {
+   "id": 79,
+   "iso": "UZ",
+   "city": "Tashkent",
+   "cityBn": "তাসখন্দ",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Tashkent",
+   "nameBn": "বাংলাদেশ দূতাবাস, তাসখন্দ",
+   "src": "none"
+  },
+  {
+   "id": 80,
+   "iso": "VN",
+   "city": "Hanoi",
+   "cityBn": "হ্যানয়",
+   "type": "emb",
+   "name": "Embassy of the People's Republic of Bangladesh, Hanoi",
+   "nameBn": "বাংলাদেশ দূতাবাস, হ্যানয়",
+   "src": "old",
+   "address": "Villa D6B-05, Vuon Dao Compound, 675 Lac Long Quan, Tay Ho, Hanoi, Vietnam",
+   "phones": [
+    "+84-24-3771-6625",
+    "+84-24-3771-7829"
+   ],
+   "emails": [
+    "mission.hanoi@mofa.gov.bd"
+   ]
+  }
+ ]
+}
