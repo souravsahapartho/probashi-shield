@@ -794,3 +794,59 @@ html.dark .js-theme svg{fill:none}
 .ai-note.wait .ai-label{margin:0;animation:aiwait 1.4s ease-in-out infinite}.ai-note.wait .ai-text{display:none}
 @keyframes aiwait{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.ai-note.wait .ai-label{animation:none}}
+.elead{max-width:62ch}
+.ehot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--brand-l);border:1px solid var(--brand-m);border-left:4px solid var(--brand);border-radius:12px;padding:14px 18px;margin:0 0 18px;color:var(--info-t)}
+.ehot>div:first-child{display:flex;flex-direction:column;line-height:1.45}
+.ehot b{color:var(--head)}
+.ehotnums{display:flex;gap:10px;flex-wrap:wrap}
+.ehotnums .btn b{color:inherit;font-weight:700;margin-left:4px}
+.efilter{margin-bottom:22px}
+.efilter label{display:block;font-weight:600;margin-bottom:6px}
+.efilter input[type=search]{font-size:max(16px,1rem)}
+.efilter .chips{margin-top:12px}
+.erow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.erow p{margin:0}
+#eall{min-height:var(--tap)}
+.ec{margin:0 0 28px;scroll-margin-top:calc(var(--hh,68px) + 12px)}
+.ec h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.2rem;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ec h2 small{font-size:.82rem;font-weight:500;color:var(--muted)}
+.ec h2 .ecount{margin-left:auto;font-size:.78rem;font-weight:600;color:var(--muted);background:var(--tint);border:1px solid var(--line);border-radius:99px;padding:1px 10px}
+.eflag{font-size:1.35rem;line-height:1}
+.ec.none h2{font-size:1.05rem}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card.emb{display:flex;flex-direction:column;gap:10px;padding:18px 20px;min-width:0}
+.card.emb h3{font-size:1.02rem;margin:0;line-height:1.45;color:var(--head)}
+.etop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.etype{font-size:.76rem;font-weight:700;letter-spacing:.02em;color:var(--link-d);background:var(--brand-l);border:1px solid var(--brand-m);border-radius:99px;padding:1px 10px}
+.ecity{font-size:.82rem;color:var(--muted);font-weight:600}
+.een{margin:-6px 0 0;font-size:.8rem;color:var(--muted);line-height:1.4}
+.elines{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem;line-height:1.5}
+.elines li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.elines a{color:var(--link);overflow-wrap:anywhere;text-decoration-thickness:1px;text-underline-offset:2px}
+.elines li>span:last-child{overflow-wrap:anywhere}
+.elines .sep{margin:0 6px;color:var(--muted)}
+.ei{display:inline-flex;padding-top:2px}
+.ei svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ei .sr{position:absolute;left:-9999px}
+.elines li.enone{display:block;color:var(--muted);font-size:.88rem}
+.elab{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.elab b{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.efoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.esrc{font-size:.76rem;color:var(--muted);line-height:1.4;flex:1 1 180px}
+.esrc.ok{color:var(--ok-tt)}
+.esrc.warn{color:var(--warn-tt);background:var(--warn-l);border:1px solid var(--warn-m);border-radius:8px;padding:4px 8px}
+.efoot .btn.done{background:var(--ok-l);color:var(--ok-tt);border-color:var(--ok-m)}
+.enomission{margin:0;color:var(--muted);font-size:.92rem;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.eempty{text-align:center;padding:28px 16px;border:1px dashed var(--line-s);border-radius:var(--r);background:var(--card)}
+.eempty p{margin:0 0 8px}
+.esources{margin-top:12px}
+.esources h2{font-size:1.05rem;margin:0 0 8px}
+.esrclist{margin:8px 0 0;padding-left:18px}
+@media (max-width:760px){
+  .ehot{padding:12px 14px}
+  .ehotnums{width:100%}
+  .ehotnums .btn{flex:1 1 140px;justify-content:center}
+  .card.emb{padding:16px}
+  .ec h2 .ecount{margin-left:0}
+}
+@media (max-width:480px){.erow #eall{width:100%;justify-content:center}}
