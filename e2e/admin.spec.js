@@ -24,3 +24,9 @@ test("a worker account cannot open the review queue", async ({ page, request }) 
   await expect(page.locator("#liveLogin")).toBeVisible();
   await expect(page.locator("#appView")).toBeHidden();
 });
+
+test("opening the admin page without logging in goes to the login page first", async ({ page }) => {
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/login\?next=%2Fadmin/);
+  await expect(page.locator("footer a[href='/admin']")).toHaveCount(0);
+});

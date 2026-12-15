@@ -26,9 +26,18 @@ document.addEventListener("psready", function(){
   function agentByRl(rl){ return S.agents.filter(function(a){ return a.rl === rl; })[0]; }
 
   var live = null;
+  function notAdmin(){
+    var p = document.getElementById("liveLogin");
+    p.querySelectorAll("[data-en]").forEach(function(x){ x.removeAttribute("data-en"); });
+    p.querySelector(".ph").textContent = L("শুধু অ্যাডমিনের জন্য", "Admins only");
+    p.querySelector(".pb p").textContent = L("এই পাতাটি শুধু অ্যাডমিন দেখতে পারেন। আপনার অ্যাকাউন্টে এই অনুমতি নেই।", "Only admins can open this page. Your account doesn't have this access.");
+    var b = p.querySelector(".btn"); b.href = "/"; b.textContent = L("হোম পেজে ফিরুন", "Back to home");
+  }
   function gate(){
     if(live){
-      var admin = PS.user && PS.user.role === "admin";
+      if(!PS.user){ location.replace("/login?next=" + encodeURIComponent("/admin" + location.hash)); return; }
+      var admin = PS.user.role === "admin";
+      if(!admin) notAdmin();
       login.style.display = admin ? "none" : "";
       app.style.display = admin ? "" : "none";
       if(admin) live();
