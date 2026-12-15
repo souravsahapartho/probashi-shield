@@ -124,7 +124,9 @@ document.addEventListener("psready", function(){
   $("impBtn").onclick = function(){ fail(""); $("imp").value = ""; $("imp").click(); };
   $("imp").addEventListener("change", function(){
     var file = this.files && this.files[0];
+    this.value = "";
     if(!file) return;
+    fail("");
     if(file.size > MAXB){ fail(PS.L("ফাইলটি অনেক বড়। প্রবাসী শিল্ড থেকে নামানো ব্যাকআপ ফাইলটি দিন।", "The file is too large. Choose a backup downloaded from Probashi Shield.")); return; }
     var fr = new FileReader();
     fr.onerror = function(){ fail(PS.L("ফাইলটি পড়া গেল না।", "Could not read the file.")); };
