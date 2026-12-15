@@ -27,7 +27,8 @@ Migrant workers in Bangladesh often borrow or sell land to pay recruiting agents
 - **Receipt book:** record every payment (bKash, Nagad, Rocket, bank or cash) with a receipt photo, then export a PDF or share it.
 - **Report a scam:** describe what happened and attach proof for the admin review queue.
 - **Learn:** short guides, a glossary and FAQ, with Bangla voice listen buttons for people who find reading hard.
-- **Admin panel (demo):** review reports and manage agent entries.
+- **Helper chat:** ask in Bangla, English or Bangla written in English letters and get a short, simple answer drawn from this site's pages, our data and official sources, with the sources listed. It has voice typing and a listen button.
+- **Admin panel:** review reports and manage agent entries. It is not linked from the public pages; `/admin` asks for an admin login first.
 
 ## How it makes money
 
@@ -137,11 +138,11 @@ The p50 and p95 times include waiting in the queue behind 19 other requests. Lig
 | `/pricing` | Plans for agencies and partners |
 | `/ngo` | NGO dashboard with CSV download and partner keys |
 | `/impact` | Live totals, small numbers hidden |
-| `/admin` | Admin panel (demo sign-in shown on the page) |
+| `/admin` | Admin panel, opens the login page first when no admin is logged in |
 
 ## Design notes
 
-Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, light and dark mode, keyboard focus styles, a service worker for offline use, responsive layouts from phone to desktop. Fonts: Source Sans 3, Source Serif 4, Noto Sans Bengali and Noto Serif Bengali (SIL Open Font License), served from our own /fonts folder as the Bengali and Latin subsets that Google Fonts publishes.
+Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger-text mode, light and dark mode, keyboard focus styles, a service worker for offline use, responsive layouts from phone to desktop. Fonts: Source Sans 3 for English and Hind Siliguri for Bangla (both SIL Open Font License), served from our own /fonts folder as the Bengali and Latin subsets that Google Fonts publishes.
 
 ## AI tools and third-party sources used
 
@@ -151,9 +152,10 @@ Plain HTML, CSS and JavaScript. Bangla by default with an English switch, larger
 - The browser's built-in speech synthesis is the fallback when a clip cannot play. It is a standard Web API, not a model we ship.
 - OCR: tesseract.js 7.0.0 and tesseract.js-core (Apache-2.0) run Tesseract in the browser, with the `tessdata_fast` Bangla, English and Hindi models (Apache-2.0, from the tesseract-ocr project, as packaged by Ubuntu). They are served from `/vendor` and load only when someone taps "read the words" on the Scan page, so the photo never leaves the phone. Download size the first time: the engine is about 2.9 MB, and the models are 0.55 MB (Bangla), 1.98 MB (English) and 0.92 MB (Hindi). Accuracy and method are in `ml/ocr/README.md`.
 - Explainer: Google Gemini API (free tier, `gemini-3.5-flash-lite` by default), called from our server with only the score and our own reason sentences, never the offer text. Its answers are labelled as AI-written on the page, checked before showing, and replaced by our written template if the key is missing or the call fails. See `AI.md`.
+- Helper chat: Google Gemini API (free tier, same model as the explainer) with Google Search grounding, called from our server (`backend/app/chatbot.py`). Before each call our server picks matching passages from our own pages and data files and a short list of official sites (`data/official-sources.json`), removes phone, passport and long account numbers from the question, and keeps only links to our site, the sources it used, or government sites. Answers are AI-written. Without a key, or when the limit is reached, it shows the matching passages instead. Voice typing uses the browser's built-in speech recognition, and the listen button uses the browser's speech synthesis.
 - Scam-risk model: our own rules and logistic regression classifier (`ml/risk`, `data/risk-model.json`), trained on 240 offers Team Dhaal wrote by hand. No outside model or API. See `AI.md`.
 - The OCR test images in `ml/ocr` and `e2e/fixtures` are drawn by our own script from short offer texts we wrote. They are not real offers and not AI-generated.
-- Fonts: Source and Noto families under the SIL Open Font License, self-hosted woff2 subsets taken from Google Fonts.
+- Fonts: Source Sans 3 (Adobe) and Hind Siliguri (Indian Type Foundry), both under the SIL Open Font License, self-hosted woff2 files taken from Google Fonts and the Fontsource npm package.
 - Open-source packages: `pg` (Postgres client) and `@electric-sql/pglite` (in-process Postgres for local runs and tests). Python: FastAPI, Uvicorn, SQLAlchemy, Alembic, pydantic-settings, psycopg, PyMySQL, and for tests and lint pytest, HTTPX and Ruff. OCR test: NumPy and Pillow. Browser tests: Playwright (a dev dependency of about 14 MB, not shipped to users).
 - Data: licensed recruiting agency list from BMET's Overseas Employment Platform (oep.gov.bd), with the import date stored on every row.
 - Embassy directory (`data/embassies.json`): the list of 80 Bangladesh missions is from the Ministry of Foreign Affairs (mofa.portal.gov.bd). Contacts come from each mission's page there, each mission's own website on the ministry portal (address, phone, emergency number, email and office hours, read on 15 December 2026, with the page's own last-updated date shown on each card), the Wage Earners' Welfare Board labour wing list (October 2025) and an older public list from about 2018, which the page marks so people call first. Each entry records its source and the file records the date it was checked. After changing the file, run `node scripts/prerender-embassies.js` so the page's plain HTML list matches it. Claude helped gather and type it up. Country names in Bangla come from the browser's built-in `Intl.DisplayNames`. The Probashi Bondhu call centre numbers are from a Daily Star report (September 2022).
