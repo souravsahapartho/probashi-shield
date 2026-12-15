@@ -138,14 +138,14 @@ document.addEventListener("psready", function(){
     });
   }
 
-  function meter(score, cls){
-    return '<div class="meter ' + cls + '" role="img" aria-label="' + PS.L("ঝুঁকির স্কোর ১০০-এর মধ্যে ", "Risk score out of 100: ") + PS.n(score) + '">' +
+  function gauge(score, cls){
+    return '<div class="gauge ' + cls + '" role="img" aria-label="' + PS.L("ঝুঁকির স্কোর ১০০-এর মধ্যে ", "Risk score out of 100: ") + PS.n(score) + '">' +
       '<svg viewBox="0 0 120 70" aria-hidden="true"><path class="track" d="M10 62a50 50 0 0 1 100 0" pathLength="100"/><path class="fill" d="M10 62a50 50 0 0 1 100 0" pathLength="100" style="stroke-dashoffset:100"/></svg>' +
       '<b class="num">' + PS.n(still ? score : 0) + '</b></div>';
   }
 
   function animate(score){
-    var m = out.querySelector(".meter"), fill = m.querySelector(".fill"), num = m.querySelector(".num");
+    var m = out.querySelector(".gauge"), fill = m.querySelector(".fill"), num = m.querySelector(".num");
     if(still){ fill.style.strokeDashoffset = String(100 - score); return; }
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ fill.style.strokeDashoffset = String(100 - score); }); });
     var t0 = null;
@@ -163,7 +163,7 @@ document.addEventListener("psready", function(){
     var bad = r.reasons.map(function(x){ return '<li>' + PS.L(x.bn, x.en) + '</li>'; }).join("");
     var good = r.good.map(function(x){ return '<li class="good">' + PS.L(x.bn, x.en) + '</li>'; }).join("");
     out.innerHTML = '<div class="panel result ' + cls + '"><div class="pb">' +
-      '<div class="result-head">' + meter(r.score, cls) + '<div><h3>' + PS.L(LEVEL[r.level][0], LEVEL[r.level][1]) + '</h3><p class="muted" style="margin:0">' + PS.L("১০০-এর মধ্যে ঝুঁকির স্কোর", "Risk score out of 100") + '</p></div></div>' +
+      '<div class="result-head">' + gauge(r.score, cls) + '<div><h3>' + PS.L(LEVEL[r.level][0], LEVEL[r.level][1]) + '</h3><p class="muted" style="margin:0">' + PS.L("১০০-এর মধ্যে ঝুঁকির স্কোর", "Risk score out of 100") + '</p></div></div>' +
       '<div class="notice ' + cls + '"><b>' + PS.L(ADVICE[r.level][0], ADVICE[r.level][1]) + '</b></div>' +
       '<div class="ai-note" id="ai" hidden aria-live="polite"><p class="ai-label small"></p><p class="ai-text"></p></div>' +
       (bad ? '<h3>' + PS.L("কেন এই স্কোর", "Why this score") + '</h3><ul class="flags">' + bad + '</ul>' : '') +

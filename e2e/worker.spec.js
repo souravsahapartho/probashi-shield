@@ -35,7 +35,7 @@ test("a sample offer check shows up in the account's history", async ({ page, re
   await useSession(page, await signUp(request));
   await page.goto("/scan-offer");
   await page.locator(".chip[data-s]").first().click();
-  await expect(page.locator("#out .meter")).toBeVisible();
+  await expect(page.locator("#out .gauge")).toBeVisible();
   await expect(page.locator(".toast", { hasText: "অ্যাকাউন্টে" })).toBeVisible();
   await page.goto("/login");
   await expect(page.locator("#scans .ritem")).toHaveCount(1);

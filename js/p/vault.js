@@ -27,7 +27,7 @@ document.addEventListener("psready", function(){
       '<div><span>' + PS.L("মোট দিয়েছেন", "Total paid") + '</span><b>' + PS.taka(total) + '</b></div>' +
       '<div><span>' + PS.L("পেমেন্ট", "Payments") + '</span><b>' + PS.n(v.length) + '</b></div>' +
       '<div class="' + (bad ? "warn" : "") + '"><span>' + PS.L("দুর্বল প্রমাণ", "Weak proof") + '</span><b>' + PS.n(bad) + '</b></div>' +
-      '<p>' + (bad ? PS.L("নগদ বা রসিদহীন পেমেন্টের প্রমাণ দুর্বল। পরের বার ব্যাংক বা বিকাশে দিন এবং রসিদের ছবি তুলে রাখুন।", "Cash or receipt-less payments are weak proof. Next time pay by bank or bKash and photograph the receipt.") : PS.L("ভালো, সব পেমেন্টের প্রমাণ আছে।", "Good, every payment has proof.")) + '</p>';
+      '<p>' + (bad ? PS.L("নগদ বা রসিদহীন পেমেন্টের প্রমাণ দুর্বল। পরের বার ব্যাংক বা বিকাশে দিন এবং রসিদের ছবি তুলে রাখুন।", "Cash or receipt-less payments are weak proof. Next time pay by bank or bKash and photograph the receipt.") : v.length ? PS.L("ভালো, সব পেমেন্টের প্রমাণ আছে।", "Good, every payment has proof.") : PS.L("প্রথম পেমেন্টটি নিচের ফর্মে লিখুন।", "Add your first payment in the form below.")) + '</p>';
     var head = '<thead><tr><th>' + PS.L("তারিখ", "Date") + '</th><th>' + PS.L("কাকে ও কিসের জন্য", "To and for") + '</th><th>' + PS.L("টাকা", "Amount") + '</th><th>' + PS.L("মাধ্যম", "Paid by") + '</th><th>' + PS.L("রসিদ", "Receipt") + '</th><th></th></tr></thead>';
     var body = v.length ? v.map(function(p, i){
       var m = M[p.method] || M.cash, w = W[p.why] || W.other;

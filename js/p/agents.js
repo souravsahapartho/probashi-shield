@@ -18,8 +18,8 @@ document.addEventListener("psready", function(){
     list.innerHTML = rows.length ? shown.map(function(a){
       return '<article class="card"><div class="result-head" style="margin-bottom:6px"><h3 style="margin:0;font-size:1.05rem">' + PS.esc(PS.agentName(a)) + '</h3></div>' +
         PS.badge(a.status) + ' <span class="small muted">' + a.rl + '</span>' +
-        '<dl class="kv" style="margin:12px 0 0;grid-template-columns:110px 1fr"><dt>' + PS.L("জেলা", "District") + '</dt><dd>' + PS.esc(PS.L(a.district, a.districtEn)) + '</dd><dt>' + PS.L("দেশ", "Countries") + '</dt><dd>' + PS.esc(a.countries.map(PS.country).join(", ")) + '</dd><dt>' + PS.L("রেটিং", "Rating") + '</dt><dd>' + a.rating + ' / 5 (' + PS.n(a.reviews) + ')</dd><dt>' + PS.L("অভিযোগ", "Complaints") + '</dt><dd>' + PS.n(a.complaints) + '</dd></dl></article>';
-    }).join("") + (shown.length < rows.length ? '<div style="grid-column:1/-1;text-align:center"><button class="btn alt" id="moreBtn" type="button">' + PS.L("সব দেখান (", "Show all (") + rows.length + ")</button></div>" : "") : '<p class="muted">' + PS.L("কোনো এজেন্ট মেলেনি।", "No agents matched.") + '</p>';
+        '<dl class="kv" style="margin:12px 0 0;grid-template-columns:110px 1fr"><dt>' + PS.L("জেলা", "District") + '</dt><dd>' + PS.esc(PS.L(a.district, a.districtEn)) + '</dd><dt>' + PS.L("দেশ", "Countries") + '</dt><dd>' + PS.esc(a.countries.map(PS.country).join(", ")) + '</dd><dt>' + PS.L("রেটিং", "Rating") + '</dt><dd>' + PS.n(a.rating) + ' / ' + PS.n(5) + ' (' + PS.n(a.reviews) + ')</dd><dt>' + PS.L("অভিযোগ", "Complaints") + '</dt><dd>' + PS.n(a.complaints) + '</dd></dl></article>';
+    }).join("") + (shown.length < rows.length ? '<div style="grid-column:1/-1;text-align:center"><button class="btn alt" id="moreBtn" type="button">' + PS.L("সব দেখান (", "Show all (") + PS.n(rows.length) + ")</button></div>" : "") : '<p class="muted">' + PS.L("কোনো এজেন্ট মেলেনি।", "No agents matched.") + '</p>';
     var mb = document.getElementById("moreBtn");
     if(mb) mb.onclick = function(){ expanded = true; paint(); };
   }

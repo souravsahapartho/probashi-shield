@@ -18,7 +18,7 @@ document.addEventListener("psready", function(){
     var w = Math.min(a / (c.cap * 2), 1) * 100;
     res.innerHTML = '<div class="notice ' + (cls || "ok") + '"><b>' + head + '</b><br>' + msg + '</div>' +
       '<div class="meter ' + cls + '" role="img" aria-label="' + head + '"><i style="width:' + w + '%"></i></div>' +
-      '<div class="row muted" style="justify-content:space-between;margin:6px 0 12px;font-size:.85rem"><span>0</span><span>' + PS.L("রেফারেন্স", "Reference") + ': ' + PS.taka(c.cap) + '</span><span>2×</span></div>' +
+      '<div class="row muted" style="justify-content:space-between;margin:6px 0 12px;font-size:.85rem"><span>' + PS.n(0) + '</span><span>' + PS.L("রেফারেন্স", "Reference") + ': ' + PS.taka(c.cap) + '</span><span>' + PS.n(2) + '×</span></div>' +
       '<dl class="kv" style="margin:0"><dt>' + PS.L("রেফারেন্স খরচ", "Reference cost") + '</dt><dd>' + PS.taka(c.cap) + '</dd>' +
       '<dt>' + PS.L("এজেন্ট চেয়েছে", "Agent asked") + '</dt><dd>' + PS.taka(a) + '</dd>' +
       '<dt>' + PS.L("পার্থক্য", "Difference") + '</dt><dd><b>' + (diff > 0 ? "+" : "") + PS.taka(diff) + '</b></dd></dl>';

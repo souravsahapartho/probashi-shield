@@ -6,10 +6,10 @@ test("a typed scam offer gets a high score with Bangla reasons", async ({ page }
   await page.goto("/scan-offer");
   await page.locator("#txt").fill("জরুরি! আজই ৫০ হাজার টাকা আমার ব্যক্তিগত নম্বরে বিকাশে পাঠান, ভিসা গ্যারান্টি।");
   await page.locator("#f button[type=submit]").click();
-  await expect(page.locator("#out .meter.bad")).toBeVisible();
+  await expect(page.locator("#out .gauge.bad")).toBeVisible();
   await expect(page.locator("#out h3").first()).toHaveText("উচ্চ ঝুঁকি");
   await expect(page.locator("#out .flags li").first()).toBeVisible();
-  await expect(page.locator("#out .meter .num")).not.toHaveText("০", { timeout: 3000 });
+  await expect(page.locator("#out .gauge .num")).not.toHaveText("০", { timeout: 3000 });
   expect(errors).toEqual([]);
 });
 
@@ -17,7 +17,7 @@ test("a fair offer scores low and shows its good signs", async ({ page }) => {
   await page.goto("/scan-offer");
   await page.locator("#txt").fill("মালয়েশিয়ার কারখানায় শ্রমিক নিয়োগ। মোট খরচ সরকার নির্ধারিত হারে, ব্যাংকের মাধ্যমে পরিশোধ।");
   await page.locator("#f button[type=submit]").click();
-  await expect(page.locator("#out .meter.ok")).toBeVisible();
+  await expect(page.locator("#out .gauge.ok")).toBeVisible();
   await expect(page.locator("#out .flags li.good")).toHaveCount(2);
 });
 
@@ -27,13 +27,13 @@ test("empty input shows nothing and huge input still works", async ({ page }) =>
   await expect(page.locator("#out")).toBeEmpty();
   await page.locator("#txt").fill("বিকাশে টাকা দিন ".repeat(3000));
   await page.locator("#f button[type=submit]").click();
-  await expect(page.locator("#out .meter")).toBeVisible();
+  await expect(page.locator("#out .gauge")).toBeVisible();
 });
 
 test("feedback is sent once, even on a double tap", async ({ page }) => {
   await page.goto("/scan-offer");
   await page.locator(".chip[data-s]").first().click();
-  await expect(page.locator("#out .meter")).toBeVisible();
+  await expect(page.locator("#out .gauge")).toBeVisible();
   const sent = [];
   page.on("request", r => { if (r.method() === "POST" && r.url().endsWith("/feedback")) sent.push(r.postDataJSON()); });
   await page.locator("[data-fb=scam]").dblclick();
