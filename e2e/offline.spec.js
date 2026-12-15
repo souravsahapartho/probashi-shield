@@ -16,7 +16,7 @@ test("guides, the tracker and the cost check open with no network after one visi
     await page.goto(path);
     await expect(page.locator("h1").first()).toBeVisible();
     await expect(page.locator("link[rel=stylesheet][href^='/css/']")).toHaveCount(1);
-    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("Noto Sans Bengali");
+    expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain("Hind Siliguri");
   }
 
   await page.goto("/pricing");
