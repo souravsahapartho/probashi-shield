@@ -837,6 +837,8 @@ html.dark .js-theme svg{fill:none}
 .esrc.warn{color:var(--warn-tt);background:var(--warn-l);border:1px solid var(--warn-m);border-radius:8px;padding:4px 8px}
 .efoot .btn.done{background:var(--ok-l);color:var(--ok-tt);border-color:var(--ok-m)}
 .enomission{margin:0;color:var(--muted);font-size:.92rem;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ebd{margin-top:16px}
+.ebdh{font-size:1rem;margin:0 0 10px;color:var(--muted);font-weight:600}
 .eempty{text-align:center;padding:28px 16px;border:1px dashed var(--line-s);border-radius:var(--r);background:var(--card)}
 .eempty p{margin:0 0 8px}
 .esources{margin-top:12px}
