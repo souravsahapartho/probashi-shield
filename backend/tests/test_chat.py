@@ -252,3 +252,42 @@ def test_country_summary_says_when_no_cost_limit():
     assert "সরকারি খরচের সীমা আমাদের তালিকায় নেই" in india.bn
     kuwait = [c for c in chatbot.find("kuwait cost") if "Cost check" in c.title][0]
     assert "None" not in kuwait.bn and "None" not in kuwait.en
+
+
+def test_office_text_has_no_empty_fields_or_broken_bangla():
+    for c in chatbot.data_chunks():
+        assert ": -" not in c.bn and ": -" not in c.en
+        assert "-এর" not in c.bn and "-তে " not in c.bn
+
+
+def test_bangla_word_forms_for_country_names():
+    assert chatbot.of("ভারত") == "ভারতের"
+    assert chatbot.of("অস্ট্রিয়া") == "অস্ট্রিয়ার"
+    assert chatbot.of("নয়াদিল্লি") == "নয়াদিল্লির"
+    assert chatbot.at("ভারত") == "ভারতে"
+    assert chatbot.at("মালয়েশিয়া") == "মালয়েশিয়ায়"
+    assert chatbot.at("ইতালি") == "ইতালিতে"
+
+
+def test_search_answer_lists_both_kinds_of_office():
+    q = "india te bipode porle kake phone korbo"
+    text = chatbot.fallback(chatbot.find(q), "bn", q)
+    assert "ভারতে বাংলাদেশের মিশন" in text
+    assert "বাংলাদেশে ভারতের অফিস" in text
+    assert "নয়াদিল্লি" in text and "+91-11-2412-1389" in text
+    assert "Jamuna" not in text or "ivacbd.com" in text
+    assert text.index("নয়াদিল্লি") < text.index("আগরতলা")
+
+
+def test_search_answer_asks_for_country_when_none_named():
+    q = "dutabas er number"
+    text = chatbot.fallback(chatbot.find(q), "bn", q)
+    assert "কোন দেশের" in text
+    assert "/embassies" in text
+
+
+def test_search_answer_for_cost_puts_cost_first():
+    q = "saudi jete koto taka lage"
+    text = chatbot.fallback(chatbot.find(q), "bn", q)
+    assert text.splitlines()[1].startswith("- সৌদি আরব যেতে সরকারি")
+    assert "হোম " not in text
