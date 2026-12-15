@@ -328,4 +328,6 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
     allowed = {SITE} | {c.url for c in chunks} | {f["url"] for f in found} | {o["url"] for o in OFFICIAL}
     for f in found[:4]:
         sources.append(f)
+    if lang == "bn":
+        text = re.sub(r"[\u0900-\u097f]", lambda m: chr(ord(m.group()) + 0x80), text)
     return {"text": tidy(text, allowed)[:3000], "lang": lang, "sources": sources[:6], "mode": "ai"}

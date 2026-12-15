@@ -95,3 +95,16 @@ def test_bad_input_is_refused(client):
     assert client.post("/api/chat", json={"messages": []}).status_code == 422
     assert ask(client, "x" * 2000).status_code == 422
     assert ask(client, "hi", page="javascript:alert(1)").status_code == 422
+
+
+def test_stray_hindi_letters_in_a_bangla_answer_become_bangla(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
+    monkeypatch.setattr(
+        chatbot,
+        "call",
+        lambda contents, system, search, wait: {
+            "candidates": [{"content": {"parts": [{"text": "খরচ যাচাই টूল দেখুন"}]}}]
+        },
+    )
+    body = ask(client, "খরচ কত?").json()
+    assert body["text"] == "খরচ যাচাই টূল দেখুন"
