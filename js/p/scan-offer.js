@@ -60,22 +60,43 @@ document.addEventListener("psready", function(){
   var LEVEL = {high:["উচ্চ ঝুঁকি", "High risk"], medium:["মাঝারি ঝুঁকি", "Medium risk"], low:["কম ঝুঁকি", "Low risk"]};
   var CLS = {high:"bad", medium:"warn", low:"ok"}, VERSION = 1;
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lastText = "", lastSample = null, lastResult = null, aiText = {}, aiAsked = {};
+  var lastText = "", lastSample = null, lastResult = null, aiText = {}, aiAsked = {}, aiWait = {};
 
   function aiBox(){
     var box = document.getElementById("ai"), lang = PS.lang === "en" ? "en" : "bn";
     if(!box || !lastResult) return;
+    var label = box.querySelector(".ai-label"), body = box.querySelector(".ai-text");
     if(aiText[lang]){
       box.hidden = false;
-      box.querySelector(".ai-label").textContent = PS.L("এআই দিয়ে লেখা সহজ ব্যাখ্যা · শুধু উপরের স্কোর আর কারণ থেকে", "Plain explanation written by AI · based only on the score and reasons above");
-      box.querySelector(".ai-text").textContent = aiText[lang];
+      box.classList.remove("wait");
+      label.textContent = PS.L("এআই দিয়ে লেখা সহজ ব্যাখ্যা · শুধু উপরের স্কোর আর কারণ থেকে", "Plain explanation written by AI · based only on the score and reasons above");
+      body.textContent = aiText[lang];
       return;
     }
+    if(aiWait[lang]){
+      box.hidden = false;
+      box.classList.add("wait");
+      label.textContent = PS.L("এআই সহজ ভাষায় ব্যাখ্যা লিখছে…", "AI is writing a plain explanation…");
+      body.textContent = "";
+      return;
+    }
+    box.hidden = true;
     if(aiAsked[lang] || !online) return;
     aiAsked[lang] = true;
+    aiWait[lang] = true;
     var r = lastResult;
+    aiBox();
     PS.api("POST", "/explain", {score:r.score, level:r.level, reasons:r.reasons.map(function(x){ return x.id; }), good:r.good.map(function(x){ return x.id; }), lang:lang})
-      .then(function(d){ if(d && d.text && r === lastResult){ aiText[lang] = d.text; aiBox(); } }, function(){});
+      .then(function(d){
+        if(r !== lastResult) return;
+        aiWait[lang] = false;
+        if(d && d.text) aiText[lang] = d.text;
+        aiBox();
+      }, function(){
+        if(r !== lastResult) return;
+        aiWait[lang] = false;
+        aiBox();
+      });
   }
 
   function keep(r, text){
@@ -106,7 +127,7 @@ document.addEventListener("psready", function(){
   function scan(text, sample){
     text = text.trim();
     if(!text){ out.innerHTML = ""; return; }
-    lastText = text; lastSample = sample || null; aiText = {}; aiAsked = {};
+    lastText = text; lastSample = sample || null; aiText = {}; aiAsked = {}; aiWait = {};
     out.innerHTML = '<div class="panel"><div class="pb"><div class="skel" style="height:120px"></div><div class="skel" style="height:18px;margin-top:14px"></div><div class="skel" style="height:18px;margin-top:8px;width:70%"></div></div></div>';
     PSRisk.load().then(function(){
       lastResult = PSRisk.check(text);

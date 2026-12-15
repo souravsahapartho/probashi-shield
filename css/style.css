@@ -791,3 +791,6 @@ table.t tr.off td{color:var(--muted)}
 html.dark .js-theme svg{fill:none}
 .ai-note{margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--tint);border:1px dashed var(--line-s)}
 .ai-note p{margin:0}.ai-note .ai-label{color:var(--muted);margin-bottom:6px;font-weight:600}
+.ai-note.wait .ai-label{margin:0;animation:aiwait 1.4s ease-in-out infinite}.ai-note.wait .ai-text{display:none}
+@keyframes aiwait{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.ai-note.wait .ai-label{animation:none}}

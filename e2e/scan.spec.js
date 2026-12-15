@@ -74,6 +74,24 @@ test("an AI explanation is shown with a clear label when the server gives one", 
   expect(errors).toEqual([]);
 });
 
+test("a short writing line shows while the AI explanation is on its way", async ({ page }) => {
+  let answer;
+  const ready = new Promise(r => { answer = r; });
+  await page.route("**/explain", async route => {
+    await ready;
+    await route.fulfill({ json: { text: "কাজের আগে টাকা চাওয়া হচ্ছে, তাই সাবধান থাকুন।", source: "gemini" } });
+  });
+  await page.goto("/scan-offer");
+  await page.locator("#txt").fill("জরুরি! আজই ৫০ হাজার টাকা আমার ব্যক্তিগত নম্বরে বিকাশে পাঠান, ভিসা গ্যারান্টি।");
+  await page.locator("#f button[type=submit]").click();
+  const box = page.locator("#ai");
+  await expect(box).toBeVisible();
+  await expect(box.locator(".ai-label")).toContainText("লিখছে");
+  answer();
+  await expect(box.locator(".ai-text")).toHaveText("কাজের আগে টাকা চাওয়া হচ্ছে, তাই সাবধান থাকুন।");
+  await expect(box).not.toHaveClass(/wait/);
+});
+
 test("without an AI answer only the written template shows", async ({ page }) => {
   await page.route("**/explain", route => route.fulfill({ status: 503, json: {} }));
   await page.goto("/scan-offer");
