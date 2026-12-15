@@ -115,9 +115,6 @@ def by_generate(text: str, model: str, key: str) -> bytes | None:
     return None
 
 
-last: dict = {}
-
-
 def speak(text: str, lang: str) -> bytes | None:
     s = get_settings()
     text = plain(text)
@@ -139,7 +136,6 @@ def speak(text: str, lang: str) -> bytes | None:
                 )
             except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError, ValueError):
                 audio = None
-            last.update(model=model, way=way.__name__, size=len(audio or b""), head=(audio or b"")[:48].hex())
             if audio and len(audio) > 1000:
                 break
         if audio and len(audio) > 1000:

@@ -53,3 +53,26 @@ test("the answer types out and the listen button asks our server for the voice",
   expect(asked.text.length).toBeGreaterThan(5);
   await expect(page.locator(".toast")).toBeVisible();
 });
+
+test("the listen button plays the voice the server sends", async ({ page }) => {
+  const errors = watchErrors(page);
+  const rate = 8000, pcm = Buffer.alloc(rate * 2 * 3);
+  const head = Buffer.alloc(44);
+  head.write("RIFF", 0); head.writeUInt32LE(36 + pcm.length, 4); head.write("WAVE", 8); head.write("fmt ", 12);
+  head.writeUInt32LE(16, 16); head.writeUInt16LE(1, 20); head.writeUInt16LE(1, 22); head.writeUInt32LE(rate, 24);
+  head.writeUInt32LE(rate * 2, 28); head.writeUInt16LE(2, 32); head.writeUInt16LE(16, 34); head.write("data", 36); head.writeUInt32LE(pcm.length, 40);
+  await page.route("**/py/chat/speak", route => route.fulfill({ status: 200, contentType: "audio/wav", body: Buffer.concat([head, pcm]) }));
+  await page.goto("/");
+  await page.locator("#chatFab").click();
+  const box = page.locator("#chatBox");
+  await box.locator("textarea").fill("dalal ke taka dibo?");
+  await box.locator(".chat-send").click();
+  const say = box.locator(".msg.bot .chat-say");
+  await expect(say).toBeVisible({ timeout: 30000 });
+  await say.click();
+  await expect(say).toHaveClass(/\bon\b/);
+  await page.waitForTimeout(800);
+  await expect(say).toHaveClass(/\bon\b/);
+  await expect(page.locator(".toast")).toHaveCount(0);
+  expect(errors.filter(e => /Content Security Policy|media/i.test(e))).toEqual([]);
+});
