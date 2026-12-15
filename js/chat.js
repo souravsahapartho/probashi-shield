@@ -191,7 +191,7 @@
   function open(){
     if(!box.hidden) return;
     opener = document.activeElement;
-    box.hidden = false; draw();
+    box.hidden = false; draw(); grow();
     document.documentElement.classList.add("chat-open");
     fab.setAttribute("aria-expanded", "true");
     requestAnimationFrame(function(){ box.classList.add("on"); });
