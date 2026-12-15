@@ -103,7 +103,7 @@
     if(cached && cached.ok && Date.now() - cached.t < 120000){ onlineP = Promise.resolve(true); return onlineP; }
     function ping(){ return PS.api("GET", "/health").then(function(h){ return !!(h && h.ok); }, function(){ return false; }); }
     onlineP = ping().then(function(ok){
-      return ok ? ok : new Promise(function(r){ setTimeout(r, 3000); }).then(ping);
+      return ok ? ok : new Promise(function(r){ setTimeout(r, 1500); }).then(ping);
     }).then(function(ok){
       try{ if(ok) sessionStorage.setItem("ps_online", JSON.stringify({ok:true, t:Date.now()})); else sessionStorage.removeItem("ps_online"); }catch(e){}
       return ok;
