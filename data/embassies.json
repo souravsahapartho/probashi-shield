@@ -18,7 +18,10 @@
    "url": "https://phmovement.org/wp-content/uploads/2018/10/List-of-Missions.pdf"
   },
   "site": {
-   "name": "The mission's own website"
+   "name": "Each mission's own website on the Ministry of Foreign Affairs portal (read 15 December 2026)"
+  },
+  "mixed": {
+   "name": "Phone and hours from the mission's own website; address from the older list"
   }
  },
  "hotline": {
@@ -427,14 +430,19 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Algiers",
    "nameBn": "বাংলাদেশ দূতাবাস, আলজিয়ার্স",
-   "src": "old",
-   "address": "24, Chemin Cheikh Bachir El Ibrahimi, El Biar, Algiers, Algeria",
+   "src": "site",
+   "updated": "2025-05-13",
+   "address": "24 Chemin Cheikh Bachir El Ibrahimi, Poirson, El Biar, Algiers, Algeria",
    "phones": [
-    "+213-21-797-400"
+    "+213 23 05 03 01"
    ],
+   "emergency": "+213 552 18 18 18",
    "emails": [
     "mission.algiers@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Sun–Thu 9:00–16:00",
+   "hoursBn": "রবি–বৃহস্পতি ৯:০০–১৬:০০",
+   "web": "https://algiers.mofa.gov.bd"
   },
   {
    "id": 2,
@@ -444,17 +452,20 @@
    "type": "hc",
    "name": "High Commission for the People's Republic of Bangladesh, Canberra",
    "nameBn": "বাংলাদেশ হাইকমিশন, ক্যানবেরা",
-   "src": "old",
+   "src": "site",
+   "updated": "2026-12-14",
    "address": "57 Culgoa Circuit, O'Malley, ACT 2606, Canberra, Australia",
    "phones": [
-    "+61-2-6290-0511",
-    "+61-2-6290-0522",
-    "+61-2-6290-0533"
+    "+61 2 6290 0511"
    ],
+   "emergency": "+61 416 285 069",
    "emails": [
     "mission.canberra@mofa.gov.bd",
     "consular.canberra@mofa.gov.bd"
    ],
+   "hours": "Mon–Fri 9:15–17:15 (break 13:30–14:00)",
+   "hoursBn": "সোম–শুক্র ৯:১৫–১৭:১৫ (বিরতি ১৩:৩০–১৪:০০)",
+   "web": "https://canberra.mofa.gov.bd",
    "labour": {
     "phones": [
      "+61-2-6290-0511"
@@ -482,7 +493,19 @@
    "type": "emb",
    "name": "Embassy and Permanent Mission of Bangladesh to the UN offices in Vienna",
    "nameBn": "বাংলাদেশ দূতাবাস, ভিয়েনা",
-   "src": "none"
+   "src": "site",
+   "updated": "2024-01-31",
+   "address": "Peter-Jordan-Straße 50, 1190 Vienna, Austria",
+   "phones": [
+    "+43 1 368 1111"
+   ],
+   "emails": [
+    "mission.vienna@mofa.gov.bd",
+    "consular.vienna@mofa.gov.bd"
+   ],
+   "hours": "Mon–Fri 9:00–17:00; consular 9:30–14:30",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০; কনস্যুলার সেবা ৯:৩০–১৪:৩০",
+   "web": "https://vienna.mofa.gov.bd"
   },
   {
    "id": 5,
@@ -537,7 +560,10 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Thimphu",
    "nameBn": "বাংলাদেশ দূতাবাস, থিম্পু",
-   "src": "none"
+   "src": "none",
+   "hours": "Mon–Fri 9:00–17:00 (lunch 13:00–14:00)",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০ (দুপুরের বিরতি ১৩:০০–১৪:০০)",
+   "web": "https://thimphu.mofa.gov.bd"
   },
   {
    "id": 8,
@@ -547,15 +573,18 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Brasilia",
    "nameBn": "বাংলাদেশ দূতাবাস, ব্রাসিলিয়া",
-   "src": "old",
-   "address": "QI 22, Conjunto 1, Casa 03, Lago Sul, Brasilia DF, Brazil",
+   "src": "site",
+   "updated": "2022-11-21",
+   "address": "SHIS QL 12, Conjunto 01, Casa 03, Lago Sul, CEP 71630-215, Brasília-DF, Brazil",
    "phones": [
-    "+55-61-3367-3699",
-    "+55-61-3367-3988"
+    "+55 61 98128 8854"
    ],
    "emails": [
-    "bdoot.brasilia@mofa.gov.bd"
-   ]
+    "embaixadabangladesh@gmail.com"
+   ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "web": "https://brasilia.mofa.gov.bd"
   },
   {
    "id": 9,
@@ -566,6 +595,11 @@
    "name": "High Commission of the People's Republic of Bangladesh, Bandar Seri Begawan",
    "nameBn": "বাংলাদেশ হাইকমিশন, বন্দর সেরি বেগাওয়ান",
    "src": "labour",
+   "updated": "2026-09-28",
+   "emails": [
+    "mission.bandarseribegawan@mofa.gov.bd"
+   ],
+   "web": "https://bandarseribegawan.mofa.gov.bd",
    "labour": {
     "phones": [
      "+673-234-2460"
@@ -590,7 +624,8 @@
    ],
    "emails": [
     "mission.ottawa@mofa.gov.bd"
-   ]
+   ],
+   "web": "https://ottawa.mofa.gov.bd"
   },
   {
    "id": 11,
@@ -619,7 +654,21 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Beijing",
    "nameBn": "বাংলাদেশ দূতাবাস, বেইজিং",
-   "src": "none"
+   "src": "site",
+   "updated": "2026-06-05",
+   "address": "42 Guang Hua Lu, Chaoyang District, Beijing 100600, China",
+   "phones": [
+    "+86 10 6532 2521",
+    "+86 10 6532 3706"
+   ],
+   "emergency": "+86 178 0111 6005",
+   "emails": [
+    "mission.beijing@mofa.gov.bd",
+    "consular.beijing@mofa.gov.bd"
+   ],
+   "hours": "Mon–Fri 9:00–13:00, 14:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৩:০০, ১৪:০০–১৭:০০",
+   "web": "https://beijing.mofa.gov.bd"
   },
   {
    "id": 13,
@@ -629,7 +678,19 @@
    "type": "cg",
    "name": "Consulate General of the People's Republic of Bangladesh, Hong Kong",
    "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, হংকং",
-   "src": "labour",
+   "src": "site",
+   "updated": "2026-03-24",
+   "address": "12/F, Eastern Central Plaza, 3 Yiu Hing Road, Shau Kei Wan, Hong Kong",
+   "phones": [
+    "+852 2827 4278",
+    "+852 9047 8482"
+   ],
+   "emails": [
+    "mission.hongkong@mofa.gov.bd"
+   ],
+   "hours": "Mon–Fri; documents in 9:30–15:30, pick-up 15:30–17:00",
+   "hoursBn": "সোম–শুক্র; কাগজ জমা ৯:৩০–১৫:৩০, ফেরত ১৫:৩০–১৭:০০",
+   "web": "https://hongkong.mofa.gov.bd",
    "labour": {
     "phones": [
      "+852-2827-4738"
@@ -647,7 +708,15 @@
    "type": "cg",
    "name": "Consulate General of the People's Republic of Bangladesh, Kunming",
    "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, কুনমিং",
-   "src": "none"
+   "src": "site",
+   "updated": "2026-12-15",
+   "phones": [
+    "+86 871 6432 9670"
+   ],
+   "emails": [
+    "mission.kunming@mofa.gov.bd"
+   ],
+   "web": "https://kunming.mofa.gov.bd"
   },
   {
    "id": 15,
@@ -657,14 +726,17 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Copenhagen",
    "nameBn": "বাংলাদেশ দূতাবাস, কোপেনহেগেন",
-   "src": "old",
+   "src": "site",
+   "updated": "2026-07-21",
    "address": "Strandvejen 336, 2930 Klampenborg, Denmark",
    "phones": [
-    "+45-3964-3303"
+    "+45 3964 3303"
    ],
    "emails": [
-    "mission.copenhagen@mofa.gov.bd"
-   ]
+    "mission.copenhagen@mofa.gov.bd",
+    "consular.copenhagen@mofa.gov.bd"
+   ],
+   "web": "https://copenhagen.mofa.gov.bd"
   },
   {
    "id": 16,
@@ -707,7 +779,10 @@
    ],
    "emails": [
     "mission.addisababa@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Mon–Thu 9:00–13:00, 14:00–17:00; Fri 9:00–12:00, 14:00–17:00",
+   "hoursBn": "সোম–বৃহস্পতি ৯:০০–১৩:০০, ১৪:০০–১৭:০০; শুক্র ৯:০০–১২:০০, ১৪:০০–১৭:০০",
+   "web": "https://addisababa.mofa.gov.bd"
   },
   {
    "id": 18,
@@ -736,14 +811,17 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Berlin",
    "nameBn": "বাংলাদেশ দূতাবাস, বার্লিন",
-   "src": "old",
+   "src": "site",
+   "updated": "2026-11-17",
    "address": "Kaiserin-Augusta-Allee 111, 10553 Berlin, Germany",
    "phones": [
-    "+49-30-3989-7500"
+    "+49 30 3989 7531"
    ],
    "emails": [
-    "info.berlin@mofa.gov.bd"
-   ]
+    "info.berlin@mofa.gov.bd",
+    "consular.berlin@mofa.gov.bd"
+   ],
+   "web": "https://berlin.mofa.gov.bd"
   },
   {
    "id": 20,
@@ -753,15 +831,21 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Athens",
    "nameBn": "বাংলাদেশ দূতাবাস, এথেন্স",
-   "src": "old",
-   "address": "119 Marathonodromon Street, 15452 Palaio Psychiko, Athens, Greece",
+   "src": "site",
+   "updated": "2021-10-27",
+   "address": "119 Marathonodromon Str., 15452 Psychiko, Athens, Greece",
    "phones": [
-    "+30-210-672-0250",
-    "+30-210-675-2580"
+    "+30 210 672 0250",
+    "+30 210 672 0254",
+    "+30 210 675 2580"
    ],
    "emails": [
-    "mission.athens@mofa.gov.bd"
+    "mission.athens@mofa.gov.bd",
+    "consular.athens@mofa.gov.bd"
    ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "web": "https://athens.mofa.gov.bd",
    "labour": {
     "phones": [],
     "emails": [
@@ -777,14 +861,19 @@
    "type": "ahc",
    "name": "Bangladesh Assistant High Commission, Agartala",
    "nameBn": "বাংলাদেশ সহকারী হাইকমিশন, আগরতলা",
-   "src": "old",
+   "src": "mixed",
+   "updated": "2026-10-06",
    "address": "Kunjaban, near Circuit House, Agartala, Tripura 799006, India",
    "phones": [
-    "+91-381-232-4807"
+    "+91 381 232 4807"
    ],
+   "emergency": "+91 92450 47172",
    "emails": [
     "mission.agartala@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Mon–Fri 9:00–17:00 (lunch 13:00–14:00)",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০ (দুপুরের বিরতি ১৩:০০–১৪:০০)",
+   "web": "https://agartala.mofa.gov.bd"
   },
   {
    "id": 22,
@@ -794,14 +883,18 @@
    "type": "ahc",
    "name": "Assistant High Commission of Bangladesh, Guwahati",
    "nameBn": "বাংলাদেশ সহকারী হাইকমিশন, গুয়াহাটি",
-   "src": "old",
-   "address": "109/D R.G. Baruah Road, Ganeshguri, Guwahati 781006, Assam, India",
+   "src": "site",
+   "updated": "2022-11-22",
+   "address": "Green Valley Tower, Old Post Office Lane, Maniram Dewan Road, Silpukhuri, Guwahati, Assam 781003, India",
    "phones": [
     "+91-361-220-0153"
    ],
    "emails": [
     "guwahati@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Mon–Fri 9:30–17:30",
+   "hoursBn": "সোম–শুক্র ৯:৩০–১৭:৩০",
+   "web": "https://guwahati.mofa.gov.bd"
   },
   {
    "id": 23,
@@ -811,7 +904,21 @@
    "type": "dhc",
    "name": "Deputy High Commission for the People's Republic of Bangladesh, Chennai",
    "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, চেন্নাই",
-   "src": "none"
+   "src": "site",
+   "updated": "2026-09-27",
+   "address": "Agni Business Centre (1st & 2nd Floor), No 24/46, K.B. Dasan Road, Alwarpet, Chennai 600018, Tamil Nadu, India",
+   "phones": [
+    "+91 44 4006 4314",
+    "+91 44 4006 4497",
+    "+91 73057 81777"
+   ],
+   "emails": [
+    "mission.chennai@mofa.gov.bd",
+    "consular.chennai@mofa.gov.bd"
+   ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "web": "https://chennai.mofa.gov.bd"
   },
   {
    "id": 24,
@@ -821,14 +928,18 @@
    "type": "dhc",
    "name": "Deputy High Commission for the People's Republic of Bangladesh, Kolkata",
    "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, কলকাতা",
-   "src": "old",
+   "src": "mixed",
+   "updated": "2025-04-08",
    "address": "9 Bangabandhu Sheikh Mujib Sarani, Kolkata 700017, West Bengal, India",
    "phones": [
-    "+91-33-4012-7500"
+    "+91 33 4012 7500"
    ],
    "emails": [
     "mission.kolkata@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "web": "https://kolkata.mofa.gov.bd"
   },
   {
    "id": 25,
@@ -838,14 +949,18 @@
    "type": "dhc",
    "name": "Deputy High Commission for the People's Republic of Bangladesh, Mumbai",
    "nameBn": "বাংলাদেশ ডেপুটি হাইকমিশন, মুম্বাই",
-   "src": "old",
-   "address": "Jolly Maker Bungalow No. 8, Cuffe Parade, Mumbai 400005, India",
+   "src": "site",
+   "updated": "2025-01-13",
+   "address": "Jolly Maker Bungalow No. 08, opposite World Trade Center Gate 06, Cuffe Parade, Mumbai 400005, Maharashtra, India",
    "phones": [
-    "+91-22-2218-0101"
+    "+91 22 2218 0101"
    ],
    "emails": [
     "mission.mumbai@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Mon–Fri 9:00–17:00; consular receiving 10:00–11:30, delivery 15:00–16:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০; কনস্যুলার জমা ১০:০০–১১:৩০, ফেরত ১৫:০০–১৬:০০",
+   "web": "https://mumbai.mofa.gov.bd"
   },
   {
    "id": 26,
@@ -859,7 +974,8 @@
    "address": "EP-39, Dr. S. Radhakrishnan Marg, Chanakyapuri, New Delhi 110021, India",
    "phones": [
     "+91-11-2412-1389"
-   ]
+   ],
+   "web": "https://newdelhi.mofa.gov.bd"
   },
   {
    "id": 27,
@@ -874,7 +990,8 @@
    "phones": [
     "+62-21-526-2173",
     "+62-21-2903-5787"
-   ]
+   ],
+   "web": "https://jakarta.mofa.gov.bd"
   },
   {
    "id": 28,
@@ -904,6 +1021,17 @@
    "name": "Embassy of the People's Republic of Bangladesh, Baghdad",
    "nameBn": "বাংলাদেশ দূতাবাস, বাগদাদ",
    "src": "labour",
+   "updated": "2026-08-31",
+   "phones": [
+    "+964 782 788 3680",
+    "+964 772 900 4010"
+   ],
+   "emails": [
+    "mission.baghdad@mofa.gov.bd"
+   ],
+   "hours": "Sun–Thu 8:00–16:00",
+   "hoursBn": "রবি–বৃহস্পতি ৮:০০–১৬:০০",
+   "web": "https://baghdad.mofa.gov.bd",
    "labour": {
     "phones": [
      "+964-780-928-8680"
@@ -922,14 +1050,16 @@
    "type": "cg",
    "name": "Consulate General of the People's Republic of Bangladesh, Milan",
    "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, মিলান",
-   "src": "old",
-   "address": "Via Giambellino 7, 20146 Milan, Italy",
+   "src": "site",
+   "updated": "2023-07-18",
+   "address": "Via Giambellino 7, 20146 Milano MI, Italy",
    "phones": [
     "+39-02-8706-8580"
    ],
    "emails": [
     "mission.milan@mofa.gov.bd"
    ],
+   "web": "https://milan.mofa.gov.bd",
    "labour": {
     "phones": [
      "+39-02-8707-8545"
@@ -970,11 +1100,19 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Tokyo",
    "nameBn": "বাংলাদেশ দূতাবাস, টোকিও",
-   "src": "old",
+   "src": "site",
+   "updated": "2025-12-15",
    "address": "3-29 Kioicho, Chiyoda-ku, Tokyo 102-0094, Japan",
    "phones": [
-    "+81-3-3234-5801"
+    "+81 3 3234 5801",
+    "+81 3 3230 1773"
    ],
+   "emergency": "+81 80 7004 1971",
+   "emails": [
+    "bdembassy.tokyo@mofa.gov.bd",
+    "consular.bdembjp@mofa.gov.bd"
+   ],
+   "web": "https://tokyo.mofa.gov.bd",
    "labour": {
     "phones": [
      "+81-3-3234-5801"
@@ -992,15 +1130,17 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Amman",
    "nameBn": "বাংলাদেশ দূতাবাস, আম্মান",
-   "src": "old",
-   "address": "Villa 7, Ibrahim Al-Ghozlani Street, Um Uthaina, Amman, Jordan",
+   "src": "site",
+   "updated": "2026-09-20",
+   "address": "Villa No. 7, Ibrahim Al Ghozlani Street, Um Uthaina, Amman, Jordan",
    "phones": [
-    "+962-6-552-9192",
-    "+962-6-552-9193"
+    "+962 6 552 9192",
+    "+962 6 552 9193"
    ],
    "emails": [
     "mission.amman@mofa.gov.bd"
    ],
+   "web": "https://amman.mofa.gov.bd",
    "labour": {
     "phones": [
      "+962-6-552-9192"
@@ -1035,15 +1175,22 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Seoul",
    "nameBn": "বাংলাদেশ দূতাবাস, সিউল",
-   "src": "old",
+   "src": "site",
+   "updated": "2023-11-23",
    "address": "17 Jangmun-ro 6-gil, Yongsan-gu, Seoul 04393, Republic of Korea",
    "phones": [
-    "+82-2-796-4056",
-    "+82-2-796-4057"
+    "+82 2 796 4056",
+    "+82 2 796 4057",
+    "+82 2 795 6535"
    ],
+   "emergency": "+82 10 2881 4056",
    "emails": [
-    "mission.seoul@mofa.gov.bd"
+    "mission.seoul@mofa.gov.bd",
+    "consular.seoul@mofa.gov.bd"
    ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "web": "https://seoul.mofa.gov.bd",
    "labour": {
     "phones": [
      "+82-2-796-9010"
@@ -1061,7 +1208,18 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Kuwait",
    "nameBn": "বাংলাদেশ দূতাবাস, কুয়েত সিটি",
-   "src": "labour",
+   "src": "site",
+   "updated": "2025-08-13",
+   "address": "House 91 & 93, Street 16, Block 7, Messila, Kuwait (P.O. Box 22344, Safat 13084)",
+   "phones": [
+    "+965 2390 0913"
+   ],
+   "emails": [
+    "mission.kuwait@mofa.gov.bd"
+   ],
+   "hours": "Sun–Thu 8:00–16:00",
+   "hoursBn": "রবি–বৃহস্পতি ৮:০০–১৬:০০",
+   "web": "https://kuwait.mofa.gov.bd",
    "labour": {
     "phones": [
      "+965-2491-3220"
@@ -1153,7 +1311,17 @@
    "type": "hc",
    "name": "High Commission for the People's Republic of Bangladesh, Port Louis",
    "nameBn": "বাংলাদেশ হাইকমিশন, পোর্ট লুই",
-   "src": "labour",
+   "src": "site",
+   "updated": "2023-12-29",
+   "address": "8th Floor, Hennessey Court, Pope Hennessey Street, Port Louis, Mauritius",
+   "phones": [
+    "+230 212 9527"
+   ],
+   "emails": [
+    "mission.portlouis@mofa.gov.bd",
+    "consular.portlouis@mofa.gov.bd"
+   ],
+   "web": "https://portlouis.mofa.gov.bd",
    "labour": {
     "phones": [
      "+230-212-9527"
@@ -1171,15 +1339,18 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Mexico City",
    "nameBn": "বাংলাদেশ দূতাবাস, মেক্সিকো সিটি",
-   "src": "old",
-   "address": "Calle Sierra Nevada 601, Lomas de Chapultepec, Miguel Hidalgo, 11000 Mexico City, Mexico",
+   "src": "site",
+   "updated": "2022-01-06",
+   "address": "601 Calle Sierra Nevada, Col. Lomas de Chapultepec, Del. Miguel Hidalgo, C.P. 11000, Ciudad de México, Mexico",
    "phones": [
-    "+52-55-5540-4740",
-    "+52-55-5540-4741"
+    "+52 55 5540 4740"
    ],
    "emails": [
-    "mexicocity.mission@mofa.gov.bd"
-   ]
+    "bdootmexico@gmail.com"
+   ],
+   "hours": "Mon–Fri 10:00–17:00; applications 10:30–12:30, delivery 13:30–15:30",
+   "hoursBn": "সোম–শুক্র ১০:০০–১৭:০০; আবেদন জমা ১০:৩০–১২:৩০, ফেরত ১৩:৩০–১৫:৩০",
+   "web": "https://mexico.mofa.gov.bd"
   },
   {
    "id": 42,
@@ -1189,15 +1360,19 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Rabat",
    "nameBn": "বাংলাদেশ দূতাবাস, রাবাত",
-   "src": "old",
-   "address": "25 Avenue Tarik Ibn Ziad, Rabat 10010, Morocco",
+   "src": "site",
+   "updated": "2026-12-06",
+   "address": "19 Rue Bani Bouayach, Souissi, Rabat 10100, Morocco",
    "phones": [
-    "+212-537-766-713",
-    "+212-537-766-731"
+    "+212 5 37 76 67 31",
+    "+212 5 37 75 84 22"
    ],
    "emails": [
     "mission.rabat@mofa.gov.bd"
-   ]
+   ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "web": "https://rabat.mofa.gov.bd"
   },
   {
    "id": 43,
@@ -1217,7 +1392,8 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Yangon",
    "nameBn": "বাংলাদেশ দূতাবাস, ইয়াঙ্গুন",
-   "src": "none"
+   "src": "none",
+   "web": "https://yangon.mofa.gov.bd"
   },
   {
    "id": 45,
