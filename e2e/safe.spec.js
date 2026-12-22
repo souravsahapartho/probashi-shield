@@ -18,10 +18,11 @@ test("the one-minute check finds no warning signs for a clean case", async ({ pa
   await expect(page.locator("#sAgent")).toHaveValue("RL1857");
   await page.locator("#sCountry").selectOption("sa");
   await page.locator("#sAsked").fill("150000");
-  await page.locator("input[name=pay][value=bank]").check({ force: true });
-  await page.locator("input[name=passport][value=no]").check({ force: true });
-  await page.locator("input[name=receipt][value=yes]").check({ force: true });
-  await page.locator("input[name=visa][value=work]").check({ force: true });
+  await page.locator("input[name=pay][value=bank]").evaluate(el => el.click());
+  await page.locator("input[name=passport][value=no]").evaluate(el => el.click());
+  await page.locator("input[name=receipt][value=yes]").evaluate(el => el.click());
+  await page.locator("input[name=visa][value=work]").evaluate(el => el.click());
+  await expect(page.locator("input[name=visa][value=work]")).toBeChecked();
   await page.locator("#sf button[type=submit]").click();
   await expect(page.locator(".sverdict h2")).toHaveText("এখন পর্যন্ত বিপদের চিহ্ন নেই");
   await expect(page.locator(".schecks li.bad")).toHaveCount(0);
