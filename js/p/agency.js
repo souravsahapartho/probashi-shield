@@ -21,7 +21,7 @@ document.addEventListener("psready", function(){
   function loginCard(){
     gate('<div class="empty"><b>' + L("এজেন্সি অ্যাকাউন্টে লগইন করুন", "Log in with an agency account") + '</b>' +
       L("অ্যাকাউন্ট না থাকলে সাইন-আপ করার সময় ‘এজেন্সি’ বেছে নিন।", "No account yet? Pick ‘Agency’ when you sign up.") +
-      '<div class="cta"><a class="btn" href="/login?next=/agency">' + L("লগইন বা সাইন-আপ", "Log in or sign up") + '</a></div></div>');
+      '<div class="cta"><a class="btn" href="/login?as=agency&next=/agency">' + L("লগইন বা সাইন-আপ", "Log in or sign up") + '</a></div></div>');
   }
 
   function progress(){
