@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pages = [
   ...(await readdir(root)).filter(f => f.endsWith(".html")),
-  ...(await readdir(join(root, "admin"))).filter(f => f.endsWith(".html")).map(f => "admin/" + f)
+  ...(await readdir(join(root, "admin"))).filter(f => f.endsWith(".html")).map(f => "admin/" + f),
+  ...(await readdir(join(root, "embassy"))).filter(f => f.endsWith(".html")).map(f => "embassy/" + f)
 ];
 const hashes = new Map();
 
