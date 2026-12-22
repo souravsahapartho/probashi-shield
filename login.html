@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://probashi-shield-bd.vercel.app/og.png">
 <link rel="preload" href="/fonts/hind-siliguri-400.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js?v=469f2d48"></script>
-<link rel="stylesheet" href="/css/style.css?v=d4916bfa">
+<link rel="stylesheet" href="/css/style.css?v=dffc2450">
 </head>
 <body data-page="login" data-title-bn="লগইন ও অ্যাকাউন্ট | প্রবাসী শিল্ড" data-title-en="Log in and account | Probashi Shield">
 <noscript><div class="notice warn" style="margin:0;border-radius:0;text-align:center">এই সাইটের টুলগুলো চালাতে জাভাস্ক্রিপ্ট চালু করুন। Please turn on JavaScript to use the tools.</div></noscript>
@@ -38,36 +38,46 @@
 <div class="wrap">
 <div class="acctbox">
   <div id="mode" hidden></div>
-  <div id="out">
-    <h1 data-en="Log in or create an account">লগইন বা নতুন অ্যাকাউন্ট</h1>
-    <p class="muted" data-en="With an account, your receipts, steps, offer checks and reports stay safe on any phone.">অ্যাকাউন্ট থাকলে আপনার রসিদ, ধাপের অগ্রগতি, অফার যাচাই আর অভিযোগ যেকোনো ফোনে নিরাপদে থাকে।</p>
-    <div class="seg" role="tablist" aria-label="Account">
-      <button type="button" role="tab" id="tLogin" aria-selected="true" aria-controls="fLogin" data-en="Log in">লগইন</button>
-      <button type="button" role="tab" id="tJoin" aria-selected="false" aria-controls="fJoin" data-en="New account">নতুন অ্যাকাউন্ট</button>
-    </div>
-    <form class="panel" id="fLogin" role="tabpanel" aria-labelledby="tLogin" novalidate>
-      <div class="pb">
+  <div id="out" class="auth">
+    <aside class="auth-side">
+      <p class="auth-kick" id="sideKick" data-en="Probashi Shield">প্রবাসী শিল্ড</p>
+      <p class="auth-big" id="sideBig" data-en="Check first. Pay after.">আগে যাচাই, তারপর টাকা</p>
+      <ul class="auth-pts" id="sidePts">
+        <li data-en="Your receipts, steps and offer checks on any phone">রসিদ, ধাপ আর অফার যাচাই যেকোনো ফোনে</li>
+        <li data-en="Follow your reports from one place">অভিযোগের অবস্থা এক জায়গায়</li>
+        <li data-en="Free for workers, always">কর্মীদের জন্য সবসময় বিনামূল্যে</li>
+      </ul>
+    </aside>
+    <div class="auth-card">
+      <h1 id="authH" data-en="Log in or create an account">লগইন বা নতুন অ্যাকাউন্ট</h1>
+      <p class="muted auth-sub" id="authSub" data-en="Your data stays safe on any phone.">আপনার তথ্য যেকোনো ফোনে নিরাপদ থাকবে।</p>
+      <div class="seg" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="tLogin" aria-selected="true" aria-controls="fLogin" data-en="Log in">লগইন</button>
+        <button type="button" role="tab" id="tJoin" aria-selected="false" aria-controls="fJoin" data-en="New account">নতুন অ্যাকাউন্ট</button>
+      </div>
+      <form class="auth-form" id="fLogin" role="tabpanel" aria-labelledby="tLogin" novalidate>
         <div class="field"><label for="lId" data-en="Mobile number or email">মোবাইল নম্বর বা ইমেইল</label><input id="lId" type="text" autocomplete="username" inputmode="email" required maxlength="160"></div>
         <div class="field"><label for="lPw" data-en="Password">পাসওয়ার্ড</label><input id="lPw" type="password" autocomplete="current-password" required maxlength="128"></div>
         <p class="formerr" id="lErr" role="alert"></p>
         <button class="btn wide" type="submit" data-en="Log in">লগইন করুন</button>
-      </div>
-    </form>
-    <form class="panel" id="fJoin" role="tabpanel" aria-labelledby="tJoin" hidden novalidate>
-      <div class="pb">
-        <div class="field"><label for="jName" data-en="Your name">আপনার নাম</label><input id="jName" type="text" autocomplete="name" required minlength="2" maxlength="80"></div>
-        <div class="field"><label for="jPhone" data-en="Mobile number">মোবাইল নম্বর</label><input id="jPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" data-ph-bn="০১৭১২৩৪৫৬৭৮" data-ph-en="01712345678" placeholder="০১৭১২৩৪৫৬৭৮"></div>
-        <div class="field"><label for="jMail" data-en="Email (optional)">ইমেইল (ইচ্ছা হলে)</label><input id="jMail" type="email" autocomplete="email" maxlength="160"></div>
-        <div class="field"><label for="jPw" data-en="Password (at least 8 letters or numbers)">পাসওয়ার্ড (অন্তত ৮ অক্ষর)</label><input id="jPw" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></div>
+      </form>
+      <form class="auth-form" id="fJoin" role="tabpanel" aria-labelledby="tJoin" hidden novalidate>
+        <div class="auth-grid">
+          <div class="field"><label for="jName" data-en="Name">নাম</label><input id="jName" type="text" autocomplete="name" required minlength="2" maxlength="80"></div>
+          <div class="field"><label for="jPhone" data-en="Mobile number">মোবাইল নম্বর</label><input id="jPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" data-ph-bn="০১৭১২৩৪৫৬৭৮" data-ph-en="01712345678" placeholder="০১৭১২৩৪৫৬৭৮"></div>
+          <div class="field"><label for="jMail" data-en="Email (optional)">ইমেইল (ঐচ্ছিক)</label><input id="jMail" type="email" autocomplete="email" maxlength="160"></div>
+          <div class="field"><label for="jPw" data-en="Password (8+)">পাসওয়ার্ড (৮+ অক্ষর)</label><input id="jPw" type="password" autocomplete="new-password" required minlength="8" maxlength="128"></div>
+        </div>
         <fieldset class="field rolepick"><legend data-en="I am">আমি</legend>
-          <label><input type="radio" name="role" value="worker" checked> <span data-en="A worker going abroad">বিদেশে যেতে চাওয়া কর্মী</span></label>
-          <label><input type="radio" name="role" value="agency"> <span data-en="A recruiting agency">রিক্রুটিং এজেন্সি</span></label>
+          <label><input type="radio" name="role" value="worker" checked> <span data-en="A worker">কর্মী</span></label>
+          <label><input type="radio" name="role" value="agency"> <span data-en="An agency">রিক্রুটিং এজেন্সি</span></label>
         </fieldset>
         <p class="formerr" id="jErr" role="alert"></p>
         <button class="btn wide" type="submit" data-en="Create account">অ্যাকাউন্ট খুলুন</button>
-        <p class="hint" data-en="We never share your number. An agency account shows as verified only after we check its documents.">আপনার নম্বর কারও সাথে শেয়ার করা হয় না। এজেন্সির অ্যাকাউন্ট কাগজপত্র যাচাইয়ের পরেই যাচাইকৃত দেখাবে।</p>
-      </div>
-    </form>
+        <p class="hint" data-en="We never share your number. An agency shows as verified only after we check its papers.">আপনার নম্বর কারও সাথে শেয়ার করা হয় না। এজেন্সি কাগজ যাচাইয়ের পরেই যাচাইকৃত দেখাবে।</p>
+      </form>
+      <p class="auth-foot"><a href="#local" id="showLocal" data-en="Backup of the data on this phone">এই ফোনে রাখা তথ্যের ব্যাকআপ</a></p>
+    </div>
   </div>
   <div id="in" hidden>
     <div class="panel"><div class="pb">
@@ -98,6 +108,6 @@
 <script src="/js/data.js?v=d77d77d1"></script>
 <script src="/js/app.js?v=d2d9ae39"></script>
 <script src="/js/chat.js?v=32567b3c" defer></script>
-<script src="/js/p/login.js?v=33c717cd"></script>
+<script src="/js/p/login.js?v=ffb9371f"></script>
 </body>
 </html>

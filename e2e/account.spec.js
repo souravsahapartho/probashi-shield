@@ -112,6 +112,7 @@ test("data on the phone can be backed up and restored", async ({ page }) => {
   await page.goto("/tracker");
   await page.locator("#st0").check();
   await page.goto("/login");
+  await page.locator("#showLocal").click();
   await expect(page.locator("#counts div").first()).toContainText("৪");
   const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#exp").click()]);
   expect(file.suggestedFilename()).toMatch(/^probashi-shield-backup-\d{4}-\d{2}-\d{2}\.json$/);
@@ -135,4 +136,30 @@ test("data on the phone can be backed up and restored", async ({ page }) => {
   await page.goto("/vault");
   await expect(page.locator("#tbl")).toContainText("পদ্মা ওভারসিজ এজেন্সি");
   expect(errors).toEqual([]);
+});
+
+test("the login and sign-up forms fit on one screen", async ({ page }) => {
+  const errors = watchErrors(page);
+  const size = () => page.evaluate(() => ({ page: document.documentElement.scrollHeight, screen: window.innerHeight, header: document.querySelector(".site-header").offsetHeight, card: document.querySelector(".auth-card").offsetHeight }));
+  const fits = async () => { const s = await size(); return s.page <= s.screen + 2 || JSON.stringify(s); };
+  await page.goto("/login");
+  await expect(page.locator("#fLogin")).toBeVisible();
+  expect(await fits(), "login fits").toBe(true);
+  await page.getByRole("tab", { name: "নতুন অ্যাকাউন্ট" }).click();
+  await expect(page.locator("#fJoin")).toBeVisible();
+  expect(await fits(), "sign-up fits").toBe(true);
+  await page.locator("#showLocal").click();
+  await expect(page.locator("#local")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("agency and admin links open the login page in their own mode", async ({ page }) => {
+  await page.goto("/login?as=agency&next=/agency");
+  await expect(page.locator("#authH")).toHaveText("এজেন্সি লগইন বা নতুন অ্যাকাউন্ট");
+  await expect(page.locator("#fJoin")).toBeVisible();
+  await expect(page.locator("input[name=role][value=agency]")).toBeChecked();
+  await page.goto("/login?as=admin&next=/admin");
+  await expect(page.locator("#authH")).toHaveText("অ্যাডমিন লগইন");
+  await expect(page.locator("#tJoin")).toBeHidden();
+  await expect(page.locator("#fLogin")).toBeVisible();
 });
