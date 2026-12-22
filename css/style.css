@@ -954,3 +954,4 @@ body[data-page=country] .faq{margin-top:28px}
 #printArea .pcard h2{font-size:18px;margin:0 0 10px}
 #printArea .pcard p{margin:0 0 8px;font-size:14px}
 @media (max-width:480px){.cacts .btn{flex:1 1 100%;justify-content:center}}
+.topc .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}

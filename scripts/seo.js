@@ -39,6 +39,14 @@ for (const [page, qs] of Object.entries(faq)) {
   n++;
 }
 
+const emb = JSON.parse(await readFile(root + "data/embassies.json", "utf8"));
+const names = JSON.parse(await readFile(root + "data/countries.json", "utf8")).countries;
+const TOP = ["SA", "MY", "AE", "QA", "OM", "KW", "SG", "BH", "JO", "LB", "IT", "GB", "JP", "KR", "IN"].filter(i => emb.pages?.[i]);
+const chips = `\n<section class="block topc"><div class="wrap"><h2 data-en="Bangladesh embassy numbers by country">দেশভিত্তিক বাংলাদেশ দূতাবাসের নম্বর</h2><p class="muted" data-en="Phone, emergency number and address of the Bangladesh mission in the countries most people go to for work.">যেসব দেশে সবচেয়ে বেশি মানুষ কাজে যান, সেখানকার বাংলাদেশ মিশনের ফোন, জরুরি নম্বর ও ঠিকানা।</p><div class="chips">${TOP.map(i => `<a class="chip" href="/embassy/${emb.pages[i]}" data-en="${esc(names[i].en)}">${esc(names[i].bn)}</a>`).join("")}<a class="chip" href="/embassies" data-en="All countries">সব দেশ</a></div></div></section>\n`;
+let home = await readFile(root + "index.html", "utf8");
+home = between(home, "<!--topc-->", "<!--/topc-->", chips, "<!--faq-->");
+await writeFile(root + "index.html", home);
+
 const L = await learnData();
 let learn = await readFile(root + "learn.html", "utf8");
 const guides = L.G.map(g => `<article class="card tutorial"><div><h3 data-en="${esc(g.t[1])}">${esc(g.t[0])}</h3><ol class="steps" style="gap:8px">${g.s.map(x => `<li style="min-height:0;padding-top:10px;padding-bottom:10px" data-en="${esc(x[1])}">${esc(x[0])}</li>`).join("")}</ol><div class="story ex"><b data-en="A real example">বাস্তব উদাহরণ</b><p data-en="${esc(x2(g.ex[1]))}">${esc(x2(g.ex[0]))}</p></div></div></article>`).join("");
