@@ -44,6 +44,11 @@
    ["বিদেশে বিপদে পড়লে কাকে ফোন করব?", "Who do I call if I am in trouble abroad?", "যে দেশে আছেন সেখানকার বাংলাদেশ দূতাবাস বা কনস্যুলেটের জরুরি নম্বরে ফোন করুন। প্রবাসবন্ধু কল সেন্টারে বিদেশ থেকে +8809610102030 নম্বরে ২৪ ঘণ্টা ফোন করা যায়।", "Call the emergency number of the Bangladesh embassy or consulate in that country. The Probashi Bondhu call centre takes calls from abroad on +8809610102030, 24 hours."],
    ["দূতাবাসের সাহায্য পেতে কি টাকা লাগে?", "Does the embassy charge for help?", "না। বিপদে সাহায্যের জন্য দূতাবাস টাকা চায় না। কেউ দূতাবাসের নামে টাকা চাইলে সতর্ক হোন।", "No. The embassy does not ask for money to help you in trouble. Be careful if someone asks for money in the embassy's name."],
    ["দূতাবাসের শ্রম উইং কী কাজ করে?", "What does an embassy's labour wing do?", "প্রবাসী কর্মীদের চাকরি, বেতন ও নিয়োগকর্তার সাথে সমস্যায় সাহায্য করে। শ্রম উইংয়ের ফোন ও ইমেইল এই তালিকায় দেওয়া আছে যেখানে পাওয়া গেছে।", "It helps migrant workers with job, wage and employer problems. Labour wing phones and emails are on this list where we found them."]
+  ],
+  "safe-check.html": [
+   ["এজেন্টকে টাকা দেওয়ার আগে কী কী দেখব?", "What should I check before paying an agent?", "এজেন্সির বিএমইটি লাইসেন্স, চাওয়া টাকা সরকারি সীমার মধ্যে কি না, টাকা এজেন্সির নামের ব্যাংক হিসাবে যাচ্ছে কি না, আসল পাসপোর্ট নিজের কাছে থাকছে কি না, রসিদ দিচ্ছে কি না আর ভিসাটি কাজের ভিসা কি না। এই পাতায় সব একসাথে মিলিয়ে একটি উত্তর পাবেন।", "The agency's BMET licence, whether the price is within the official cap, whether money goes to a bank account in the agency's name, whether you keep your original passport, whether you get a receipt, and whether it is a work visa. This page checks them together and gives one answer."],
+   ["এই পরীক্ষা কি বলে দেয় এজেন্সিটি প্রতারক?", "Does this check say an agency is a fraud?", "না। এটি শুধু সতর্কতার চিহ্ন খোঁজে আর কী করবেন তা বলে। চূড়ান্ত যাচাইয়ের জন্য বিএমইটি বা প্রবাসবন্ধু কল সেন্টারে (16135) যোগাযোগ করুন।", "No. It only looks for warning signs and tells you what to do. For a final check, contact BMET or the Probashi Bondhu call centre (16135)."],
+   ["আমার লেখা তথ্য কি কোথাও যায়?", "Does what I type go anywhere?", "লাইসেন্স নম্বর খোঁজা ছাড়া বাকি সব যাচাই আপনার ফোনেই হয়।", "Apart from looking up the licence number, every check runs on your phone."]
   ]
  }
 }
