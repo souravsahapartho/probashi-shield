@@ -140,7 +140,8 @@ test("data on the phone can be backed up and restored", async ({ page }) => {
 
 test("the login and sign-up forms fit on one screen", async ({ page }) => {
   const errors = watchErrors(page);
-  const fits = () => page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 2);
+  const size = () => page.evaluate(() => ({ page: document.documentElement.scrollHeight, screen: window.innerHeight, header: document.querySelector(".site-header").offsetHeight, card: document.querySelector(".auth-card").offsetHeight }));
+  const fits = async () => { const s = await size(); return s.page <= s.screen + 2 || JSON.stringify(s); };
   await page.goto("/login");
   await expect(page.locator("#fLogin")).toBeVisible();
   expect(await fits(), "login fits").toBe(true);

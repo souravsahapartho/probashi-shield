@@ -987,7 +987,7 @@ body[data-page=login]:has(#out:not([hidden])) .site-footer,body[data-page=admin]
   .auth-card{padding:8px 0 16px}
 }
 @media (max-width:520px){
-  .auth-grid{grid-template-columns:1fr}
+  .auth-grid{gap:0 10px}
   .auth-form .field{margin-bottom:10px}
   .auth-card .seg{margin:12px 0 10px}
 }
