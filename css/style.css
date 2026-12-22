@@ -1032,3 +1032,14 @@ body[data-page=login] #out:not([hidden]) ~ #local:not(.show){display:none}
 .sacts{gap:8px;flex-wrap:wrap;margin-top:16px}
 @media (min-width:981px){#sOut{position:sticky;top:calc(var(--hh,68px) + 16px)}}
 @media (max-width:520px){.sgrid2{grid-template-columns:1fr}}
+.qrdlg{border:0;border-radius:16px;padding:22px;max-width:380px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--sh-l)}
+.qrdlg::backdrop{background:rgba(8,20,48,.55)}
+.qrcard{text-align:center}
+.qrcard h2{font-size:1.15rem;margin:4px 0 2px}
+.qrcard .muted{margin:0 0 12px}
+.qrimg{background:#fff;border-radius:12px;padding:10px;margin:0 auto 12px;max-width:240px}
+.qrimg svg{display:block;width:100%;height:auto}
+.qrurl{font-size:.8rem;color:var(--muted);word-break:break-all;margin:6px 0 0}
+.qracts{gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#printArea .qrcard{border:2px solid #000;border-radius:12px;padding:16px;max-width:320px;color:#000}
+#printArea .qrimg{max-width:220px}

@@ -39,3 +39,14 @@ test("a licence link opens the agent check with the result", async ({ page }) =>
   await page.goto("/check-agent?q=RL1857");
   await expect(page.locator("#out .panel").first()).toContainText("1 Plus Overseas");
 });
+
+test("an active licence gives a QR card that links back to its live check", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/check-agent?q=RL1857");
+  await page.locator(".qrbtn").first().click();
+  await expect(page.locator("#qrDlg .qrimg svg")).toBeVisible();
+  await expect(page.locator("#qrDlg .qrurl")).toContainText("/check-agent?q=RL1857");
+  await page.locator("#qrClose").click();
+  await expect(page.locator("#qrDlg")).toBeHidden();
+  expect(errors).toEqual([]);
+});
