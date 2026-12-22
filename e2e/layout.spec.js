@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { noSideScroll, watchErrors } from "./helpers.js";
 
-const pages = ["/", "/check-agent", "/cost-check", "/scan-offer", "/tracker", "/vault", "/report", "/learn", "/agents", "/embassies", "/about", "/login", "/admin", "/agency", "/pricing", "/ngo", "/impact", "/embassy/saudi-arabia", "/embassy/india", "/embassy/malaysia"];
+const pages = ["/", "/safe-check", "/check-agent", "/cost-check", "/scan-offer", "/tracker", "/vault", "/report", "/learn", "/agents", "/embassies", "/about", "/login", "/admin", "/agency", "/pricing", "/ngo", "/impact", "/embassy/saudi-arabia", "/embassy/india", "/embassy/malaysia"];
 
 for (const path of pages) {
   test(`${path} fits the screen with no errors`, async ({ page }, info) => {
