@@ -291,3 +291,27 @@ def test_search_answer_for_cost_puts_cost_first():
     text = chatbot.fallback(chatbot.find(q), "bn", q)
     assert text.splitlines()[1].startswith("- সৌদি আরব যেতে সরকারি")
     assert "হোম " not in text
+
+
+def test_question_answers_come_first_for_common_questions():
+    for q, want in [
+        ("RL number ki", "RL নম্বর"),
+        ("free visa ki", "ফ্রি ভিসা"),
+        ("protarito hole ki korbo", "প্রতারণার শিকার"),
+        ("how to send money home safely", "Sending money home"),
+        ("দূতাবাসের সাহায্য পেতে কি টাকা লাগে", "টাকা চায় না"),
+    ]:
+        top = chatbot.find(q)[0]
+        assert want in top.title + top.bn + top.en, q
+
+
+def test_measured_accuracy_holds():
+    import json
+    from pathlib import Path
+
+    m = json.loads(
+        (Path(__file__).resolve().parents[2] / "ml" / "chat" / "metrics.json").read_text(encoding="utf-8")
+    )
+    assert m["questions"] >= 80
+    assert m["held_out"]["tuned"]["top3"] >= 0.9
+    assert m["all_questions"]["top1"] >= 0.85
