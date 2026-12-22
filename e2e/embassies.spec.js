@@ -81,3 +81,19 @@ test("shows each country's offices in Bangladesh", async ({ page }) => {
   await copy.click();
   await expect(copy).not.toHaveText("কপি করুন");
 });
+
+test("a country opens its own page with contacts and questions", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/embassies?q=saudi");
+  await page.locator("#c-SA .emore").click();
+  await expect(page).toHaveURL(/\/embassy\/saudi-arabia$/);
+  await expect(page.locator("h1")).toContainText("সৌদি আরবে বাংলাদেশ দূতাবাস");
+  await expect(page.locator(".card.emb").first()).toBeVisible();
+  await expect(page.locator('a[href^="tel:"]').first()).toBeVisible();
+  const q = page.locator(".faq details").first();
+  await q.locator("summary").click();
+  await expect(q.locator("p")).toBeVisible();
+  await page.locator(".js-lang").first().click();
+  await expect(page.locator("h1")).toContainText("Bangladesh embassy in Saudi Arabia");
+  expect(errors).toEqual([]);
+});
