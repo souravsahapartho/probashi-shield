@@ -23,6 +23,11 @@ document.addEventListener("psready", function(){
     if(!T) return;
     var set = function(id, v){ var el = $(id); el.setAttribute("data-bn", v[0]); el.setAttribute("data-en", v[1]); el.textContent = PS.L(v[0], v[1]); };
     set("authH", T[0]); set("authSub", T[1]); set("sideKick", T[2]); set("sideBig", T[3]);
+    var P = {
+      agency: [["লাইসেন্সের কাগজ একবার জমা দিন", "Send your licence papers once"], ["যাচাইয়ের পর কর্মীরা ব্যাজ দেখবেন", "Workers see a badge once checked"], ["নিশ্চিত অভিযোগ এলে ব্যাজ সরে যায়", "A confirmed complaint removes the badge"]],
+      admin: [["অভিযোগ যাচাই ও সিদ্ধান্ত", "Check and decide on reports"], ["এজেন্সির কাগজ পর্যালোচনা", "Review agency papers"], ["প্রতিটি কাজের হিসাব থাকে", "Every action is logged"]]
+    }[as];
+    [].forEach.call($("sidePts").children, function(li, i){ if(P[i]){ li.setAttribute("data-bn", P[i][0]); li.setAttribute("data-en", P[i][1]); li.textContent = PS.L(P[i][0], P[i][1]); } });
     if(as === "agency"){
       tab(true, true);
       var r = document.querySelector("input[name=role][value=agency]"); if(r) r.checked = true;
