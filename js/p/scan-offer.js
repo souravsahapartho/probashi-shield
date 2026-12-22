@@ -199,12 +199,12 @@ document.addEventListener("psready", function(){
     e.preventDefault();
     var v = txt.value.trim(), sample = null;
     Object.keys(PS_SCANS).forEach(function(k){ if(PS_SCANS[k].bn === v || PS_SCANS[k].en === v) sample = k; });
+    scan(v, sample);
+  });
+  document.addEventListener("langchange", function(){ if(lastResult) show(false); });
   var sp = new URLSearchParams(location.search), shared = [sp.get("title"), sp.get("text"), sp.get("url")].filter(Boolean).join("\n").trim();
   if(shared){
     document.getElementById("txt").value = shared.slice(0, 4000);
     setTimeout(function(){ document.getElementById("f").requestSubmit(); }, 0);
   }
-    scan(v, sample);
-  });
-  document.addEventListener("langchange", function(){ if(lastResult) show(false); });
 });
