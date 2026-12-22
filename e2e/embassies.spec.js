@@ -97,3 +97,15 @@ test("a country opens its own page with contacts and questions", async ({ page }
   await expect(page.locator("h1")).toContainText("Bangladesh embassy in Saudi Arabia");
   expect(errors).toEqual([]);
 });
+
+test("a country page saves its numbers as a phone contact file", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/embassy/malaysia");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#cSave").click()]);
+  expect(file.suggestedFilename()).toBe("bangladesh-embassy-malaysia.vcf");
+  const text = await (await import("node:fs/promises")).readFile(await file.path(), "utf8");
+  expect(text).toContain("BEGIN:VCARD");
+  expect(text).toContain("TEL;");
+  expect(text).toContain("16135");
+  expect(errors).toEqual([]);
+});
