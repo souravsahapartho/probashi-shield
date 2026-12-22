@@ -14,6 +14,7 @@
     "import:bmet": "node scripts/import-bmet.js",
     "test": "node --test test/*.test.js",
     "stamp": "node scripts/stamp.js",
+    "seo": "node scripts/prerender-embassies.js && node scripts/country-pages.js && node scripts/seo.js && node scripts/stamp.js",
     "e2e": "playwright test"
   },
   "dependencies": {

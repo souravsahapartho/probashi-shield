@@ -81,3 +81,31 @@ test("shows each country's offices in Bangladesh", async ({ page }) => {
   await copy.click();
   await expect(copy).not.toHaveText("কপি করুন");
 });
+
+test("a country opens its own page with contacts and questions", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/embassies?q=saudi");
+  await page.locator("#c-SA .emore").click();
+  await expect(page).toHaveURL(/\/embassy\/saudi-arabia$/);
+  await expect(page.locator("h1")).toContainText("সৌদি আরবে বাংলাদেশ দূতাবাস");
+  await expect(page.locator(".card.emb").first()).toBeVisible();
+  await expect(page.locator('a[href^="tel:"]').first()).toBeVisible();
+  const q = page.locator(".faq details").first();
+  await q.locator("summary").click();
+  await expect(q.locator("p")).toBeVisible();
+  await page.locator(".js-lang").first().click();
+  await expect(page.locator("h1")).toContainText("Bangladesh embassy in Saudi Arabia");
+  expect(errors).toEqual([]);
+});
+
+test("a country page saves its numbers as a phone contact file", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/embassy/malaysia");
+  const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#cSave").click()]);
+  expect(file.suggestedFilename()).toBe("bangladesh-embassy-malaysia.vcf");
+  const text = await (await import("node:fs/promises")).readFile(await file.path(), "utf8");
+  expect(text).toContain("BEGIN:VCARD");
+  expect(text).toContain("TEL;");
+  expect(text).toContain("16135");
+  expect(errors).toEqual([]);
+});

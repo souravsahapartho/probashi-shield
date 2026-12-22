@@ -40,7 +40,7 @@ const body = isos.map(iso => {
   };
   const cards = groups[iso].map(card).join("");
   const home = bd[iso] ? `<div class="ebd"><h3 class="ebdh">বাংলাদেশে ${esc(of(bn.of(iso)))} দূতাবাস ও অফিস</h3><div class="egrid">${bd[iso].map(card).join("")}</div></div>` : "";
-  return `<section class="ec" id="c-${iso}"><h2><span>${esc(bn.of(iso))}</span><small lang="en">${esc(en.of(iso))}</small></h2><div class="egrid">${cards}</div>${home}</section>`;
+  return `<section class="ec" id="c-${iso}"><h2><span>${esc(bn.of(iso))}</span><small lang="en">${esc(en.of(iso))}</small>${d.pages?.[iso] ? `<a class="emore" href="/embassy/${d.pages[iso]}">পুরো পাতা</a>` : ""}</h2><div class="egrid">${cards}</div>${home}</section>`;
 }).join("\n");
 
 const start = '<div id="elist">', end = "</div><!--/elist-->";

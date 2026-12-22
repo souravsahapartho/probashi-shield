@@ -146,8 +146,68 @@ BANGLISH = {
     "হাইকমিশন": "high commission দূতাবাস embassy",
     "দূতাবাস": "embassy হাইকমিশন",
     "embassy": "দূতাবাস হাইকমিশন",
+    "protarito": "cheated প্রতারিত প্রতারণা",
+    "proman": "proof প্রমাণ রসিদ",
+    "promaan": "proof প্রমাণ রসিদ",
+    "chharpotro": "clearance ছাড়পত্র বিএমইটি",
+    "charpotro": "clearance ছাড়পত্র বিএমইটি",
+    "sarpotro": "clearance ছাড়পত্র বিএমইটি",
+    "tottho": "information তথ্য",
+    "totho": "information তথ্য",
+    "nirapod": "safe নিরাপদ",
+    "nirapad": "safe নিরাপদ",
+    "sahajjo": "help সাহায্য",
+    "shahajjo": "help সাহায্য",
+    "beshi": "more বেশি",
+    "besi": "more বেশি",
+    "chaile": "asks চাইলে",
+    "jaite": "go যেতে",
+    "jete": "go যেতে",
+    "chay": "asks চাইলে",
+    "pathano": "send পাঠানো",
+    "pathabo": "send পাঠানো",
+    "hundi": "hundi হুন্ডি",
+    "sorkari": "official সরকারি",
+    "shorkari": "official সরকারি",
+    "free": "free ফ্রি বিনামূল্যে",
+    "fri": "free ফ্রি",
+    "tourist": "tourist ট্যুরিস্ট",
+    "turist": "tourist ট্যুরিস্ট",
+    "sromo": "labour শ্রম",
+    "shromo": "labour শ্রম",
+    "wing": "wing উইং",
+    "ching": "spot চিনব",
+    "chinbo": "spot চিনব চেনার",
+    "data": "data ডেটা",
+    "entry": "entry এন্ট্রি",
+    "online": "online অনলাইন",
+    "chobi": "photo ছবি",
+    "upload": "upload আপলোড",
+    "score": "score স্কোর",
+    "bmet": "bmet বিএমইটি",
+    "baira": "baira বায়রা",
+    "demo": "demo DEMO জেলা",
+    "oboidho": "illegal অবৈধ তালিকায়",
+    "list": "list তালিকা",
 }
-SUFFIX_BN = ("গুলোর", "গুলো", "দের", "\u09dfের", "ের", "েরা", "তে", "কে", "রা", "টি", "টা", "\u09df", "ে")
+SUFFIX_BN = (
+    "গুলোর",
+    "গুলো",
+    "দের",
+    "\u09dfের",
+    "ের",
+    "েরা",
+    "তে",
+    "কে",
+    "রা",
+    "টি",
+    "টা",
+    "\u09df",
+    "ে",
+    "নো",
+    "বো",
+    "ব",
+)
 SUFFIX_EN = ("er", "te", "e", "r", "y")
 GENERIC = set("united arab republic of the and south north states kingdom islands new".split())
 GENERIC_BN = set("দক্ষিণ সংযুক্ত আরব যুক্ত".split())
@@ -175,8 +235,13 @@ class Chunk:
     short_bn: str = ""
     short_en: str = ""
     page: bool = False
+    qa: bool = False
+    tf: dict = field(default_factory=dict)
+    size: int = 1
+    head: set = field(default_factory=set)
 
 
+OFFICE_WORDS = set("embassy দূতাবাস হাইকমিশন মিশন consulate কনস্যুলেট".split())
 RANK = {"emb": 0, "hc": 0, "visa": 1, "dhc": 1, "cg": 1, "ahc": 2, "con": 2, "pm": 3}
 
 
@@ -204,7 +269,7 @@ def short(name: str, phones: str, emergency: str, web: str, lang: str) -> str:
 
 def stems(w: str) -> list:
     if not BANGLA.search(w):
-        return []
+        return [w[: -len(x)] for x in ("ing", "ed", "es", "s") if w.endswith(x) and len(w) - len(x) >= 3][:1]
     out = [w[: -len(x)] for x in SUFFIX_BN if w.endswith(x) and len(w) - len(x) >= 2]
     if w.endswith("র") and len(w) > 3 and "\u09be" <= w[-2] <= "\u09cc":
         out.append(w[:-1])
@@ -284,6 +349,7 @@ def page_pairs(raw: str) -> tuple[str, str, list[tuple[str, str]]]:
     main = re.search(r"<main.*?</main>", raw, re.S)
     part = main.group(0) if main else ""
     part = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", "", part, flags=re.S)
+    part = re.sub(r"<!--faq-->.*?<!--/faq-->", "", part, flags=re.S)
     pairs = []
     for en, bn in re.findall(r'data-en="([^"]+)"[^>]*>([^<]+)', part):
         bn, en = html.unescape(bn).strip(), html.unescape(en).strip()
@@ -510,11 +576,38 @@ def data_chunks() -> list[Chunk]:
     return out
 
 
+TUNE = (
+    json.loads((DATA_DIR / "chat-tuning.json").read_text(encoding="utf-8"))
+    if (DATA_DIR / "chat-tuning.json").exists()
+    else {}
+)
+
+
+def qa_chunks() -> list[Chunk]:
+    out = []
+    faq = json.loads((DATA_DIR / "faq.json").read_text(encoding="utf-8"))["pages"]
+    rows = [(SITE + ("/" if p == "index.html" else "/" + p[:-5]), q) for p, qs in faq.items() for q in qs]
+    learn = ROOT / "js" / "p" / "learn.js"
+    if learn.exists():
+        four = re.compile(r'\["([^"\]]+)",\s*"([^"\]]+)",\s*"([^"\]]+)",\s*"([^"\]]+)"\]')
+        rows += [(SITE + "/learn", list(m)) for m in four.findall(learn.read_text(encoding="utf-8"))]
+    for url, (q, qe, a, ae) in rows:
+        out.append(Chunk(f"{q} / {qe}", url, f"{q}\n{a}", f"{qe}\n{ae}", qa=True))
+    return out
+
+
 @lru_cache
 def library() -> tuple[list[Chunk], dict[str, float]]:
-    chunks = site_chunks() + data_chunks()
+    chunks = site_chunks() + data_chunks() + qa_chunks()
     for c in chunks:
-        c.words = words(c.title + " " + c.bn + " " + c.en)
+        toks = [w for w in tokens(c.title + " " + c.bn + " " + c.en) if w not in STOP and len(w) > 1]
+        c.words = set(toks)
+        c.size = max(len(toks), 1)
+        tf: dict[str, int] = {}
+        for w in toks:
+            tf[w] = tf.get(w, 0) + 1
+        c.tf = tf
+        c.head = words(c.title.split("/")[0]) if c.qa else set()
     seen: dict[str, int] = {}
     for c in chunks:
         for w in c.words:
@@ -524,7 +617,18 @@ def library() -> tuple[list[Chunk], dict[str, float]]:
     return chunks, idf
 
 
-def find(question: str, limit: int = 8) -> list[Chunk]:
+@lru_cache
+def mean_size() -> float:
+    chunks, _ = library()
+    return sum(c.size for c in chunks) / (len(chunks) or 1)
+
+
+def find(question: str, limit: int = 8, **opts) -> list[Chunk]:
+    k1 = opts.get("k1", TUNE.get("k1", 1.2))
+    b = opts.get("b", TUNE.get("b", 0.75))
+    qa = opts.get("qa", TUNE.get("qa", 1.0))
+    head = opts.get("head", TUNE.get("head", 1.0))
+    near = opts.get("near", TUNE.get("near", 40.0))
     chunks, idf = library()
     want = words(expand(question))
     if not want:
@@ -532,16 +636,21 @@ def find(question: str, limit: int = 8) -> list[Chunk]:
     places = countries_in(question)
     if places:
         limit = max(limit, 18)
+    avg = mean_size()
     scored = []
     for c in chunks:
         if places and c.iso and c.iso not in places:
             continue
         hit = want & c.words
-        if hit:
-            score = sum(idf.get(w, 0) for w in hit)
-            if c.iso and c.iso in places:
-                score += 40
-            scored.append((score, c))
+        if not hit:
+            continue
+        norm = k1 * (1 - b + b * c.size / avg)
+        score = sum(idf.get(w, 0) * c.tf[w] * (k1 + 1) / (c.tf[w] + norm) for w in hit)
+        if c.qa:
+            score = score * qa + head * sum(idf.get(w, 0) for w in want & c.head)
+        if c.iso and c.iso in places:
+            score += near
+        scored.append((score, c))
     scored.sort(key=lambda x: -x[0])
     return [c for _, c in scored[:limit]]
 
@@ -678,7 +787,12 @@ def fallback(chunks: list[Chunk], lang: str, question: str = "") -> str:
         + SITE
         + "/embassies"
     )
-    if offices and question and not countries_in(question) and chunks[0].kind:
+    if (
+        question
+        and not countries_in(question)
+        and not chunks[0].qa
+        and words(expand(question)) & OFFICE_WORDS
+    ):
         ask = (
             "কোন দেশের দূতাবাস বা অফিসের তথ্য চান? দেশের নাম লিখুন, যেমন সৌদি আরব, মালয়েশিয়া বা ভারত।"
             if bn
