@@ -996,3 +996,4 @@ body[data-page=login]:has(#out:not([hidden])) .site-footer,body[data-page=admin]
   .auth-card{padding-top:16px;padding-bottom:16px}
 }
 #loginView .login{margin:clamp(16px,6vh,56px) auto}
+body[data-page=login] #out:not([hidden]) ~ #local:not(.show){display:none}
