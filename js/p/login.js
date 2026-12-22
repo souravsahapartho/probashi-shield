@@ -13,7 +13,23 @@ document.addEventListener("psready", function(){
     $("lErr").textContent = ""; $("jErr").textContent = "";
     if(!quiet) (join ? $("jName") : $("lId")).focus();
   }
+  var as = new URLSearchParams(location.search).get("as");
   if(new URLSearchParams(location.search).get("join") === "1") tab(true, true);
+  function who(){
+    var T = {
+      agency: [["এজেন্সি লগইন বা নতুন অ্যাকাউন্ট", "Agency log in or sign up"], ["লাইসেন্সের কাগজ জমা দিন, যাচাইয়ের পর কর্মীরা আপনাকে যাচাইকৃত দেখবেন।", "Send your licence papers. Once they are checked, workers see you as verified."], ["রিক্রুটিং এজেন্সির জন্য", "For recruiting agencies"], ["যাচাই টাকা দিয়ে কেনা যায় না", "Verification can never be bought"]],
+      admin: [["অ্যাডমিন লগইন", "Admin log in"], ["দলের দেওয়া অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।", "Log in with the admin account the team gave you."], ["শুধু দলের জন্য", "Team only"], ["অভিযোগ ও ব্যবহারকারী পর্যালোচনা", "Review reports and users"]]
+    }[as];
+    if(!T) return;
+    var set = function(id, v){ var el = $(id); el.setAttribute("data-bn", v[0]); el.setAttribute("data-en", v[1]); el.textContent = PS.L(v[0], v[1]); };
+    set("authH", T[0]); set("authSub", T[1]); set("sideKick", T[2]); set("sideBig", T[3]);
+    if(as === "agency"){
+      tab(true, true);
+      var r = document.querySelector("input[name=role][value=agency]"); if(r) r.checked = true;
+    }
+    if(as === "admin"){ $("tJoin").hidden = true; document.querySelector(".seg").classList.add("one"); tab(false, true); }
+  }
+  who();
   $("tLogin").onclick = function(){ tab(false); };
   $("tJoin").onclick = function(){ tab(true); };
   [$("tLogin"), $("tJoin")].forEach(function(b){
