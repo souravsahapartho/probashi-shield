@@ -16,6 +16,7 @@ PAGES = [
     "index",
     "check-agent",
     "cost-check",
+    "safe-check",
     "scan-offer",
     "tracker",
     "vault",

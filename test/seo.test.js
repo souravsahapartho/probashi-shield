@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const SITE = "https://probashi-shield-bd.vercel.app";
 const read = f => readFile(root + f, "utf8");
 const country = (await readdir(root + "embassy")).filter(f => f.endsWith(".html")).map(f => "embassy/" + f);
-const open = ["index.html", "check-agent.html", "cost-check.html", "scan-offer.html", "tracker.html", "vault.html", "report.html", "learn.html", "agents.html", "embassies.html", "about.html", "pricing.html", "impact.html", ...country];
+const open = ["index.html", "safe-check.html", "check-agent.html", "cost-check.html", "scan-offer.html", "tracker.html", "vault.html", "report.html", "learn.html", "agents.html", "embassies.html", "about.html", "pricing.html", "impact.html", ...country];
 
 function blocks(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));

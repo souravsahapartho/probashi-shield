@@ -6,6 +6,8 @@ document.addEventListener("psready", function(){
   document.getElementById("chips").addEventListener("click", function(e){ var b = e.target.closest(".chip"); if(b){ q.value = b.dataset.v; run(); } });
   document.getElementById("f").addEventListener("submit", function(e){ e.preventDefault(); run(); });
   document.addEventListener("langchange", function(){ if(last) render(last); });
+  var deep = new URLSearchParams(location.search).get("q");
+  if(deep){ q.value = deep.slice(0, 120); run(); }
 
   var advice = {
     active:{c:"ok",bn:"বিএমইটির তালিকায় লাইসেন্স চালু আছে। তবুও লিখিত চুক্তি নিন, ব্যাংকে টাকা দিন, রসিদ রাখুন।",en:"BMET lists this licence as active. Still get a written contract, pay through the bank and keep receipts."},

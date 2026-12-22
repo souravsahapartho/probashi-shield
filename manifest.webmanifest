@@ -18,5 +18,38 @@
    "type": "image/png",
    "purpose": "any"
   }
+ ],
+ "share_target": {
+  "action": "/scan-offer",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ },
+ "shortcuts": [
+  {
+   "name": "টাকা দেওয়ার আগে পরীক্ষা",
+   "short_name": "পরীক্ষা",
+   "url": "/safe-check",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "অফার স্ক্যান",
+   "short_name": "স্ক্যান",
+   "url": "/scan-offer",
+   "icons": [
+    {
+     "src": "/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }

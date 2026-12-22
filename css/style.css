@@ -1008,3 +1008,27 @@ body[data-page=login] #out:not([hidden]) ~ #local:not(.show){display:none}
   .auth-form .hint{font-size:.78rem;margin-top:6px;line-height:1.4}
   .auth-foot{margin-top:8px}
 }
+.safegrid{align-items:start;margin-top:18px}
+.sgrid2{display:grid;grid-template-columns:1.2fr 1fr;gap:0 12px}
+.sq{border:0;padding:0;margin:0 0 14px}
+.sq legend{font-weight:600;margin-bottom:6px;font-size:.95rem}
+.sopts{display:flex;flex-wrap:wrap;gap:8px}
+.sopts label{display:flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 12px;border:1px solid var(--line-s);border-radius:var(--r-pill);cursor:pointer;background:var(--card);font-size:.9rem}
+.sopts label:has(input:checked){border-color:var(--brand);background:var(--brand-l);font-weight:600}
+.sopts input{width:18px;height:18px;accent-color:var(--brand)}
+.sbtns{gap:10px;flex-wrap:wrap}
+#sOut .empty{display:flex;flex-direction:column;gap:6px;text-align:center;color:var(--muted)}
+.sverdict{border-top:6px solid var(--line)}
+.sverdict.ok{border-top-color:var(--ok)}.sverdict.warn{border-top-color:var(--warn)}.sverdict.bad{border-top-color:var(--bad)}.sverdict.info{border-top-color:var(--brand)}
+.sverdict h2{margin:2px 0 6px;font-size:clamp(1.4rem,3vw,1.9rem)}
+.sverdict.ok h2{color:var(--ok)}.sverdict.warn h2{color:var(--warn)}.sverdict.bad h2{color:var(--bad)}
+.sverdict h3{font-size:1.02rem;margin:18px 0 8px}
+.schecks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.schecks li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--tint);font-size:.94rem;line-height:1.45}
+.schecks .sic{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:700;font-size:.85rem;color:#fff;background:var(--muted)}
+.schecks li.ok .sic{background:var(--ok)}.schecks li.warn .sic{background:var(--warn)}.schecks li.bad .sic{background:var(--bad)}
+.schecks li.bad{background:var(--bad-l)}.schecks li.warn{background:var(--warn-l)}
+.stips{margin:0;padding-left:20px;display:grid;gap:6px;font-size:.94rem}
+.sacts{gap:8px;flex-wrap:wrap;margin-top:16px}
+@media (min-width:981px){#sOut{position:sticky;top:calc(var(--hh,68px) + 16px)}}
+@media (max-width:520px){.sgrid2{grid-template-columns:1fr}}

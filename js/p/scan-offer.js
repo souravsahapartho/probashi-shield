@@ -202,4 +202,9 @@ document.addEventListener("psready", function(){
     scan(v, sample);
   });
   document.addEventListener("langchange", function(){ if(lastResult) show(false); });
+  var sp = new URLSearchParams(location.search), shared = [sp.get("title"), sp.get("text"), sp.get("url")].filter(Boolean).join("\n").trim();
+  if(shared){
+    document.getElementById("txt").value = shared.slice(0, 4000);
+    setTimeout(function(){ document.getElementById("f").requestSubmit(); }, 0);
+  }
 });
