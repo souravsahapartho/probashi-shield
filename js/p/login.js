@@ -30,7 +30,8 @@ document.addEventListener("psready", function(){
     if(as === "admin"){ $("tJoin").hidden = true; document.querySelector(".seg").classList.add("one"); tab(false, true); }
   }
   who();
-  $("showLocal").onclick = function(e){ e.preventDefault(); $("local").classList.add("show"); $("local").scrollIntoView({behavior:"smooth", block:"start"}); };
+  $("showLocal").onclick = function(e){ e.preventDefault(); history.replaceState(null, "", location.pathname + location.search + "#local"); $("local").classList.add("show"); $("local").scrollIntoView({behavior:"smooth", block:"start"}); };
+  if(location.hash === "#local") $("local").classList.add("show");
   $("tLogin").onclick = function(){ tab(false); };
   $("tJoin").onclick = function(){ tab(true); };
   [$("tLogin"), $("tJoin")].forEach(function(b){

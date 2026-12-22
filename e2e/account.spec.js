@@ -112,6 +112,7 @@ test("data on the phone can be backed up and restored", async ({ page }) => {
   await page.goto("/tracker");
   await page.locator("#st0").check();
   await page.goto("/login");
+  await page.locator("#showLocal").click();
   await expect(page.locator("#counts div").first()).toContainText("৪");
   const [file] = await Promise.all([page.waitForEvent("download"), page.locator("#exp").click()]);
   expect(file.suggestedFilename()).toMatch(/^probashi-shield-backup-\d{4}-\d{2}-\d{2}\.json$/);

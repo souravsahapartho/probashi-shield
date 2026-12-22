@@ -997,3 +997,14 @@ body[data-page=login]:has(#out:not([hidden])) .site-footer,body[data-page=admin]
 }
 #loginView .login{margin:clamp(16px,6vh,56px) auto}
 body[data-page=login] #out:not([hidden]) ~ #local:not(.show){display:none}
+@media (max-width:520px){
+  .auth-sub{display:none}
+  .auth-card{padding:4px 0 8px}
+  .auth-card h1{font-size:1.25rem}
+  .auth-card .seg{margin:10px 0 8px}
+  .auth-form .field{margin-bottom:8px}
+  .auth-form label{margin-bottom:2px}
+  .auth-form .rolepick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .auth-form .hint{font-size:.78rem;margin-top:6px;line-height:1.4}
+  .auth-foot{margin-top:8px}
+}
