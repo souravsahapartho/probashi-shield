@@ -934,3 +934,17 @@ html.dark .js-theme svg{fill:none}
 .chat-sug .chip:disabled{opacity:.55;cursor:default}
 @keyframes sugin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chat-sug .chip{animation:none}}
+.emore{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--link);white-space:nowrap}
+.ec h2 .ecount+.emore{margin-left:0}
+body[data-page=country] .elines li{display:block}
+body[data-page=country] .elines li>span:first-child{font-weight:600;color:var(--muted)}
+.esec{font-size:1.15rem;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ecost{margin-top:24px}
+.ecost h2{font-size:1.05rem;margin:0 0 6px}
+.ecost p{margin:0 0 10px}
+body[data-page=country] .faq{margin-top:28px}
+.enear{margin:24px 0}
+.enear h2{font-size:1.05rem;margin:0 0 10px}
+.enear .chips{display:flex;flex-wrap:wrap;gap:8px}
+.faqb{padding-top:0}
+.faq h2{margin-bottom:14px}

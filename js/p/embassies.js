@@ -172,7 +172,7 @@ document.addEventListener("psready", function(){
       }
       return '<section class="ec' + (ms.length ? "" : " none") + '" id="c-' + iso + '"><h2><span class="eflag" aria-hidden="true">' + flag(iso) + "</span><span>" + PS.esc(cname(iso, PS.lang)) + "</span>" +
         (PS.lang === "bn" ? '<small lang="en">' + PS.esc(cname(iso, "en")) + "</small>" : "") +
-        '<span class="ecount">' + (ms.length ? PS.L(PS.n(ms.length) + "টি মিশন", ms.length + (ms.length === 1 ? " mission" : " missions")) : PS.L("মিশন নেই", "No mission")) + "</span></h2>" + body + home(iso, ms.length) + "</section>";
+        '<span class="ecount">' + (ms.length ? PS.L(PS.n(ms.length) + "টি মিশন", ms.length + (ms.length === 1 ? " mission" : " missions")) : PS.L("মিশন নেই", "No mission")) + "</span>" + (D.pages && D.pages[iso] ? '<a class="emore" href="/embassy/' + D.pages[iso] + '">' + PS.L("পুরো পাতা", "Full page") + "</a>" : "") + "</h2>" + body + home(iso, ms.length) + "</section>";
     }).join("");
   }
   function home(iso, any){
