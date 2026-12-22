@@ -948,3 +948,9 @@ body[data-page=country] .faq{margin-top:28px}
 .enear .chips{display:flex;flex-wrap:wrap;gap:8px}
 .faqb{padding-top:0}
 .faq h2{margin-bottom:14px}
+.cacts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+#printArea{display:none}
+#printArea .pcard{border:2px solid #000;border-radius:10px;padding:14px 18px;max-width:420px}
+#printArea .pcard h2{font-size:18px;margin:0 0 10px}
+#printArea .pcard p{margin:0 0 8px;font-size:14px}
+@media (max-width:480px){.cacts .btn{flex:1 1 100%;justify-content:center}}

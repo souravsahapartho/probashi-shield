@@ -58,7 +58,7 @@ const headEnd = shell.indexOf("</head>");
 const headInner = shell.slice(shell.indexOf("<head>") + 6, headEnd);
 const keep = headInner.split("\n").filter(l => /charset|viewport|robots|theme-color|rel="icon"|apple-touch|manifest|preload|theme\.js|style\.css|og:type|og:site_name|og:image|og:locale|twitter:card|twitter:image/.test(l)).join("\n");
 const header = shell.slice(shell.indexOf("<noscript>"), shell.indexOf("<main id=\"main\">"));
-const tail = shell.slice(shell.indexOf("</main>") + 7).replace(/<script src="\/js\/p\/embassies\.js[^"]*"><\/script>\n?/, "");
+const tail = shell.slice(shell.indexOf("</main>") + 7).replace(/<script src="\/js\/p\/embassies\.js[^"]*"><\/script>/, '<script src="/js/p/country.js?v=0"></script>');
 const hot = shell.split("\n").find(l => l.includes('class="ehot"')).trim();
 
 let made = 0;
@@ -120,6 +120,8 @@ for (const iso of isos) {
 <h1 data-en="Bangladesh embassy in ${esc(en)}: address, phone and emergency number">${esc(at(bn))} বাংলাদেশ দূতাবাস: ঠিকানা, ফোন ও জরুরি নম্বর</h1>
 <p class="muted elead" data-en="${esc(`Every Bangladesh mission in ${en}, with phone, emergency number, email and hours. Calling the embassy is free, and it never asks for money to help you.`)}">${esc(`${at(bn)} বাংলাদেশের প্রতিটি মিশনের ফোন, জরুরি নম্বর, ইমেইল ও অফিসের সময় এক পাতায়। দূতাবাসে ফোন করতে বা সাহায্য পেতে কোনো টাকা লাগে না।`)}</p>
 ${hot}
+<div class="cacts"><button type="button" class="btn sm" id="cSave" data-en="Save numbers to phone">নম্বরগুলো ফোনে সেভ করুন</button><button type="button" class="btn sm alt" id="cShare" data-en="Share this page">শেয়ার করুন</button><button type="button" class="btn sm alt" id="cPrint" data-en="Print emergency card">জরুরি কার্ড প্রিন্ট</button></div>
+<script type="application/json" id="cdata">${JSON.stringify({ bn, en, slug, hotline: d.hotline, missions: ms.map(m => ({ name: m.name, nameBn: m.nameBn, city: m.city, phones: m.phones || [], emergency: m.emergency || "", emails: m.emails || [], address: m.address || "", web: m.web || "" })) }).replace(/</g, "\\u003c")}</script>
 <h2 class="esec" data-en="Bangladesh missions in ${esc(en)}">${esc(at(bn))} বাংলাদেশ মিশন</h2>
 <div class="egrid">${ms.map(card).join("")}</div>
 ${hs.length ? `<h2 class="esec" data-en="${esc(en)} embassy and offices in Bangladesh">বাংলাদেশে ${esc(of(bn))} দূতাবাস ও অফিস</h2>\n<div class="egrid">${hs.map(card).join("")}</div>` : ""}
