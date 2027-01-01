@@ -23,11 +23,12 @@ LABEL = "QA (test)"
 
 
 def has(col):
-    return col.contains(LABEL, autoescape=True)
+    return or_(col.contains(LABEL, autoescape=True), col.like("%QA%(test)%"))
 
 
 def qa_users(db: Session) -> list[User]:
-    return db.scalars(select(User).where(has(User.name), User.role != "admin").order_by(User.id)).all()
+    marked = or_(has(User.name), User.email.like("qa.%@example.com"))
+    return db.scalars(select(User).where(marked, User.role != "admin").order_by(User.id)).all()
 
 
 def find(db: Session) -> dict:
