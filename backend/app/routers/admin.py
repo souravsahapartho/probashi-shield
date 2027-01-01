@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
+from .. import qa
 from ..audit import record
 from ..db import DbSession
 from ..deps import AdminUser
@@ -133,3 +134,28 @@ def change_user(user_id: int, body: UserChange, db: DbSession, admin: AdminUser)
         record(db, admin.id, "user.unblocked" if body.active else "user.blocked", f"user:{user.id}")
         db.commit()
     return public(user) | {"active": user.active}
+
+
+@router.get("/qa-data")
+def qa_data(db: DbSession, admin: AdminUser):
+    found = qa.find(db)
+    return {"label": qa.LABEL, "counts": qa.counts(found), "items": found["items"][:200]}
+
+
+@router.delete("/qa-data")
+def delete_qa_data(db: DbSession, admin: AdminUser, expect: Annotated[int, Query(ge=1)]):
+    found = qa.find(db)
+    total = qa.counts(found)["total"]
+    if total != expect:
+        raise HTTPException(
+            409,
+            detail={
+                "code": "changed",
+                "message": "The test rows changed since you looked. Check the list again.",
+                "total": total,
+            },
+        )
+    removed = qa.purge(db, found)
+    record(db, admin.id, "qa.purged", "qa-data", **removed)
+    db.commit()
+    return {"removed": removed}

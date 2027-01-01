@@ -156,12 +156,39 @@ window.PSAdminLive = function(view, L){
     }, fail);
   }
 
+  var kinds = {user:["অ্যাকাউন্ট", "Account"], report:["অভিযোগ", "Report"], receipt:["রসিদ", "Receipt"], scan:["স্ক্যান", "Scan"], feedback:["মতামত", "Feedback"], claim:["এজেন্সির আবেদন", "Agency claim"], agency:["এজেন্সি", "Agency"]};
+
+  function qa(){
+    wait();
+    PS.api("GET", "/admin/qa-data").then(function(r){
+      var c = r.counts, rows = r.items;
+      var parts = [["users", "অ্যাকাউন্ট", "accounts"], ["reports", "অভিযোগ", "reports"], ["receipts", "রসিদ", "receipts"], ["scans", "স্ক্যান", "scans"], ["feedback", "মতামত", "feedback"], ["claims", "এজেন্সির আবেদন", "agency claims"], ["agencies", "এজেন্সি", "agencies"], ["steps", "ট্র্যাকারের ধাপ", "tracker steps"]].filter(function(p){ return c[p[0]]; });
+      view.innerHTML = h1("পরীক্ষার ডেটা", "Test data") +
+        '<p class="muted">' + L("পরীক্ষার সময় যেসব সারিতে \"" + PS.esc(r.label) + "\" লেখা রাখা হয়েছিল, আর ওই পরীক্ষার অ্যাকাউন্টের সব ডেটা। অ্যাডমিন অ্যাকাউন্ট কখনো এখানে আসে না।", "Rows that were labelled \"" + PS.esc(r.label) + "\" during testing, and everything that belongs to those test accounts. Admin accounts never show up here.") + '</p>' +
+        (c.total ? '<div class="kpis">' + parts.map(function(p){ return '<div class="kpi"><b>' + PS.n(c[p[0]]) + '</b>' + L(p[1], p[2]) + '</div>'; }).join("") + '</div>' +
+          '<div class="panel"><div class="tablewrap"><table class="t stack"><thead><tr><th>' + L("ধরন", "Kind") + '</th><th>ID</th><th>' + L("লেখা", "Text") + '</th></tr></thead><tbody>' +
+          rows.map(function(x){ var k = kinds[x.kind] || [x.kind, x.kind]; return '<tr><td data-label="' + L("ধরন", "Kind") + '">' + L(k[0], k[1]) + '</td><td data-label="ID">' + PS.esc(x.id) + '</td><td data-label="' + L("লেখা", "Text") + '">' + PS.esc(x.label) + '</td></tr>'; }).join("") +
+          '</tbody></table></div></div>' +
+          '<div class="row" style="margin-top:14px"><button class="btn danger" type="button" id="qaDel">' + L("এই " + PS.n(c.total) + "টি সারি মুছুন", "Delete these " + c.total + " rows") + '</button></div>'
+          : '<div class="empty"><b>' + L("কোনো পরীক্ষার ডেটা নেই", "No test data left") + '</b>' + L("লাইভ ডেটাবেস পরিষ্কার।", "The live database is clean.") + '</div>');
+      var del = document.getElementById("qaDel");
+      if(del) del.onclick = function(){
+        PS.confirm(L(PS.n(c.total) + "টি সারি মুছবেন?", "Delete " + c.total + " rows?"), L("শুধু উপরের তালিকার সারিগুলো মুছবে। এটি ফেরানো যাবে না।", "Only the rows listed above are removed. This cannot be undone."), L("মুছুন", "Delete"), function(){
+          del.disabled = true;
+          PS.api("DELETE", "/admin/qa-data?expect=" + c.total).then(function(res){
+            PS.toast(L(PS.n(res.removed.total) + "টি সারি মুছে ফেলা হয়েছে", res.removed.total + " rows removed")); qa();
+          }, function(err){ PS.toast(PS.errText(err)); qa(); });
+        }, true);
+      };
+    }, fail);
+  }
+
   return function route(){
     var next = (location.hash || "#dash").slice(1);
-    if(["dash", "agents", "reports", "users", "claims"].indexOf(next) < 0) next = "dash";
+    if(["dash", "agents", "reports", "users", "claims", "qa"].indexOf(next) < 0) next = "dash";
     if(next !== cur) page = 1;
     cur = next;
     document.querySelectorAll("#side a[data-v]").forEach(function(a){ a.classList.toggle("on", a.dataset.v === cur); });
-    ({dash:dash, agents:agents, reports:reports, users:users, claims:claims})[cur]();
+    ({dash:dash, agents:agents, reports:reports, users:users, claims:claims, qa:qa})[cur]();
   };
 };
