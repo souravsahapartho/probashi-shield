@@ -32,6 +32,23 @@ for (const path of pages) {
   });
 }
 
+for (const path of pages) {
+  test(`${path} is no wider than the phone's own screen`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const want = page.viewportSize().width;
+    const wide = await page.evaluate(w => {
+      const out = [];
+      for (const el of document.querySelectorAll("body *")) {
+        const r = el.getBoundingClientRect();
+        if (r.width && r.right > w + 1 && getComputedStyle(el).position !== "fixed") out.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 40)} r=${Math.round(r.right)}`);
+      }
+      return { inner: innerWidth, wide: out.slice(0, 8) };
+    }, want);
+    expect(wide.inner, JSON.stringify(wide)).toBeLessThanOrEqual(want);
+  });
+}
+
 test("the helper chat opens inside the screen and closes again", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/cost-check");
