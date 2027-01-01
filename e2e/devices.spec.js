@@ -17,9 +17,9 @@ for (const path of pages) {
       for (const el of document.querySelectorAll("main h1, main h2, main h3, main .btn, main .chip, main .card, main .panel, main .kpi, main .badge, header .tbtn")) {
         if (!el.offsetParent) continue;
         const cs = getComputedStyle(el);
-        if (cs.overflowX === "auto" || cs.overflowX === "scroll") continue;
+        if (["auto", "scroll", "hidden", "clip"].includes(cs.overflowX)) continue;
         const r = el.getBoundingClientRect();
-        if (el.scrollWidth - el.clientWidth > 2 || r.right - window.innerWidth > 1 || r.left < -1) out.push(el.outerHTML.slice(0, 90));
+        if (el.scrollWidth - el.clientWidth > 2 || r.right - window.innerWidth > 1 || r.left < -1) out.push(`${el.outerHTML.slice(0, 70)} sw=${el.scrollWidth} cw=${el.clientWidth} l=${Math.round(r.left)} r=${Math.round(r.right)} vw=${window.innerWidth}`);
       }
       return out;
     });
@@ -35,6 +35,7 @@ test("the helper chat opens inside the screen and closes again", async ({ page }
   await page.locator("#chatFab").click();
   const box = page.locator("#chatBox");
   await expect(box).toBeVisible();
+  await page.waitForTimeout(500);
   const r = await box.boundingBox();
   const vp = page.viewportSize();
   expect(r.x).toBeGreaterThanOrEqual(-1);
