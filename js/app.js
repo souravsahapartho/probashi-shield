@@ -507,6 +507,26 @@
 
   window.addEventListener("offline", function(){ PS.toast(PS.L("আপনি অফলাইনে আছেন। গাইড, ট্র্যাকার আর খরচের হিসাব এখনো চলবে।", "You're offline. Guides, the tracker and the cost check still work.")); });
   window.addEventListener("online", function(){ PS.toast(PS.L("আবার অনলাইনে ফিরেছেন", "You're back online")); });
+  var installEvt = null;
+  function offerInstall(){
+    if(!installEvt || document.body.dataset.page !== "home" || document.getElementById("installBox")) return;
+    try{ if(localStorage.getItem("ps_install_no")) return; }catch(e){}
+    var hero = document.querySelector(".hero");
+    if(!hero) return;
+    var box = document.createElement("div");
+    box.className = "wrap"; box.id = "installBox";
+    box.innerHTML = '<div class="install" role="region" aria-label="' + PS.L("অ্যাপ হিসেবে রাখুন", "Keep it as an app") + '"><p>' + PS.L("ফোনের হোম স্ক্রিনে রেখে দিন। নেট না থাকলেও গাইড, ট্র্যাকার আর খরচের হিসাব চলবে।", "Keep it on your home screen. Guides, the tracker and the cost check work even without internet.") + '</p><div class="row" style="gap:8px"><button class="btn" type="button" id="installYes">' + PS.L("হোম স্ক্রিনে রাখুন", "Add to home screen") + '</button><button class="btn alt" type="button" id="installNo">' + PS.L("এখন না", "Not now") + '</button></div></div>';
+    hero.insertAdjacentElement("afterend", box);
+    document.getElementById("installNo").onclick = function(){ try{ localStorage.setItem("ps_install_no", "1"); }catch(e){} box.remove(); };
+    document.getElementById("installYes").onclick = function(){
+      var ev = installEvt; installEvt = null;
+      if(!ev){ box.remove(); return; }
+      ev.prompt();
+      (ev.userChoice || Promise.resolve({})).then(function(r){ if(r && r.outcome === "accepted") PS.toast(PS.L("হোম স্ক্রিনে যোগ হয়েছে", "Added to your home screen")); box.remove(); });
+    };
+  }
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); installEvt = e; if(document.readyState === "loading") document.addEventListener("psready", offerInstall); else offerInstall(); });
+  window.addEventListener("appinstalled", function(){ installEvt = null; var b = document.getElementById("installBox"); if(b) b.remove(); });
   if("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))){
     window.addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });
   }
