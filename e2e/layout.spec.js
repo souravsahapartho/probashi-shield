@@ -16,7 +16,8 @@ for (const path of pages) {
     );
     expect(small, "tiny tap targets").toEqual([]);
     const name = path === "/" ? "home" : path.slice(1);
-    await page.screenshot({ path: `test-results/shots/${info.project.name}-${name}.png`, fullPage: true });
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight * window.devicePixelRatio);
+    await page.screenshot({ path: `test-results/shots/${info.project.name}-${name}.png`, fullPage: tall < 32000 });
     expect(errors).toEqual([]);
   });
 }

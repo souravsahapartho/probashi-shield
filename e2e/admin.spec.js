@@ -30,3 +30,20 @@ test("opening the admin page without logging in goes to the login page first", a
   await expect(page).toHaveURL(/\/login\?next=%2Fadmin/);
   await expect(page.locator("footer a[href='/admin']")).toHaveCount(0);
 });
+
+test("an admin sees the QA (test) rows with a count and removes only those", async ({ page, request }) => {
+  const mark = "QA (test) e2e " + Date.now();
+  await request.post("/py/reports", { data: { agency: "RL 1857", amount_bdt: 1000, description: mark, consent: true } });
+  const keep = "আসল অভিযোগ " + Date.now();
+  const kept = await request.post("/py/reports", { data: { agency: "RL 1857", amount_bdt: 1000, description: keep, consent: true } });
+  const keepRef = (await kept.json()).ref;
+  await useSession(page, await logIn(request, "01999999999", "e2e-admin-pass"));
+  await page.goto("/admin#qa");
+  await expect(page.locator("#view")).toContainText(mark.slice(0, 20));
+  await page.locator("#qaDel").click();
+  await page.locator("#mYes").click();
+  await expect(page.locator("#view .empty")).toBeVisible();
+  await page.goto("/admin#reports");
+  await page.locator("[data-f=all]").click();
+  await expect(page.locator(".qitem", { hasText: keepRef })).toBeVisible();
+});

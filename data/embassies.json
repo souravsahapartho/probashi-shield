@@ -600,14 +600,14 @@
    "web": "https://thimphu.mofa.gov.bd",
    "address": "Plot: Hejo, Thimphu, Bhutan",
    "phones": [
-    "+975 2 332 771",
-    "+975 7728 6152 (emergency)"
+    "+975 2 332 771"
    ],
    "emails": [
     "mission.thimphu@mofa.gov.bd"
    ],
    "url": "https://thimphu.mofa.gov.bd/pages/static-pages/6952669335ce18e1c05aa24c",
-   "read": "2027-01-01"
+   "read": "2027-01-01",
+   "emergency": "+975 7728 6152"
   },
   {
    "id": 8,
@@ -916,8 +916,7 @@
    "src": "gov",
    "address": "Near Circuit House, Kunjaban, Agartala, Tripura 799006, India",
    "phones": [
-    "+91 381 232 4807",
-    "+91 92450 47172 (24/7 emergency hotline)"
+    "+91 381 232 4807"
    ],
    "emergency": "+91 92450 47172",
    "emails": [
@@ -1500,10 +1499,10 @@
    "src": "govphone",
    "address": "Plot 2609, Hassan Musa Katsina Street, Asokoro, Abuja, Nigeria",
    "phones": [
-    "+234 818 779 7283 (consular)",
-    "+234 907 385 9213 (consular)",
-    "+234 703 559 0525 (commercial)",
-    "+234 816 736 1027 (Bangladeshi citizens)"
+    "+234 818 779 7283",
+    "+234 907 385 9213",
+    "+234 703 559 0525",
+    "+234 816 736 1027"
    ],
    "emails": [
     "mission.abuja@mofa.gov.bd",
@@ -2174,7 +2173,7 @@
    "address": "Seamark House, Edge Lane, Droylsden, Manchester M43 6BB, United Kingdom",
    "phones": [
     "+44 161 843 0380",
-    "+44 7459 863577 (consular WhatsApp, text only)"
+    "+44 7459 863577"
    ],
    "hours": "Consular: Mon–Thu 10:00–13:30, Fri 10:00–12:30; visa/NVR pick-up Tue & Fri 15:30–16:30",
    "web": "https://manchester.mofa.gov.bd",
@@ -2224,7 +2223,7 @@
    "address": "31-10 37th Avenue, Suite 201, Long Island City, NY 11101, USA",
    "phones": [
     "+1 212 599 6767",
-    "+1 844 861 1971 (toll-free)"
+    "+1 844 861 1971"
    ],
    "emails": [
     "contact@bdcgny.org"
@@ -2404,8 +2403,7 @@
    "phones": [
     "+880 2 4777 30539",
     "+880 2 4777 30540",
-    "+880 2 4777 30541",
-    "+880 1321 157997 (emergency, Indian nationals only)"
+    "+880 2 4777 30541"
    ],
    "emails": [
     "ahc.khulna@mea.gov.in",
@@ -2662,7 +2660,7 @@
    "src": "gov",
    "address": "Madani Avenue, Baridhara, Dhaka 1212",
    "phones": [
-    "+880 2 5566 2000 (also after-hours: press 0 for duty officer)"
+    "+880 2 5566 2000"
    ],
    "web": "https://bd.usembassy.gov",
    "emails": [
@@ -2720,8 +2718,7 @@
    "src": "gov",
    "address": "11 Felani Avenue, Baridhara Diplomatic Enclave, Dhaka 1212",
    "phones": [
-    "+880 2 5566 4100",
-    "+880 1711 564588 (emergency, German citizens only)"
+    "+880 2 5566 4100"
    ],
    "emails": [
     "info@dhaka.diplo.de"
@@ -2798,8 +2795,7 @@
    "address": "Felani Avenue, Baridhara Diplomatic Enclave, Dhaka 1212",
    "phones": [
     "+880 2 5566 8600",
-    "+880 9610 998554",
-    "+33 4 58 17 07 78 (from abroad)"
+    "+880 9610 998554"
    ],
    "web": "https://bd.diplomatie.gouv.fr",
    "hours": "Sun–Thu 08:30–16:00; consular services by appointment",
@@ -2878,7 +2874,7 @@
    "address": "Bay's Edgewater, 6th Floor, Plot NE(N) 12, North Avenue, Gulshan 2, Dhaka 1212",
    "phones": [
     "+880 2 5566 8900",
-    "+880 2 5566 8903 (visa section)"
+    "+880 2 5566 8903"
    ],
    "emails": [
     "dacamb@um.dk"
@@ -2922,8 +2918,7 @@
    ],
    "web": "https://www.netherlandsworldwide.nl/countries/bangladesh",
    "phones": [
-    "+880 2 2222 62717",
-    "+31 247 247 247 (from the Netherlands)"
+    "+880 2 2222 62717"
    ],
    "hours": "Sun–Thu 09:00–15:00",
    "url": "https://www.netherlandsworldwide.nl/contact/embassies-consulates-general/bangladesh/embassy-dhaka",
@@ -3039,8 +3034,7 @@
    "src": "gov",
    "address": "House 10, Road 14, Baridhara Diplomatic Zone, Dhaka",
    "phones": [
-    "+880 2 4108 0901 to 06",
-    "+880 1905 400079 (emergency, Filipino nationals)"
+    "+880 2 4108 0901"
    ],
    "web": "https://dhakape.dfa.gov.ph",
    "hours": "Sun–Thu 08:30–17:30",
@@ -3185,7 +3179,7 @@
    "src": "gov",
    "address": "House No. 13/A, Road No. 75, Gulshan 2, Dhaka 1212",
    "phones": [
-    "+880 2 5881 4529 to 32"
+    "+880 2 5881 4529"
    ],
    "emails": [
     "dak.consular@mfa.gov.ir"
@@ -3234,8 +3228,8 @@
    "address": "6 Madani Avenue, Baridhara Diplomatic Zone, Dhaka 1212",
    "phones": [
     "+880 9604 800100",
-    "+880 1704 967948 (consular emergencies only)",
-    "+880 1733 391686 (embassy emergencies only)"
+    "+880 1704 967948",
+    "+880 1733 391686"
    ],
    "emails": [
     "embassy.dhaka@mfa.gov.tr"

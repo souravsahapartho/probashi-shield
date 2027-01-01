@@ -1058,9 +1058,8 @@ img,video,canvas,svg{max-width:100%}
 @container (min-width:34rem){.card h3{font-size:var(--fs-2)}}
 :is(.btn,.chip,.tbtn,.tabbar a,.tabbar button){touch-action:manipulation}
 @media (hover:hover){.card:where(a,.hov):hover{transform:translateY(-2px);box-shadow:var(--sh-m)}}
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease)}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
 .install{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0;padding:14px 16px;border:1px solid var(--brand-m);border-radius:var(--r);background:var(--brand-l);color:var(--ink)}
 .install p{margin:0;flex:1 1 14rem}
 html.dark .install{background:var(--card);border-color:var(--line)}
+@media (min-width:981px) and (max-width:1180px){.tools .gold-o{display:none}.nav a,.navbtn{padding:9px 10px;font-size:.9rem}.tbtn{padding:0 11px}.tbtn.acct{max-width:7em}.hbar{gap:12px}}
+@media (min-width:981px) and (max-width:1080px){.brand span{display:none}}
