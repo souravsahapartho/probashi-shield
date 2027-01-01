@@ -113,6 +113,33 @@ def test_stray_hindi_letters_in_a_bangla_answer_become_bangla(client, monkeypatc
     assert body["text"] == "খরচ যাচাই টূল দেখুন।"
 
 
+def test_letters_from_other_scripts_are_asked_again_then_mended(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
+    calls = []
+
+    def fake(contents, system, search, wait):
+        calls.append(search)
+        return {"candidates": [{"content": {"parts": [{"text": "এজեն্টকে শুধু ফটোকপি দিন।"}]}}]}
+
+    monkeypatch.setattr(chatbot, "call", fake)
+    body = ask(client, "পাসপোর্ট দেব?").json()
+    assert calls == [True, False]
+    assert body["text"] == "এজেন্টকে শুধু ফটোকপি দিন।"
+
+
+def test_a_clean_answer_is_not_asked_twice(client, monkeypatch):
+    monkeypatch.setattr(get_settings(), "gemini_api_key", "test-key")
+    calls = []
+
+    def fake(contents, system, search, wait):
+        calls.append(search)
+        return {"candidates": [{"content": {"parts": [{"text": "এজেন্টকে শুধু ফটোকপি দিন।"}]}}]}
+
+    monkeypatch.setattr(chatbot, "call", fake)
+    ask(client, "পাসপোর্ট দেব?")
+    assert calls == [True]
+
+
 @pytest.mark.parametrize(
     "text,lang",
     [

@@ -760,6 +760,19 @@ def read(data: dict) -> tuple[str, list[dict]]:
     return text.strip(), found
 
 
+STRAY = re.compile(
+    r"[\u0370-\u03ff\u0400-\u052f\u0530-\u058f\u0590-\u05ff\u0600-\u06ff\u0e00-\u0e7f\u10a0-\u10ff]"
+)
+LOOKALIKE = {"ե": "ে", "ն": "ন", "ա": "া", "ի": "ি", "ո": "ো"}
+
+
+def mend(text: str) -> str:
+    if not BANGLA.search(text):
+        return text
+    text = "".join(LOOKALIKE.get(ch, ch) for ch in text)
+    return STRAY.sub("", text)
+
+
 def tidy(text: str, allowed: set[str]) -> str:
     def keep(m):
         url = m.group(0).rstrip(".,;")
@@ -874,6 +887,8 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
             text, found = read(call(contents, system, search, 18 if search else 12))
         except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError, ValueError):
             continue
+        if text and BANGLA.search(text) and STRAY.search(text) and search:
+            continue
         if text:
             break
     if not text:
@@ -885,4 +900,4 @@ def answer(history: list[dict], page: str, ui_lang: str, agency: list[dict], ask
         lang = "bn"
     if lang == "bn":
         text = re.sub(r"[\u0900-\u0963\u0966-\u097f]", lambda m: chr(ord(m.group()) + 0x80), text)
-    return {"text": tidy(text, allowed)[:4500], "lang": lang, "sources": sources[:6], "mode": "ai"}
+    return {"text": mend(tidy(text, allowed))[:4500], "lang": lang, "sources": sources[:6], "mode": "ai"}
