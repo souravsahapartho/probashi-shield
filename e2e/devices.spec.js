@@ -37,6 +37,12 @@ test("the helper chat opens inside the screen and closes again", async ({ page }
   await page.goto("/cost-check");
   await page.waitForLoadState("networkidle");
   await skipTour(page);
+  const hit = await page.evaluate(() => {
+    const b = document.getElementById("chatFab").getBoundingClientRect();
+    const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+    return { fab: [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)], vw: innerWidth, vh: innerHeight, sw: document.documentElement.scrollWidth, scale: visualViewport ? visualViewport.scale : 1, top: top ? top.outerHTML.slice(0, 80) : null };
+  });
+  expect(hit.top, JSON.stringify(hit)).toContain("chatFab");
   await page.locator("#chatFab").click({ timeout: 10000 });
   const box = page.locator("#chatBox");
   await expect(box).toBeVisible();
