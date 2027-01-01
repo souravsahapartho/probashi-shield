@@ -207,6 +207,7 @@ document.addEventListener("psready", function(){
       document.getElementById("loginForm").hidden = true;
       document.getElementById("liveLogin").hidden = false;
       document.getElementById("claimsLink").hidden = false;
+      document.getElementById("qaLink").hidden = false;
     }
     gate();
   });

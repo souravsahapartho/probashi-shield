@@ -62,6 +62,8 @@ document.addEventListener("psready", function(){
         (old ? PS.L("। তথ্য পুরোনো হতে পারে, যাওয়ার আগে ফোন করে নিশ্চিত হোন", ". It may be out of date, call to confirm before you go") : "") + "</span>";
     }
     if(m.src === "mixed") return '<span class="esrc warn">' + PS.L("ফোন ও অফিসের সময় মিশনের ওয়েবসাইট থেকে, ঠিকানা পুরোনো তালিকা থেকে। যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Phone and hours from the mission's website, address from an older list. Call to confirm before you go") + "</span>";
+    if(m.src === "gov") return '<span class="esrc ok">' + PS.L("সরকারি ওয়েবসাইটে অফিসের নিজের পাতা থেকে, ১ জানুয়ারি ২০২৭ দেখা", "From the office's own page on an official government website, read 1 January 2027") + "</span>";
+    if(m.src === "govphone") return '<span class="esrc warn">' + PS.L("ফোন ও ইমেইল সরকারি ওয়েবসাইট থেকে (১ জানুয়ারি ২০২৭), ঠিকানা সেখানে পাওয়া যায়নি। যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Phone and email from an official government website (1 January 2027), the address was not shown there. Call to confirm before you go") + "</span>";
     if(m.src === "own") return '<span class="esrc ok">' + PS.L("অফিসের নিজস্ব ওয়েবসাইট থেকে, ১৫ ডিসেম্বর ২০২৬ দেখা", "From the office's own website, read 15 December 2026") + "</span>";
     if(m.src === "ownerd") return '<span class="esrc ok">' + PS.L("ফোন ও ইমেইল অফিসের ওয়েবসাইট থেকে, ঠিকানা সরকারের ইআরডি তালিকা থেকে", "Phone and email from the office's website, address from the government ERD list") + "</span>";
     if(m.src === "erd") return '<span class="esrc warn">' + PS.L("বাংলাদেশ সরকারের ইআরডি তালিকা (এপ্রিল ২০২৫)। যাওয়ার আগে ফোন করে নিশ্চিত হোন", "Government of Bangladesh ERD list (April 2025). Call to confirm before you go") + "</span>";
