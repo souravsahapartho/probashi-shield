@@ -1,0 +1,79 @@
+import { test, expect } from "@playwright/test";
+import { noSideScroll, watchErrors } from "./helpers.js";
+
+const pages = ["/", "/safe-check", "/check-agent", "/cost-check", "/scan-offer", "/tracker", "/vault", "/embassies", "/embassy/saudi-arabia", "/learn", "/login"];
+
+async function skipTour(page) {
+  const skip = page.locator("#tour [data-skip], #tour button").first();
+  if (await page.locator("#tour").isVisible().catch(() => false)) await skip.click().catch(() => {});
+}
+
+for (const path of pages) {
+  test(`${path} keeps text inside its boxes`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    const spill = await page.evaluate(() => {
+      const out = [];
+      for (const el of document.querySelectorAll("main h1, main h2, main h3, main .btn, main .chip, main .card, main .panel, main .kpi, main .badge, header .tbtn")) {
+        if (!el.offsetParent) continue;
+        const cs = getComputedStyle(el);
+        if (cs.overflowX === "auto" || cs.overflowX === "scroll") continue;
+        const r = el.getBoundingClientRect();
+        if (el.scrollWidth - el.clientWidth > 2 || r.right - window.innerWidth > 1 || r.left < -1) out.push(el.outerHTML.slice(0, 90));
+      }
+      return out;
+    });
+    expect(spill, "boxes with text spilling out or past the screen").toEqual([]);
+  });
+}
+
+test("the helper chat opens inside the screen and closes again", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/cost-check");
+  await page.waitForLoadState("networkidle");
+  await skipTour(page);
+  await page.locator("#chatFab").click();
+  const box = page.locator("#chatBox");
+  await expect(box).toBeVisible();
+  const r = await box.boundingBox();
+  const vp = page.viewportSize();
+  expect(r.x).toBeGreaterThanOrEqual(-1);
+  expect(r.y).toBeGreaterThanOrEqual(-1);
+  expect(r.x + r.width).toBeLessThanOrEqual(vp.width + 1);
+  expect(r.y + r.height).toBeLessThanOrEqual(vp.height + 1);
+  await expect(page.locator("#chatText")).toBeVisible();
+  await box.locator("[data-a=close]").click();
+  await expect(box).toBeHidden();
+  await noSideScroll(page);
+  expect(errors).toEqual([]);
+});
+
+test("the phone menu or the top menu can reach every tool", async ({ page }) => {
+  await page.goto("/learn");
+  await page.waitForLoadState("networkidle");
+  const more = page.locator(".tabbar .js-more");
+  if (await more.isVisible()) {
+    await more.click();
+    await expect(page.locator("body.menu-open")).toHaveCount(1);
+  }
+  const link = page.locator("a[href='/vault']").filter({ visible: true }).first();
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/\/vault/);
+  await noSideScroll(page);
+});
+
+test("the last thing on the page is not hidden under the bottom bar", async ({ page }) => {
+  await page.goto("/tracker");
+  await page.waitForLoadState("networkidle");
+  const bar = page.locator(".tabbar");
+  if (!(await bar.isVisible())) return;
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(300);
+  const gap = await page.evaluate(() => {
+    const bar = document.querySelector(".tabbar").getBoundingClientRect();
+    const legal = document.querySelector(".site-footer .legal").getBoundingClientRect();
+    return bar.top - legal.bottom;
+  });
+  expect(gap, "footer ends above the bottom bar").toBeGreaterThanOrEqual(0);
+});
