@@ -9,7 +9,7 @@ from ..models import Agency, ImportRun
 router = APIRouter()
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])
 def health(db: DbSession, response: Response):
     response.headers["Cache-Control"] = "public, max-age=30, s-maxage=60"
     total = db.scalar(select(func.count()).select_from(Agency)) or 0
