@@ -42,5 +42,6 @@ export default defineConfig({
   ...base,
   testMatch: ["layout.spec.js", "devices.spec.js"],
   timeout: 45_000,
+  workers: process.env.CI ? 2 : 1,
   projects: [...phones, ...desks]
 });

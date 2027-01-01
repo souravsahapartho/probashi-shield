@@ -37,7 +37,7 @@ test("the helper chat opens inside the screen and closes again", async ({ page }
   await page.goto("/cost-check");
   await page.waitForLoadState("networkidle");
   await skipTour(page);
-  await page.locator("#chatFab").click();
+  await page.locator("#chatFab").click({ timeout: 10000 });
   const box = page.locator("#chatBox");
   await expect(box).toBeVisible();
   await page.waitForTimeout(500);
@@ -48,7 +48,7 @@ test("the helper chat opens inside the screen and closes again", async ({ page }
   expect(r.x + r.width).toBeLessThanOrEqual(vp.width + 1);
   expect(r.y + r.height).toBeLessThanOrEqual(vp.height + 1);
   await expect(page.locator("#chatText")).toBeVisible();
-  await box.locator("[data-a=close]").click();
+  await box.locator("[data-a=close]").click({ timeout: 10000 });
   await expect(box).toBeHidden();
   await noSideScroll(page);
   expect(errors).toEqual([]);
