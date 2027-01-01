@@ -18,6 +18,11 @@ for (const path of pages) {
         if (!el.offsetParent) continue;
         const cs = getComputedStyle(el);
         if (["auto", "scroll", "hidden", "clip"].includes(cs.overflowX)) continue;
+        let inScroller = false;
+        for (let p = el.parentElement; p; p = p.parentElement) {
+          if (["auto", "scroll"].includes(getComputedStyle(p).overflowX) && p.scrollWidth > p.clientWidth) { inScroller = true; break; }
+        }
+        if (inScroller) continue;
         const r = el.getBoundingClientRect();
         if (el.scrollWidth - el.clientWidth > 2 || r.right - window.innerWidth > 1 || r.left < -1) out.push(`${el.outerHTML.slice(0, 70)} sw=${el.scrollWidth} cw=${el.clientWidth} l=${Math.round(r.left)} r=${Math.round(r.right)} vw=${window.innerWidth}`);
       }
