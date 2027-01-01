@@ -8,6 +8,8 @@ Scores the text of a job offer from 0 to 100 and gives the top reasons in plain 
 
 The scam lines follow warning signs from public migration guidance: money asked before a job is confirmed, mobile money or personal accounts, a held passport, visit or tourist visas for work, hidden contracts, irregular routes and pressure to decide fast. About half of them avoid the obvious words on purpose. The fair lines include traps the other way, such as "never pay by bKash" or "we take no advance".
 
+Since 1 January 2027 the model also learns from the 523 English and Bangla messages in the open **Financial scams detection dataset** (Ahmed and Islam, Mendeley Data, 2025, CC BY 4.0), in `data/external/` with its source note. Those messages are real ones sent to people in Bangladesh, mostly fake bKash, Nagad, OTP and bank messages, with a few job scams. Each of them counts one tenth as much as one of our offer texts, so the model picks up how real scam messages are worded without forgetting what a fair job offer looks like. The weight of 0.1 gave the best 5-fold score on our own texts among 0, 0.1, 0.15, 0.25, 0.5 and 1.
+
 ## Method
 
 1. **Rules** (`data/risk-rules.json`): 24 hand-written patterns, each with a Bangla and English reason. 20 are warning signs and 4 are good signs such as payment through a bank.
@@ -30,9 +32,20 @@ The set is split 75/25 by a fixed seed, separately for each file, so the held-ou
 
 5-fold cross-validation over all 240 texts gives precision 0.77, recall 0.88 and F1 0.82. The full numbers and the held-out mistakes are in `metrics.json`.
 
+### With the outside dataset (1 January 2027)
+
+The outside set is split 75/25 with the same seed, so 130 of its messages are never trained on.
+
+| | Our held-out (60) F1 | Outside held-out (130) F1 | 5-fold on our 240 |
+|---|---|---|---|
+| Our texts only | 0.87 | 0.60 | 0.83 |
+| Our texts plus the outside set | 0.86 | 0.83 | 0.83 |
+
+On our own offers the score stays within one mistake of before (it now catches one more scam and raises two more false alarms). On real messages it has never seen, it goes from missing a third of the scams to catching almost all of them (75 of 77). It still raises false alarms on ordinary bank messages, because many of them talk about accounts and OTPs too.
+
 ## Limits
 
-- 240 texts is small. One more or one fewer mistake on the held-out part moves F1 by about 0.03.
+- Our own 240 texts are still few. One more or one fewer mistake on the held-out part moves F1 by about 0.03.
 - The same people wrote the rules and the data, so these numbers are likely better than what real offers would give. We need real, consented samples to measure that.
 - Negations fool it. "Do not pay by bKash" still fires the mobile money rule, and the classifier has to learn to outweigh it.
 - Only Bangla and English. Hindi text gets no text features, only the rules.
