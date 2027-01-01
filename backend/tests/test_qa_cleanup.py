@@ -65,3 +65,14 @@ def test_lists_and_removes_only_labelled_rows(client, session, as_role):
 def test_admin_accounts_are_never_removed(client, session):
     user, h = login(session, "QA (test) admin", role="admin", email="qaadmin@example.com")
     assert client.get("/api/admin/qa-data", headers=h).json()["counts"]["users"] == 0
+
+
+def test_names_like_qa_worker_test_and_qa_emails_count_too(client, session, as_role):
+    admin = as_role("admin")
+    login(session, "QA Worker (test)", email="qa.worker.1@example.com")
+    login(session, "QA block (test)", email="someone@example.com")
+    login(session, "Karim", email="qa.agency.9@example.com")
+    login(session, "QA Rahim", email="rahim@example.com")
+    got = client.get("/api/admin/qa-data", headers=admin).json()
+    names = sorted(x["label"] for x in got["items"] if x["kind"] == "user")
+    assert names == ["Karim", "QA Worker (test)", "QA block (test)"]
