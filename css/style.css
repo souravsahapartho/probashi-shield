@@ -1061,3 +1061,5 @@ img,video,canvas,svg{max-width:100%}
 .install{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0;padding:14px 16px;border:1px solid var(--brand-m);border-radius:var(--r);background:var(--brand-l);color:var(--ink)}
 .install p{margin:0;flex:1 1 14rem}
 html.dark .install{background:var(--card);border-color:var(--line)}
+@media (min-width:981px) and (max-width:1180px){.tools .gold-o{display:none}.nav a,.navbtn{padding:9px 10px;font-size:.9rem}.tbtn{padding:0 11px}.tbtn.acct{max-width:7em}.hbar{gap:12px}}
+@media (min-width:981px) and (max-width:1080px){.brand span{display:none}.tools .js-big{display:none}}
