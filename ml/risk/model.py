@@ -26,17 +26,18 @@ def matrix(texts, rules):
     return x
 
 
-def train(texts, labels, rules, l2=1e-3, lr=2.0, epochs=600):
+def train(texts, labels, rules, l2=1e-3, lr=2.0, epochs=600, weights=None):
     x = matrix(texts, rules)
     y = np.asarray(labels, dtype=np.float32)
+    sw = np.ones(len(y), dtype=np.float32) if weights is None else np.asarray(weights, dtype=np.float32)
     w = np.zeros(x.shape[1], dtype=np.float32)
     b = 0.0
-    n = len(y)
+    n = float(sw.sum())
     for _ in range(epochs):
         p = 1 / (1 + np.exp(-(x @ w + b)))
-        g = p - y
+        g = (p - y) * sw
         w -= lr * (x.T @ g / n + l2 * w)
-        b -= lr * float(g.mean())
+        b -= lr * float(g.sum() / n)
     return {"w": w, "b": b, "rules": rules}
 
 

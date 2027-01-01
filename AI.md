@@ -22,16 +22,16 @@ This file explains every piece of AI in the product: what data it uses, how well
 
 - **What:** a score from 0 to 100 for an offer's text, with the top reasons in plain Bangla.
 - **How:** 24 hand-written rules (`data/risk-rules.json`) and a logistic regression text classifier we trained ourselves on character 2 to 4 grams plus the rule hits. Plain numpy, no outside model. The weights are in `data/risk-model.json`, and the browser (`js/risk.js`) and Python (`ml/risk/score.py`) give the same answers, which a test checks.
-- **Data:** 240 short offers in Bangla and English, half scams and half fair, written by hand by Team Dhaal. All names, numbers and companies in them are made up. No real person's message is in the set, and no AI tool wrote it.
+- **Data:** 240 short offers in Bangla and English, half scams and half fair, written by hand by Team Dhaal. All names, numbers and companies in them are made up. No real person's message is in the set, and no AI tool wrote it. Since 1 January 2027 it also learns, at one tenth the weight, from 523 real English and Bangla scam and normal messages in the open Financial scams detection dataset (Ahmed and Islam, Mendeley Data, 2025, CC BY 4.0), kept in `ml/risk/data/external/`.
 - **Measured on 60 held-out texts (score 40 or more counts as flagged):**
 
 | | Precision | Recall | F1 |
 |---|---|---|---|
 | Rules only | 0.95 | 0.63 | 0.76 |
-| Classifier only | 0.75 | 0.90 | 0.82 |
-| Rules and classifier | 0.84 | 0.90 | 0.87 |
+| Classifier only | 0.73 | 0.90 | 0.81 |
+| Rules and classifier | 0.80 | 0.93 | 0.86 |
 
-  5-fold cross-validation over all 240 gives F1 0.82. Full results: `ml/risk/README.md` and `ml/risk/metrics.json`.
+  5-fold cross-validation over all 240 gives F1 0.83. On 130 outside messages it never trained on, F1 went from 0.60 to 0.83. Full results: `ml/risk/README.md` and `ml/risk/metrics.json`.
 - **Limits:** the set is small, and the same people wrote the rules and the data, so real-world accuracy will likely be lower. Negations such as "never pay by bKash" can still fire a rule. Hindi text only gets the rules.
 - **Fairness:** the score is about words in a text. It never names an agency as a fraud. Agency pages show only licence status and complaint counts from our own records.
 

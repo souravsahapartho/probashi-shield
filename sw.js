@@ -1,5 +1,5 @@
-const PAGES = "ps-pages-v5";
-const ASSETS = "ps-assets-v5";
+const PAGES = "ps-pages-v6";
+const ASSETS = "ps-assets-v6";
 const CORE = ["/", "/learn", "/tracker", "/cost-check", "/scan-offer", "/check-agent", "/vault", "/report", "/about", "/embassies"];
 const DATA = ["/fonts/hind-siliguri-400.woff2", "/fonts/hind-siliguri-600.woff2", "/fonts/source-sans-3.woff2", "/data/risk-rules.json", "/data/risk-model.json", "/data/embassies.json", "/manifest.webmanifest", "/favicon.svg", "/logo.svg", "/icon-192.png"];
 

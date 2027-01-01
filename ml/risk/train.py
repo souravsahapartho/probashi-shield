@@ -1,3 +1,4 @@
+import csv
 import json
 import random
 from pathlib import Path
@@ -9,6 +10,8 @@ HERE = Path(__file__).resolve().parent
 CUT = 40
 RULE_CUT = 10
 SEED = 7
+EXT_WEIGHT = 0.1
+EXT_FILE = HERE / "data" / "external" / "financial-scams.csv"
 
 
 def load_data():
@@ -20,6 +23,34 @@ def load_data():
             if line.strip():
                 rows.append({"text": line.strip(), "y": label, "lang": lang, "file": f.name})
     return rows
+
+
+def load_external(path=EXT_FILE):
+    if not path.exists():
+        return []
+    rows, seen = [], set()
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            text = (r.get("message") or "").strip()
+            key = text.lower()
+            if not text or key in seen or r.get("label") not in ("scam", "ham"):
+                continue
+            seen.add(key)
+            rows.append({"text": text, "y": 1 if r["label"] == "scam" else 0, "file": path.name})
+    return rows
+
+
+def split_external(rows, test=0.25, seed=SEED):
+    rows = rows[:]
+    random.Random(seed).shuffle(rows)
+    k = round(len(rows) * test)
+    return rows[k:], rows[:k]
+
+
+def fit(ours, ext, rules, weight=EXT_WEIGHT):
+    data = ours + ext
+    ws = [1.0] * len(ours) + [weight] * len(ext)
+    return train([r["text"] for r in data], [r["y"] for r in data], rules, weights=ws)
 
 
 def split(rows, test=0.25, seed=SEED):
@@ -62,7 +93,7 @@ def evaluate(m, text_only, rules, rows):
     return out
 
 
-def cross_val(rows, rules, k=5):
+def cross_val(rows, rules, k=5, ext=()):
     rnd = random.Random(SEED)
     rows = rows[:]
     rnd.shuffle(rows)
@@ -70,23 +101,41 @@ def cross_val(rows, rules, k=5):
     for i in range(k):
         te = rows[i::k]
         tr = [r for j, r in enumerate(rows) if j % k != i]
-        m = train([r["text"] for r in tr], [r["y"] for r in tr], rules)
+        m = fit(tr, list(ext), rules)
         ys += [r["y"] for r in te]
         preds += [combined(m, rules, r["text"]) >= CUT for r in te]
     return metrics(ys, preds)
+
+
+def score_on(m, rows):
+    return metrics([r["y"] for r in rows], [combined(m, None, r["text"]) >= CUT for r in rows])
 
 
 def main():
     rules = R.load()
     rows = load_data()
     tr, te = split(rows)
-    m = train([r["text"] for r in tr], [r["y"] for r in tr], rules)
-    text_only = train([r["text"] for r in tr], [r["y"] for r in tr], [])
-    res = {"train": len(tr), "test": len(te), "cut": CUT, "held_out": evaluate(m, text_only, rules, te), "cross_val_5": cross_val(rows, rules)}
+    ext = load_external()
+    ext_tr, ext_te = split_external(ext)
+    m = fit(tr, ext_tr, rules)
+    text_only = fit(tr, ext_tr, [])
+    ours_only = train([r["text"] for r in tr], [r["y"] for r in tr], rules)
+    res = {
+        "train": len(tr),
+        "test": len(te),
+        "external_train": len(ext_tr),
+        "external_test": len(ext_te),
+        "external_weight": EXT_WEIGHT,
+        "cut": CUT,
+        "held_out": evaluate(m, text_only, rules, te),
+        "external_held_out": score_on(m, ext_te),
+        "without_external": {"held_out": score_on(ours_only, te), "external_held_out": score_on(ours_only, ext_te)},
+        "cross_val_5": cross_val(rows, rules, ext=ext_tr),
+    }
     wrong = [{"text": r["text"], "y": r["y"], "score": combined(m, rules, r["text"])} for r in te if (combined(m, rules, r["text"]) >= CUT) != bool(r["y"])]
     res["held_out_mistakes"] = wrong
     (HERE / "metrics.json").write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    full = train([r["text"] for r in rows], [r["y"] for r in rows], rules)
+    full = fit(rows, ext, rules)
     export(full, MODEL_PATH)
     print(json.dumps({k: v for k, v in res.items() if k != "held_out_mistakes"}, indent=1))
     for w in wrong:
