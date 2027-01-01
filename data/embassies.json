@@ -42,6 +42,10 @@
   },
   "govphone": {
    "name": "Phone and email from an official government website (1 January 2027); address not confirmed there"
+  },
+  "county": {
+   "name": "Miami-Dade County, official list of consulates in Miami (read 1 January 2027)",
+   "url": "https://www.miamidade.gov/global/government/international-trade/consulates.page"
   }
  },
  "hotline": {
@@ -638,8 +642,7 @@
    "type": "hc",
    "name": "High Commission of the People's Republic of Bangladesh, Bandar Seri Begawan",
    "nameBn": "বাংলাদেশ হাইকমিশন, বন্দর সেরি বেগাওয়ান",
-   "src": "labour",
-   "updated": "2026-09-28",
+   "src": "gov",
    "emails": [
     "mission.bandarseribegawan@mofa.gov.bd"
    ],
@@ -651,7 +654,16 @@
     "emails": [
      "fsbrunei@probashi.gov.bd"
     ]
-   }
+   },
+   "address": "Lot 72226, Simpang 336, Diplomatic Enclave, Kampong Kebangsaan, Bandar Seri Begawan, Brunei Darussalam",
+   "phones": [
+    "+673 885 4370",
+    "+673 744 2171",
+    "+673 722 6877",
+    "+673 731 9631"
+   ],
+   "url": "https://bandarseribegawan.mofa.gov.bd/pages/notices/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6-%E0%A6%B9%E0%A6%BE%E0%A6%87-%E0%A6%95%E0%A6%AE%E0%A6%BF%E0%A6%B6%E0%A6%A8%E0%A7%87%E0%A6%B0-%E0%A6%A8%E0%A6%A4%E0%A7%81%E0%A6%A8-%E0%A6%85%E0%A6%AB%E0%A6%BF%E0%A6%B8%E0%A7%87%E0%A6%B0-%E0%A6%A0%E0%A6%BF%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A6%BE-%E0%A7%AC-%E0%A6%85%E0%A6%95%E0%A7%8D%E0%A6%9F%E0%A7%8B%E0%A6%AC%E0%A6%B0-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AB%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87-ec8c09-6952663635ce18e1c05a89d0",
+   "read": "2027-01-01"
   },
   {
    "id": 10,
@@ -823,17 +835,17 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Addis Ababa",
    "nameBn": "বাংলাদেশ দূতাবাস, আদ্দিস আবাবা",
-   "src": "old",
+   "src": "mixed",
    "address": "Woreda 03, Bisrate Gebriel, Nifas Silk Lafto, Addis Ababa, Ethiopia",
    "phones": [
-    "+251-11-369-2477"
+    "+251 97 538 0722"
    ],
    "emails": [
-    "mission.addisababa@mofa.gov.bd"
+    "consular.addisababa@mofa.gov.bd"
    ],
-   "hours": "Mon–Thu 9:00–13:00, 14:00–17:00; Fri 9:00–12:00, 14:00–17:00",
-   "hoursBn": "সোম–বৃহস্পতি ৯:০০–১৩:০০, ১৪:০০–১৭:০০; শুক্র ৯:০০–১২:০০, ১৪:০০–১৭:০০",
-   "web": "https://addisababa.mofa.gov.bd"
+   "web": "https://addisababa.mofa.gov.bd",
+   "url": "https://addisababa.mofa.gov.bd",
+   "read": "2027-01-01"
   },
   {
    "id": 18,
@@ -1039,13 +1051,19 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Jakarta",
    "nameBn": "বাংলাদেশ দূতাবাস, জাকার্তা",
-   "src": "old",
+   "src": "mixed",
    "address": "Jl. Karang Asem Utara, Blok C4, Kav. 42 No. 12, Kuningan, Jakarta Selatan 12950, Indonesia",
    "phones": [
-    "+62-21-526-2173",
-    "+62-21-2903-5787"
+    "+62 877 7006 6889"
    ],
-   "web": "https://jakarta.mofa.gov.bd"
+   "web": "https://jakarta.mofa.gov.bd",
+   "emails": [
+    "consular.jakarta@mofa.gov.bd"
+   ],
+   "hours": "Working days 8:30–16:30",
+   "hoursBn": "কর্মদিবসে ৮:৩০–১৬:৩০",
+   "url": "https://jakarta.mofa.gov.bd/pages/static-pages/6952668635ce18e1c05a9cb6",
+   "read": "2027-01-01"
   },
   {
    "id": 28,
@@ -1225,14 +1243,18 @@
    "type": "hc",
    "name": "High Commission for the People's Republic of Bangladesh, Nairobi",
    "nameBn": "বাংলাদেশ হাইকমিশন, নাইরোবি",
-   "src": "old",
-   "address": "Ole Odume Road, off Argwings Kodhek Road, Kilimani, Nairobi, Kenya",
+   "src": "gov",
+   "address": "House No. 201, Nicole Drive, Runda Mumwe, Runda, Nairobi, Kenya",
    "phones": [
-    "+254-20-387-0467"
+    "+254 758 705137",
+    "+254 20 387 0467"
    ],
    "emails": [
-    "bdhc@bdootnairobi.com"
-   ]
+    "nairobi.mission@mofa.gov.bd"
+   ],
+   "web": "https://nairobi.mofa.gov.bd",
+   "url": "https://nairobi.mofa.gov.bd/pages/static-pages/6952669135ce18e1c05aa162",
+   "read": "2027-01-01"
   },
   {
    "id": 35,
@@ -1331,24 +1353,28 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Tripoli",
    "nameBn": "বাংলাদেশ দূতাবাস, ত্রিপোলি",
-   "src": "old",
-   "address": "Hadba El Khadra, near the Military Academy, Tripoli, Libya",
+   "src": "gov",
+   "address": "al-Haddad Street, al-Hadba al-Khadra, Tripoli, Libya",
    "phones": [
-    "+218-21-491-1198",
-    "+218-21-491-1199"
+    "+218 21 491 1199",
+    "+218 91 001 3968"
    ],
    "emails": [
     "mission.tripoli@mofa.gov.bd"
    ],
    "labour": {
     "phones": [
-     "+218-21-490-0619"
+     "+218 91 699 4207"
     ],
     "emails": [
-     "counselortripoli@probashi.gov.bd",
-     "fstripoli@probashi.gov.bd"
+     "libyalw@yahoo.com"
     ]
-   }
+   },
+   "hours": "Sun–Thu 8:30–16:30",
+   "hoursBn": "রবি–বৃহস্পতি ৮:৩০–১৬:৩০",
+   "web": "https://tripoli.mofa.gov.bd",
+   "url": "https://tripoli.mofa.gov.bd/pages/static-pages/6952668335ce18e1c05a9b12",
+   "read": "2027-01-01"
   },
   {
    "id": 39,
@@ -1453,7 +1479,9 @@
    "name": "Consulate of the People's Republic of Bangladesh, Sittwe",
    "nameBn": "বাংলাদেশ কনস্যুলেট, সিত্তে",
    "src": "none",
-   "web": "https://sittwe.mofa.gov.bd"
+   "web": "https://sittwe.mofa.gov.bd",
+   "hours": "Consular service 9:00–17:00, except holidays",
+   "hoursBn": "কনস্যুলার সেবা ৯:০০–১৭:০০, ছুটির দিন ছাড়া"
   },
   {
    "id": 44,
@@ -1463,8 +1491,18 @@
    "type": "emb",
    "name": "Embassy of the People's Republic of Bangladesh, Yangon",
    "nameBn": "বাংলাদেশ দূতাবাস, ইয়াঙ্গুন",
-   "src": "none",
-   "web": "https://yangon.mofa.gov.bd"
+   "src": "govphone",
+   "web": "https://yangon.mofa.gov.bd",
+   "phones": [
+    "+95 1 751 5275"
+   ],
+   "emails": [
+    "mission.yangon@mofa.gov.bd"
+   ],
+   "hours": "Mon–Fri 9:00–17:00",
+   "hoursBn": "সোম–শুক্র ৯:০০–১৭:০০",
+   "url": "https://yangon.mofa.gov.bd/pages/static-pages/list-of-officers-ekwbtu-69ae81ae16300c4b7d8d4575",
+   "read": "2027-01-01"
   },
   {
    "id": 45,
@@ -1851,15 +1889,14 @@
    "type": "hc",
    "name": "High Commission for the People's Republic of Bangladesh, Pretoria",
    "nameBn": "বাংলাদেশ হাইকমিশন, প্রিটোরিয়া",
-   "src": "old",
-   "address": "410 Farenden Street, Sunnyside, Pretoria 0002, South Africa",
+   "src": "gov",
+   "address": "254 Aquila Avenue, Waterkloof Ridge, Pretoria, South Africa",
    "phones": [
-    "+27-12-343-2105"
+    "+27 12 343 2120"
    ],
-   "emails": [
-    "mission.pretoria@mofa.gov.bd"
-   ],
-   "web": "https://pretoria.mofa.gov.bd"
+   "web": "https://pretoria.mofa.gov.bd",
+   "url": "https://pretoria.mofa.gov.bd/pages/static-pages/695266a935ce18e1c05aaa15",
+   "read": "2027-01-01"
   },
   {
    "id": 61,
@@ -2209,7 +2246,17 @@
    "type": "cg",
    "name": "Consulate General of the People's Republic of Bangladesh, Florida",
    "nameBn": "বাংলাদেশ কনস্যুলেট জেনারেল, মায়ামি",
-   "src": "none"
+   "src": "county",
+   "address": "760 NW 107th Ave, Suite 320, Miami, FL 33172, USA",
+   "phones": [
+    "+1 305 640 5035"
+   ],
+   "emails": [
+    "mission.florida@mofa.gov.bd"
+   ],
+   "web": "https://florida.mofa.gov.bd",
+   "url": "https://www.miamidade.gov/global/government/international-trade/consulates.page",
+   "read": "2027-01-01"
   },
   {
    "id": 76,
@@ -2576,8 +2623,20 @@
    "type": "hc",
    "name": "High Commission of Singapore, Dhaka",
    "nameBn": "সিঙ্গাপুর হাইকমিশন, ঢাকা",
-   "src": "none",
-   "web": "https://dhaka.mfa.gov.sg"
+   "src": "gov",
+   "web": "https://dhaka.mfa.gov.sg",
+   "address": "Ventura Avenue, 5th floor, 8/B Gulshan Avenue (Bir Uttam Mir Showkat Sarak), Dhaka 1212",
+   "phones": [
+    "+880 2 222 280 404"
+   ],
+   "emails": [
+    "singhc_dha@mfa.sg"
+   ],
+   "emergency": "+880 1819 557146",
+   "hours": "Sun–Thu 9:00–17:00",
+   "hoursBn": "রবি–বৃহস্পতি ৯:০০–১৭:০০",
+   "url": "https://dhaka.mfa.gov.sg/contact-us/",
+   "read": "2027-01-01"
   },
   {
    "id": 1015,
