@@ -1043,3 +1043,24 @@ body[data-page=login] #out:not([hidden]) ~ #local:not(.show){display:none}
 .qracts{gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #printArea .qrcard{border:2px solid #000;border-radius:12px;padding:16px;max-width:320px;color:#000}
 #printArea .qrimg{max-width:220px}
+:root{--fs-0:clamp(.98rem,.94rem + .2vw,1.08rem);--fs-1:clamp(1.08rem,1rem + .35vw,1.25rem);--fs-2:clamp(1.3rem,1.1rem + .9vw,1.75rem);--gap:clamp(12px,1rem + 1vw,28px)}
+body{font-size:var(--fs-0)}
+h3{font-size:var(--fs-1)}
+h1,h2,h3,.kpi b{text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+img,video,canvas,svg{max-width:100%}
+.grid{gap:var(--gap)}
+.grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.grid.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+.grid>*,.egrid>*,.qlist>*{container-type:inline-size;min-width:0}
+@container (max-width:22rem){.card{padding:16px}}
+@container (min-width:34rem){.card h3{font-size:var(--fs-2)}}
+:is(.btn,.chip,.tbtn,.tabbar a,.tabbar button){touch-action:manipulation}
+@media (hover:hover){.card:where(a,.hov):hover{transform:translateY(-2px);box-shadow:var(--sh-m)}}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+.install{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0;padding:14px 16px;border:1px solid var(--brand-m);border-radius:var(--r);background:var(--brand-l);color:var(--ink)}
+.install p{margin:0;flex:1 1 14rem}
+html.dark .install{background:var(--card);border-color:var(--line)}
